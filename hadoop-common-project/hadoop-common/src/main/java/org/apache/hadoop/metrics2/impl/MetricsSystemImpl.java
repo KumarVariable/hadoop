@@ -324,7 +324,7 @@ public class MetricsSystemImpl extends MetricsSystem implements MetricsSource {
               return method.invoke(callback, args);
             } catch (Exception e) {
               // These are not considered fatal.
-              LOG.warn("Caught exception in callback " + method.getName(), e);
+              LOG.warn("Caught exception in callback {}", method.getName(), e);
             }
             return null;
           }

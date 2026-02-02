@@ -303,7 +303,7 @@ public class TestFsDatasetImpl {
       for (int i = 0; i < numNewVolumes; i++) {
         String volumeName = volumes.get(numExistingVolumes + i).toString();
         actualVolumes.add(volumeName);
-        LOG.info("actualVolume " + i + " is " + volumeName);
+        LOG.info("actualVolume {}", i + " is " + volumeName);
       }
     }
     assertEquals(actualVolumes.size(), expectedVolumes.size());
@@ -984,10 +984,10 @@ public class TestFsDatasetImpl {
           fail("Exception in remove volume thread, check log for " +
               "details.");
         }
-        LOG.info("Removing volume " + volumesToRemove);
+        LOG.info("Removing volume {}", volumesToRemove);
         dataset.removeVolumes(volumesToRemove, true);
         volRemoveCompletedLatch.countDown();
-        LOG.info("Removed volume " + volumesToRemove);
+        LOG.info("Removed volume {}", volumesToRemove);
       }
     }
 

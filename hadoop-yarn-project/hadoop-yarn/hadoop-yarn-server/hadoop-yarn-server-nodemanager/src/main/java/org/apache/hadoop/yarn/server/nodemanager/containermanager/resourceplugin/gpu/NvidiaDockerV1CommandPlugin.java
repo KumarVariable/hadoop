@@ -142,7 +142,7 @@ public class NvidiaDockerV1CommandPlugin implements DockerCommandPlugin {
           e);
       throw new ContainerExecutionException(e);
     } catch (IOException e) {
-      LOG.warn("IOException of " + this.getClass().getSimpleName() + " init:",
+      LOG.warn("IOException of {}", this.getClass().getSimpleName() + " init:",
           e);
       throw new ContainerExecutionException(e);
     }

@@ -150,13 +150,13 @@ public interface GetSpaceUsed {
 
         getSpaceUsed = cons.newInstance(this);
       } catch (InstantiationException e) {
-        LOG.warn("Error trying to create an instance of " + getKlass(), e);
+        LOG.warn("Error trying to create an instance of {}", getKlass(), e);
       } catch (IllegalAccessException e) {
-        LOG.warn("Error trying to create " + getKlass(), e);
+        LOG.warn("Error trying to create {}", getKlass(), e);
       } catch (InvocationTargetException e) {
-        LOG.warn("Error trying to create " + getKlass(), e);
+        LOG.warn("Error trying to create {}", getKlass(), e);
       } catch (NoSuchMethodException e) {
-        LOG.warn("Doesn't look like the class " + getKlass() +
+        LOG.warn("Doesn't look like the class {}", getKlass() +
             " have the needed constructor", e);
       }
       // If there were any exceptions then du will be null.

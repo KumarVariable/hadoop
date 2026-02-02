@@ -223,7 +223,7 @@ public class TestClientReportBadBlock {
       DatanodeInfo dninfo = datanodeinfos[i];
       final DataNode dn = cluster.getDataNode(dninfo.getIpcPort());
       cluster.corruptReplica(dn, block);
-      LOG.debug("Corrupted block " + block.getBlockName() + " on data node "
+      LOG.debug("Corrupted block {}", block.getBlockName() + " on data node "
           + dninfo);
 
     }
@@ -316,7 +316,7 @@ public class TestClientReportBadBlock {
   
   private static void testFsckListCorruptFilesBlocks(Path filePath, int errorCode) throws Exception{
     String outStr = runFsck(conf, errorCode, true, filePath.toString(), "-list-corruptfileblocks");
-    LOG.info("fsck -list-corruptfileblocks out: " + outStr);
+    LOG.info("fsck -list-corruptfileblocks out: {}", outStr);
     if (errorCode != 0) {
       assertTrue(outStr.contains("CORRUPT blocks"));
     }

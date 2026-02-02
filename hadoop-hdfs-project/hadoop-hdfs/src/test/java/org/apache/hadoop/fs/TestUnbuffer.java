@@ -114,7 +114,7 @@ public class TestUnbuffer {
 
       for (int i = 0; i < NUM_OPENS; i++) {
         streams[i] = dfs.open(TEST_PATH);
-        LOG.info("opening file " + i + "...");
+        LOG.info("opening file {}", i + "...");
         assertTrue(-1 != streams[i].read());
         streams[i].unbuffer();
       }

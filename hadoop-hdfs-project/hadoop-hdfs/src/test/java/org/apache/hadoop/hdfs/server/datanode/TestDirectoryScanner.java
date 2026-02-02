@@ -154,7 +154,7 @@ public class TestDirectoryScanner {
             s = new FileOutputStream(f);
             channel = s.getChannel();
             channel.truncate(0);
-            LOG.info("Truncated block file " + f.getAbsolutePath());
+            LOG.info("Truncated block file {}", f.getAbsolutePath());
             return b.getBlockId();
           } finally {
             IOUtils.cleanupWithLogger(LOG, channel, s);
@@ -174,7 +174,7 @@ public class TestDirectoryScanner {
         File mf = new File(b.getMetadataURI());
         // Delete a block file that has corresponding metadata file
         if (f.exists() && mf.exists() && f.delete()) {
-          LOG.info("Deleting block file " + f.getAbsolutePath());
+          LOG.info("Deleting block file {}", f.getAbsolutePath());
           return b.getBlockId();
         }
       }
@@ -189,7 +189,7 @@ public class TestDirectoryScanner {
       for (ReplicaInfo b : FsDatasetTestUtil.getReplicas(fds, bpid)) {
         // Delete a metadata file
         if (b.metadataExists() && b.deleteMetadata()) {
-          LOG.info("Deleting metadata " + b.getMetadataURI());
+          LOG.info("Deleting metadata {}", b.getMetadataURI());
           return b.getBlockId();
         }
       }
@@ -235,8 +235,8 @@ public class TestDirectoryScanner {
           FileUtils.copyFile(sourceMeta, destMeta);
 
           if (destBlock.exists() && destMeta.exists()) {
-            LOG.info("Copied " + sourceBlock + " ==> " + destBlock);
-            LOG.info("Copied " + sourceMeta + " ==> " + destMeta);
+            LOG.info("Copied {}", sourceBlock + " ==> " + destBlock);
+            LOG.info("Copied {}", sourceMeta + " ==> " + destMeta);
           }
         }
       }
@@ -274,7 +274,7 @@ public class TestDirectoryScanner {
           ((FsVolumeImpl) volumes.get(index)).getFinalizedDir(bpid);
       File file = new File(finalizedDir, getBlockFile(id));
       if (file.createNewFile()) {
-        LOG.info("Created block file " + file.getName());
+        LOG.info("Created block file {}", file.getName());
       }
     }
     return id;
@@ -290,7 +290,7 @@ public class TestDirectoryScanner {
           ((FsVolumeImpl) refs.get(index)).getFinalizedDir(bpid);
       File file = new File(finalizedDir, getMetaFile(id));
       if (file.createNewFile()) {
-        LOG.info("Created metafile " + file.getName());
+        LOG.info("Created metafile {}", file.getName());
       }
     }
     return id;
@@ -307,7 +307,7 @@ public class TestDirectoryScanner {
           ((FsVolumeImpl) refs.get(index)).getFinalizedDir(bpid);
       File file = new File(finalizedDir, getBlockFile(id));
       if (file.createNewFile()) {
-        LOG.info("Created block file " + file.getName());
+        LOG.info("Created block file {}", file.getName());
 
         // Create files with same prefix as block file but extension names
         // such that during sorting, these files appear around meta file
@@ -316,17 +316,17 @@ public class TestDirectoryScanner {
         String name2 = file.getAbsolutePath() + ".n";
         file = new File(name1);
         if (file.createNewFile()) {
-          LOG.info("Created extraneous file " + name1);
+          LOG.info("Created extraneous file {}", name1);
         }
 
         file = new File(name2);
         if (file.createNewFile()) {
-          LOG.info("Created extraneous file " + name2);
+          LOG.info("Created extraneous file {}", name2);
         }
 
         file = new File(finalizedDir, getMetaFile(id));
         if (file.createNewFile()) {
-          LOG.info("Created metafile " + file.getName());
+          LOG.info("Created metafile {}", file.getName());
         }
       }
     }
@@ -865,7 +865,7 @@ public class TestDirectoryScanner {
       }
 
       // Waiting should be about 9x running.
-      LOG.info("RATIO: " + ratio);
+      LOG.info("RATIO: {}", ratio);
       assertTrue(ratio <= 10f, "Throttle is too restrictive");
       assertTrue(ratio >= 7f, "Throttle is too permissive" + ratio);
 
@@ -883,7 +883,7 @@ public class TestDirectoryScanner {
       }
 
       // Waiting should be about 4x running.
-      LOG.info("RATIO: " + ratio);
+      LOG.info("RATIO: {}", ratio);
       assertTrue(ratio <= 4.5f, "Throttle is too restrictive");
       assertTrue(ratio >= 2.75f, "Throttle is too permissive");
 
@@ -902,7 +902,7 @@ public class TestDirectoryScanner {
       }
 
       // Waiting should be about 9x running.
-      LOG.info("RATIO: " + ratio);
+      LOG.info("RATIO: {}", ratio);
       assertTrue(ratio <= 10f, "Throttle is too restrictive");
       assertTrue(ratio >= 7f, "Throttle is too permissive");
 
@@ -952,7 +952,7 @@ public class TestDirectoryScanner {
           // If the scan didn't complete before the shutdown was run, check
           // that the shutdown was timely
           if (finalMs > 0) {
-            LOG.info("Scanner took " + (Time.monotonicNow() - finalMs)
+            LOG.info("Scanner took {}", (Time.monotonicNow() - finalMs)
                 + "ms to shutdown");
             assertTrue(Time.monotonicNow() - finalMs < 1000L,
                 "Scanner took too long to shutdown");
@@ -967,7 +967,7 @@ public class TestDirectoryScanner {
       }
 
       // We just want to test that it waits a lot, but it also runs some
-      LOG.info("RATIO: " + ratio);
+      LOG.info("RATIO: {}", ratio);
       assertTrue(ratio > 8, "Throttle is too permissive");
       assertTrue(scanner.timeRunningMs.get() > 0L,
           "Report complier threads logged no execution time");

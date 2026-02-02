@@ -55,7 +55,7 @@ public class CapacityQueueACLsManager extends QueueACLsManager {
     CSQueue queue = ((CapacityScheduler) scheduler).getQueue(app.getQueue());
     if (queue == null) {
       if (((CapacityScheduler) scheduler).isAmbiguous(app.getQueue())) {
-        LOG.error("Queue " + app.getQueue() + " is ambiguous for "
+        LOG.error("Queue {}", app.getQueue() + " is ambiguous for "
             + app.getApplicationId());
         // if we cannot decide which queue to submit we should deny access
         return false;
@@ -66,7 +66,7 @@ public class CapacityQueueACLsManager extends QueueACLsManager {
       // At this point we choose to log the fact and allow users to access
       // and view the apps in a removed queue. This should only happen on
       // application recovery.
-      LOG.error("Queue " + app.getQueue() + " does not exist for "
+      LOG.error("Queue {}", app.getQueue() + " does not exist for "
           + app.getApplicationId());
       return true;
     }

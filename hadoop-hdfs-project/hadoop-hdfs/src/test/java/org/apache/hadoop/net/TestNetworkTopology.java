@@ -404,7 +404,7 @@ public class TestNetworkTopology {
         frequency.put(random, frequency.get(random) + 1);
       }
     }
-    LOG.info("Result:" + frequency);
+    LOG.info("Result:{}", frequency);
     return frequency;
   }
 
@@ -539,7 +539,7 @@ public class TestNetworkTopology {
         if (info.length == 0) {
           LOG.info("got no valid DNs");
         } else if (info.length == 1) {
-          LOG.info("got one valid DN: " + info[0].getHostName() +
+          LOG.info("got one valid DN: {}", info[0].getHostName() +
               " (at " + info[0].getNetworkLocation() + ")");
         }
         Thread.sleep(1000);

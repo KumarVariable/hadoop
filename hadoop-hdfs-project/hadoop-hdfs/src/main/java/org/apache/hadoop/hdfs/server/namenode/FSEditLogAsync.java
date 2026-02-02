@@ -143,7 +143,7 @@ class FSEditLogAsync extends FSEditLog implements Runnable {
       // do NOT remove to avoid expunge & rehash penalties.
       THREAD_EDIT.set(null);
       if (LOG.isDebugEnabled()) {
-        LOG.debug("logSync " + edit);
+        LOG.debug("logSync {}", edit);
       }
       edit.logSyncWait();
     }
@@ -195,7 +195,7 @@ class FSEditLogAsync extends FSEditLog implements Runnable {
 
   private void enqueueEdit(Edit edit) {
     if (LOG.isDebugEnabled()) {
-      LOG.debug("logEdit " + edit);
+      LOG.debug("logEdit {}", edit);
     }
     try {
       // not checking for overflow yet to avoid penalizing performance of

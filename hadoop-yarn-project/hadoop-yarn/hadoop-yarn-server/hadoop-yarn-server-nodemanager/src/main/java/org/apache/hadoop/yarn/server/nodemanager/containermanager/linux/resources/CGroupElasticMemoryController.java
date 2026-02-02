@@ -226,7 +226,7 @@ public class CGroupElasticMemoryController extends SubjectInheritingThread {
         return false;
       }
     } catch (SecurityException se) {
-      LOG.info("Failed to get Operating System name. " + se);
+      LOG.info("Failed to get Operating System name. {}", se);
       return false;
     }
     return true;

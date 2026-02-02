@@ -117,7 +117,7 @@ public class TestQueueCapacities {
   @ParameterizedTest
   public void testModifyAndRead(String pSuffix) throws Exception {
     initTestQueueCapacities(pSuffix);
-    LOG.info("Test - " + suffix);
+    LOG.info("Test - {}", suffix);
     internalTestModifyAndRead(null);
     internalTestModifyAndRead("label");
   }

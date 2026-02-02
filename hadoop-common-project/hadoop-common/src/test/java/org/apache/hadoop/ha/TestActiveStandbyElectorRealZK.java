@@ -98,7 +98,7 @@ public class TestActiveStandbyElectorRealZK extends ClientBaseWithFixes {
   @Test
   @Timeout(value = 20)
   public void testActiveStandbyTransition() throws Exception {
-    LOG.info("starting test with parentDir:" + PARENT_DIR);
+    LOG.info("starting test with parentDir:{}", PARENT_DIR);
 
     assertFalse(electors[0].parentZNodeExists());
     electors[0].ensureParentZNode();

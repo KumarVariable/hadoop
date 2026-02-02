@@ -279,7 +279,7 @@ public class ProtobufRpcEngine2 implements RpcEngine {
 
       if (LOG.isDebugEnabled()) {
         long callTime = Time.monotonicNow() - startTime;
-        LOG.debug("Call: " + method.getName() + " took " + callTime + "ms");
+        LOG.debug("Call: {}", method.getName() + " took " + callTime + "ms");
       }
 
       if (Client.isAsynchronousMode()) {

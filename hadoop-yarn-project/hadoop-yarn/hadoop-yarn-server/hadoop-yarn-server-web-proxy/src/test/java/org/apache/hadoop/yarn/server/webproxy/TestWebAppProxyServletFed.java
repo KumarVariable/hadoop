@@ -100,7 +100,7 @@ public class TestWebAppProxyServletFed {
     ((ServerConnector) mockServer.getConnectors()[0]).setHost("localhost");
     mockServer.start();
     mockServerPort = ((ServerConnector) mockServer.getConnectors()[0]).getLocalPort();
-    LOG.info("Running embedded servlet container at: http://localhost:" + mockServerPort);
+    LOG.info("Running embedded servlet container at: http://localhost:{}", mockServerPort);
   }
 
   @AfterAll

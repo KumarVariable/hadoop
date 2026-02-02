@@ -384,7 +384,7 @@ public class TestHarFileSystem {
         MustNotImplement.class.getMethod(m.getName(), m.getParameterTypes());
         try {
           HarFileSystem.class.getDeclaredMethod(m.getName(), m.getParameterTypes());
-          LOG.error("HarFileSystem MUST not implement " + m);
+          LOG.error("HarFileSystem MUST not implement {}", m);
           errors++;
         } catch (NoSuchMethodException ex) {
           // Expected
@@ -393,7 +393,7 @@ public class TestHarFileSystem {
         try {
           HarFileSystem.class.getDeclaredMethod(m.getName(), m.getParameterTypes());
         } catch (NoSuchMethodException exc2) {
-          LOG.error("HarFileSystem MUST implement " + m);
+          LOG.error("HarFileSystem MUST implement {}", m);
           errors++;
         }
       }

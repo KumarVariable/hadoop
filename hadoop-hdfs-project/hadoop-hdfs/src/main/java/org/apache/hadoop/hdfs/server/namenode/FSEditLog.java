@@ -235,7 +235,7 @@ public class FSEditLog implements LogsPurgeable {
     boolean asyncEditLogging = conf.getBoolean(
         DFSConfigKeys.DFS_NAMENODE_EDITS_ASYNC_LOGGING,
         DFSConfigKeys.DFS_NAMENODE_EDITS_ASYNC_LOGGING_DEFAULT);
-    LOG.info("Edit logging is async:" + asyncEditLogging);
+    LOG.info("Edit logging is async:{}", asyncEditLogging);
     return asyncEditLogging
         ? new FSEditLogAsync(conf, storage, editsDirs)
         : new FSEditLog(conf, storage, editsDirs);
@@ -1382,7 +1382,7 @@ public class FSEditLog implements LogsPurgeable {
    */
   public synchronized void startLogSegment(long txid, 
       boolean abortCurrentLogSegment, int layoutVersion) throws IOException {
-    LOG.info("Started a new log segment at txid " + txid);
+    LOG.info("Started a new log segment at txid {}", txid);
     if (isSegmentOpen()) {
       if (getLastWrittenTxId() == txid - 1) {
         //In sync with the NN, so end and finalize the current segment`
@@ -1414,7 +1414,7 @@ public class FSEditLog implements LogsPurgeable {
       throws IOException {
     assert Thread.holdsLock(this);
 
-    LOG.info("Starting log segment at " + segmentTxId);
+    LOG.info("Starting log segment at {}", segmentTxId);
     Preconditions.checkArgument(segmentTxId > 0,
         "Bad txid: %s", segmentTxId);
     Preconditions.checkState(state == State.BETWEEN_LOG_SEGMENTS,
@@ -1589,11 +1589,11 @@ public class FSEditLog implements LogsPurgeable {
     JournalManager jas = findBackupJournal(bnReg);
     if (jas != null) {
       // already registered
-      LOG.info("Backup node " + bnReg + " re-registers");
+      LOG.info("Backup node {}", bnReg + " re-registers");
       return;
     }
     
-    LOG.info("Registering new backup node: " + bnReg);
+    LOG.info("Registering new backup node: {}", bnReg);
     BackupJournalManager bjm = new BackupJournalManager(bnReg, nnReg);
     synchronized(journalSetLock) {
       journalSet.add(bjm, false);
@@ -1604,7 +1604,7 @@ public class FSEditLog implements LogsPurgeable {
       throws IOException {
     BackupJournalManager bjm = this.findBackupJournal(registration);
     if (bjm != null) {
-      LOG.info("Removing backup journal " + bjm);
+      LOG.info("Removing backup journal {}", bjm);
       synchronized(journalSetLock) {
         journalSet.remove(bjm);
       }

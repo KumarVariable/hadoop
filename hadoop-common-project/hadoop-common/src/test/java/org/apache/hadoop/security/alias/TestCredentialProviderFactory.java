@@ -50,7 +50,7 @@ public class TestCredentialProviderFactory {
 
   @BeforeEach
   public void announce(TestInfo testInfo) {
-    LOG.info("Running test " + testInfo.getDisplayName());
+    LOG.info("Running test {}", testInfo.getDisplayName());
   }
 
   private static char[] chars = { 'a', 'b', 'c', 'd', 'e', 'f', 'g',

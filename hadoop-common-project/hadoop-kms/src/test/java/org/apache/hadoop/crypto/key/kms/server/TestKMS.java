@@ -244,7 +244,7 @@ public class TestKMS {
       MiniKMS miniKMS = miniKMSBuilder.build();
       kmsList.add(miniKMS);
       miniKMS.start();
-      LOG.info("Test KMS running at: " + miniKMS.getKMSUrl());
+      LOG.info("Test KMS running at: {}", miniKMS.getKMSUrl());
       callable.addKMSUrl(miniKMS.getKMSUrl());
     }
     try {
@@ -462,7 +462,7 @@ public class TestKMS {
       b.addParameter("user.name", "dr.who");
     }
     URL url = b.build().toURL();
-    LOG.info("JMX URL " + url);
+    LOG.info("JMX URL {}", url);
     URLConnection conn = url.openConnection();
     if (sslFactory != null) {
       HttpsURLConnection httpsConn = (HttpsURLConnection) conn;
@@ -2260,7 +2260,7 @@ public class TestKMS {
                 LOG.info("Skipping token {}", token);
                 continue;
               }
-              LOG.info("Got dt for " + uri + "; " + token);
+              LOG.info("Got dt for {}", uri + "; " + token);
               try {
                 token.renew(clientConf);
                 fail("client should not be allowed to renew token with"
@@ -2296,7 +2296,7 @@ public class TestKMS {
                       LOG.info("Skipping token {}", token);
                       continue;
                     }
-                    LOG.info("Got dt for " + uri + "; " + token);
+                    LOG.info("Got dt for {}", uri + "; " + token);
                     long tokenLife = token.renew(clientConf);
                     LOG.info("Renewed token of kind {}, new lifetime:{}",
                         token.getKind(), tokenLife);
@@ -2316,7 +2316,7 @@ public class TestKMS {
                       LOG.info("Skipping token {}", token);
                       continue;
                     }
-                    LOG.info("Got dt for " + uri + "; " + token);
+                    LOG.info("Got dt for {}", uri + "; " + token);
                     token.cancel(clientConf);
                     LOG.info("Cancelled token of kind {}", token.getKind());
                     try {
@@ -3015,7 +3015,7 @@ public class TestKMS {
         final URL jmxUrl = new URL(
             getKMSUrl() + "/jmx?user.name=whatever&qry=Hadoop:service="
                 + processName + ",name=JvmMetrics");
-        LOG.info("Requesting jmx from " + jmxUrl);
+        LOG.info("Requesting jmx from {}", jmxUrl);
         final StringBuilder sb = new StringBuilder();
         final InputStream in = jmxUrl.openConnection().getInputStream();
         final byte[] buffer = new byte[64 * 1024];
@@ -3023,7 +3023,7 @@ public class TestKMS {
         while ((len = in.read(buffer)) > 0) {
           sb.append(new String(buffer, 0, len));
         }
-        LOG.info("jmx returned: " + sb.toString());
+        LOG.info("jmx returned: {}", sb.toString());
         assertTrue(sb.toString().contains("JvmMetrics"));
         return null;
       }

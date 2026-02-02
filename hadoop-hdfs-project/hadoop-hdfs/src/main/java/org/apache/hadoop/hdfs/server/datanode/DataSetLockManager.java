@@ -63,7 +63,7 @@ public class DataSetLockManager implements DataNodeLockManager<AutoCloseDataSetL
 
     public synchronized void removeLock(String name) {
       if (!readlockMap.containsKey(name) || !writeLockMap.containsKey(name)) {
-        LOG.error("The lock " + name + " is not in LockMap");
+        LOG.error("The lock {}", name + " is not in LockMap");
       }
       readlockMap.remove(name);
       writeLockMap.remove(name);

@@ -106,7 +106,7 @@ public class TestStartup {
     if (hdfsDir.exists() && !FileUtil.fullyDelete(hdfsDir)) {
       throw new IOException("Could not delete hdfs directory '" + hdfsDir + "'");
     }
-    LOG.info("--hdfsdir is " + hdfsDir.getAbsolutePath());
+    LOG.info("--hdfsdir is {}", hdfsDir.getAbsolutePath());
     config.set(DFSConfigKeys.DFS_NAMENODE_NAME_DIR_KEY,
         fileAsURI(new File(hdfsDir, "name")).toString());
     config.set(DFSConfigKeys.DFS_DATANODE_DATA_DIR_KEY,
@@ -162,7 +162,7 @@ public class TestStartup {
         Path p = new Path("t" + i);
         DFSTestUtil.createFile(fileSys, p, fileSize, fileSize,
             blockSize, (short) 1, seed);
-        LOG.info("--file " + p.toString() + " created");
+        LOG.info("--file {}", p.toString() + " created");
         LOG.info("--doing checkpoint");
         sn.doCheckpoint();  // this shouldn't fail
         LOG.info("--done checkpoint");
@@ -225,7 +225,7 @@ public class TestStartup {
     if(dir.exists() && !(FileUtil.fullyDelete(dir)))
       throw new IOException("Cannot remove directory: " + dir);
 
-    LOG.info("--removed dir "+dir + ";len was ="+ this.fsimageLength);
+    LOG.info("--removed dir {}", dir + ";len was ="+ this.fsimageLength);
 
     if (!dir.mkdirs())
       throw new IOException("Cannot create directory " + dir);
@@ -240,7 +240,7 @@ public class TestStartup {
     if (!dir.mkdirs())
       throw new IOException("Cannot create directory " + dir);
 
-    LOG.info("--removed dir and recreated "+dir + ";len was ="+ this.editsLength);
+    LOG.info("--removed dir and recreated {}", dir + ";len was ="+ this.editsLength);
 
 
   }
@@ -284,12 +284,12 @@ public class TestStartup {
       if(sd.getStorageDirType().isOfType(NameNodeDirType.IMAGE)) {
         img.getStorage();
         File imf = NNStorage.getStorageFile(sd, NameNodeFile.IMAGE, 0);
-        LOG.info("--image file " + imf.getAbsolutePath() + "; len = " + imf.length() + "; expected = " + expectedImgSize);
+        LOG.info("--image file {}", imf.getAbsolutePath() + "; len = " + imf.length() + "; expected = " + expectedImgSize);
         assertEquals(expectedImgSize, imf.length());
       } else if(sd.getStorageDirType().isOfType(NameNodeDirType.EDITS)) {
         img.getStorage();
         File edf = NNStorage.getStorageFile(sd, NameNodeFile.EDITS, 0);
-        LOG.info("-- edits file " + edf.getAbsolutePath() + "; len = " + edf.length()  + "; expected = " + expectedEditsSize);
+        LOG.info("-- edits file {}", edf.getAbsolutePath() + "; len = " + edf.length()  + "; expected = " + expectedEditsSize);
         assertEquals(expectedEditsSize, edf.length());
       } else {
         fail("Image/Edits directories are not different");
@@ -399,8 +399,8 @@ public class TestStartup {
       File imf = NNStorage.getStorageFile(sd, NameNodeFile.IMAGE, 0);
       image.getStorage();
       File edf = NNStorage.getStorageFile(sd, NameNodeFile.EDITS, 0);
-      LOG.info("--image file " + imf.getAbsolutePath() + "; len = " + imf.length());
-      LOG.info("--edits file " + edf.getAbsolutePath() + "; len = " + edf.length());
+      LOG.info("--image file {}", imf.getAbsolutePath() + "; len = " + imf.length());
+      LOG.info("--edits file {}", edf.getAbsolutePath() + "; len = " + edf.length());
 
       FSImage chkpImage = sn.getFSImage();
       verifyDifferentDirs(chkpImage, imf.length(), edf.length());

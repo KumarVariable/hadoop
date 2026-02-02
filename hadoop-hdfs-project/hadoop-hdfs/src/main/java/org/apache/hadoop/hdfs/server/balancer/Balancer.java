@@ -594,7 +594,7 @@ public class Balancer implements BalancerMXBean {
     /* first step: match each overUtilized datanode (source) to
      * one or more underUtilized datanodes (targets).
      */
-    LOG.info("chooseStorageGroups for " + matcher + ": overUtilized => underUtilized");
+    LOG.info("chooseStorageGroups for {}", matcher + ": overUtilized => underUtilized");
     chooseStorageGroups(overUtilized, underUtilized, matcher);
     
     /* match each remaining overutilized datanode (source) to 
@@ -602,7 +602,7 @@ public class Balancer implements BalancerMXBean {
      * Note only overutilized datanodes that haven't had that max bytes to move
      * satisfied in step 1 are selected
      */
-    LOG.info("chooseStorageGroups for " + matcher + ": overUtilized => belowAvgUtilized");
+    LOG.info("chooseStorageGroups for {}", matcher + ": overUtilized => belowAvgUtilized");
     chooseStorageGroups(overUtilized, belowAvgUtilized, matcher);
 
     /* match each remaining underutilized datanode (target) to 
@@ -610,7 +610,7 @@ public class Balancer implements BalancerMXBean {
      * Note only underutilized datanodes that have not had that max bytes to
      * move satisfied in step 1 are selected.
      */
-    LOG.info("chooseStorageGroups for " + matcher + ": underUtilized => aboveAvgUtilized");
+    LOG.info("chooseStorageGroups for {}", matcher + ": underUtilized => aboveAvgUtilized");
     chooseStorageGroups(underUtilized, aboveAvgUtilized, matcher);
   }
 
@@ -880,14 +880,14 @@ public class Balancer implements BalancerMXBean {
             DFSConfigKeys.DFS_NAMENODE_REDUNDANCY_INTERVAL_SECONDS_KEY,
             DFSConfigKeys.DFS_NAMENODE_REDUNDANCY_INTERVAL_SECONDS_DEFAULT,
             TimeUnit.SECONDS, TimeUnit.MILLISECONDS);
-    LOG.info("namenodes  = " + namenodes);
-    LOG.info("parameters = " + p);
-    LOG.info("included nodes = " + p.getIncludedNodes());
-    LOG.info("excluded nodes = " + p.getExcludedNodes());
-    LOG.info("source nodes = " + p.getSourceNodes());
-    LOG.info("excluded source nodes = " + p.getExcludedSourceNodes());
-    LOG.info("target nodes = " + p.getTargetNodes());
-    LOG.info("excluded target nodes = " + p.getExcludedTargetNodes());
+    LOG.info("namenodes  = {}", namenodes);
+    LOG.info("parameters = {}", p);
+    LOG.info("included nodes = {}", p.getIncludedNodes());
+    LOG.info("excluded nodes = {}", p.getExcludedNodes());
+    LOG.info("source nodes = {}", p.getSourceNodes());
+    LOG.info("excluded source nodes = {}", p.getExcludedSourceNodes());
+    LOG.info("target nodes = {}", p.getTargetNodes());
+    LOG.info("excluded target nodes = {}", p.getExcludedTargetNodes());
     checkKeytabAndInit(conf);
     System.out.println("Time Stamp               Iteration#"
         + "  Bytes Already Moved  Bytes Left To Move  Bytes Being Moved"
@@ -922,7 +922,7 @@ public class Balancer implements BalancerMXBean {
               return r.exitStatus.getExitCode();
             }
           } else {
-            LOG.info("Skipping blockpool " + nnc.getBlockpoolID());
+            LOG.info("Skipping blockpool {}", nnc.getBlockpoolID());
           }
           if (done) {
             System.out.println("The cluster is balanced. Exiting...");
@@ -977,7 +977,7 @@ public class Balancer implements BalancerMXBean {
       try {
         int retCode = doBalance(namenodes, nsIds, p, conf);
         if (retCode < 0) {
-          LOG.info("Balance failed, error code: " + retCode);
+          LOG.info("Balance failed, error code: {}", retCode);
           FAILED_TIMES_SINCE_LAST_SUCCESSFUL_BALANCE.incrementAndGet();
         } else {
           LOG.info("Balance succeed!");
@@ -1112,7 +1112,7 @@ public class Balancer implements BalancerMXBean {
                   throw new IllegalArgumentException(
                       "Number out of range: threshold = " + threshold);
                 }
-                LOG.info( "Using a threshold of " + threshold );
+                LOG.info("Using a threshold of {}", threshold );
                 b.setThreshold(threshold);
               } catch(IllegalArgumentException e) {
                 System.err.println(
@@ -1167,7 +1167,7 @@ public class Balancer implements BalancerMXBean {
                   "idleiterations value is missing: args = " + Arrays
                       .toString(args));
               int maxIdleIteration = Integer.parseInt(args[i]);
-              LOG.info("Using a idleiterations of " + maxIdleIteration);
+              LOG.info("Using a idleiterations of {}", maxIdleIteration);
               b.setMaxIdleIteration(maxIdleIteration);
             } else if ("-runDuringUpgrade".equalsIgnoreCase(args[i])) {
               b.setRunDuringUpgrade(true);

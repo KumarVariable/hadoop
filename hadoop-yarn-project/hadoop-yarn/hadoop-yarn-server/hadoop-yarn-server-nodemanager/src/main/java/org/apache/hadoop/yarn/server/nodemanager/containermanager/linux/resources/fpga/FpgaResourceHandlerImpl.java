@@ -145,7 +145,7 @@ public class FpgaResourceHandlerImpl implements ResourceHandler {
       FpgaResourceAllocator.FpgaAllocation allocation = allocator.assignFpga(
           vendorPlugin.getFpgaType(), deviceCount,
           container, localizedIPIDHash);
-      LOG.info("FpgaAllocation:" + allocation);
+      LOG.info("FpgaAllocation:{}", allocation);
 
       PrivilegedOperation privilegedOperation =
           new PrivilegedOperation(PrivilegedOperation.OperationType.FPGA,
@@ -184,7 +184,7 @@ public class FpgaResourceHandlerImpl implements ResourceHandler {
               " value of environment viable: " + REQUEST_FPGA_IP_ID_KEY +
               " if you want YARN to program the device");
         } else {
-          LOG.info("IP file path:" + ipFilePath);
+          LOG.info("IP file path:{}", ipFilePath);
           List<FpgaDevice> allowed = allocation.getAllowed();
           String majorMinorNumber;
           for (int i = 0; i < allowed.size(); i++) {

@@ -245,8 +245,8 @@ public class SchedulerUtils {
 
     String labelExp = resReq.getNodeLabelExpression();
     if (LOG.isDebugEnabled()) {
-      LOG.debug("Requested Node Label Expression : " + labelExp);
-      LOG.debug("Queue Info : " + queueInfo);
+      LOG.debug("Requested Node Label Expression : {}", labelExp);
+      LOG.debug("Queue Info : {}", queueInfo);
     }
 
     // if queue has default label expression, and RR doesn't have, use the
@@ -470,9 +470,9 @@ public class SchedulerUtils {
         availableRI.getUnits());
 
     if (LOG.isDebugEnabled()) {
-      LOG.debug("Requested resource information: " + requestedRI);
-      LOG.debug("Available resource information: " + availableRI);
-      LOG.debug("Relation of units: " + unitsRelation);
+      LOG.debug("Requested resource information: {}", requestedRI);
+      LOG.debug("Available resource information: {}", availableRI);
+      LOG.debug("Relation of units: {}", unitsRelation);
     }
 
     // requested resource unit is less than available resource unit

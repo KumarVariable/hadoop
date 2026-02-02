@@ -181,7 +181,7 @@ public class SaslRpcClient {
           "Client cannot authenticate via:" + serverAuthMethods);
     }
     if (LOG.isDebugEnabled() && selectedAuthType != null) {
-      LOG.debug("Use " + selectedAuthType.getMethod() +
+      LOG.debug("Use {}", selectedAuthType.getMethod() +
           " authentication for protocol " + protocol.getSimpleName());
     }
     return selectedAuthType;
@@ -262,7 +262,7 @@ public class SaslRpcClient {
 
     String mechanism = method.getMechanismName();
     if (LOG.isDebugEnabled()) {
-      LOG.debug("Creating SASL " + mechanism + "(" + method + ") "
+      LOG.debug("Creating SASL {}", mechanism + "(" + method + ") "
           + " client to authenticate to service at " + saslServerName);
     }
     return saslFactory.createSaslClient(
@@ -279,7 +279,7 @@ public class SaslRpcClient {
    */
   private Token<?> getServerToken(SaslAuth authType) throws IOException {
     TokenInfo tokenInfo = SecurityUtil.getTokenInfo(protocol, conf);
-    LOG.debug("Get token info proto:" + protocol + " info:" + tokenInfo);
+    LOG.debug("Get token info proto:{}", protocol + " info:" + tokenInfo);
     if (tokenInfo == null) { // protocol has no support for tokens
       return null;
     }
@@ -304,7 +304,7 @@ public class SaslRpcClient {
   @VisibleForTesting
   String getServerPrincipal(SaslAuth authType) throws IOException {
     KerberosInfo krbInfo = SecurityUtil.getKerberosInfo(protocol, conf);
-    LOG.debug("Get kerberos info proto:" + protocol + " info:" + krbInfo);
+    LOG.debug("Get kerberos info proto:{}", protocol + " info:" + krbInfo);
     if (krbInfo == null) { // protocol has no support for kerberos
       return null;
     }
@@ -334,7 +334,7 @@ public class SaslRpcClient {
       String confPrincipal = SecurityUtil.getServerPrincipal(
           conf.get(serverKey), serverAddr.getAddress());
       if (LOG.isDebugEnabled()) {
-        LOG.debug("getting serverKey: " + serverKey + " conf value: " + conf.get(serverKey)
+        LOG.debug("getting serverKey: {}", serverKey + " conf value: " + conf.get(serverKey)
             + " principal: " + confPrincipal);
       }
       if (confPrincipal == null || confPrincipal.isEmpty()) {
@@ -616,7 +616,7 @@ public class SaslRpcClient {
           isWrapped = true;
           byte[] token = saslMessage.getToken().toByteArray();
           if (LOG.isDebugEnabled()) {
-            LOG.debug("unwrapping token of length:" + token.length);
+            LOG.debug("unwrapping token of length:{}", token.length);
           }
           token = saslClient.unwrap(token, 0, token.length);
           unwrappedRpcBuffer = ByteBuffer.wrap(token);
@@ -635,7 +635,7 @@ public class SaslRpcClient {
     @Override
     public void write(byte[] buf, int off, int len) throws IOException {
       if (LOG.isDebugEnabled()) {
-        LOG.debug("wrapping token of length:" + len);
+        LOG.debug("wrapping token of length:{}", len);
       }
       buf = saslClient.wrap(buf, off, len);
       RpcSaslProto saslMessage = RpcSaslProto.newBuilder()
@@ -697,7 +697,7 @@ public class SaslRpcClient {
       }
       if (nc != null) {
         if (LOG.isDebugEnabled())
-          LOG.debug("SASL client callback: setting username: " + userName);
+          LOG.debug("SASL client callback: setting username: {}", userName);
         nc.setName(userName);
       }
       if (pc != null) {

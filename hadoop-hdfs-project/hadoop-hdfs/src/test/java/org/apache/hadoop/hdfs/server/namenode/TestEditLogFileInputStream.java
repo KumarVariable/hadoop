@@ -109,7 +109,7 @@ public class TestEditLogFileInputStream {
     Configuration conf = new Configuration();
     File editLog = new File(GenericTestUtils.getTempPath("testCorruptEditLog"));
 
-    LOG.debug("Creating test edit log file: " + editLog);
+    LOG.debug("Creating test edit log file: {}", editLog);
     EditLogFileOutputStream elos = new EditLogFileOutputStream(conf,
         editLog.getAbsoluteFile(), 8192);
     elos.create(NameNodeLayoutVersion.CURRENT_LAYOUT_VERSION);
@@ -151,7 +151,7 @@ public class TestEditLogFileInputStream {
     assertEquals(NameNodeLayoutVersion.CURRENT_LAYOUT_VERSION,
         elis.getVersion(true));
     assertEquals(1, elis.scanNextOp());
-    LOG.debug("Read transaction 1 from " + editLog);
+    LOG.debug("Read transaction 1 from {}", editLog);
     try {
       elis.scanNextOp();
       fail("Expected scanNextOp to fail when op checksum was corrupt.");

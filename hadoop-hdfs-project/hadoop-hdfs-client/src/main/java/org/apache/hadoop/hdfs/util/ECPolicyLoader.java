@@ -86,7 +86,7 @@ public class ECPolicyLoader {
   private List<ErasureCodingPolicy> loadECPolicies(File policyFile)
       throws ParserConfigurationException, IOException, SAXException {
 
-    LOG.info("Loading EC policy file " + policyFile);
+    LOG.info("Loading EC policy file {}", policyFile);
 
     // Read and parse the EC policy file.
     DocumentBuilderFactory dbf = XMLUtils.newSecureDocumentBuilderFactory();
@@ -307,7 +307,7 @@ public class ECPolicyLoader {
                     + " value " + value + " is found. It should be an integer");
               }
             } else {
-              LOG.warn("Invalid tagName: " + tagName);
+              LOG.warn("Invalid tagName: {}", tagName);
             }
           }
         } else {

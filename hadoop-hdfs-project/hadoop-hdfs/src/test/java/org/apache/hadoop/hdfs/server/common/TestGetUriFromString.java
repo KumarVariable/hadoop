@@ -55,7 +55,7 @@ public class TestGetUriFromString {
   @Test
   public void testRelativePathAsURI() throws IOException {
     URI u = Util.stringAsURI(RELATIVE_FILE_PATH);
-    LOG.info("Uri: " + u);
+    LOG.info("Uri: {}", u);
     assertNotNull(u);
   }
 
@@ -81,16 +81,16 @@ public class TestGetUriFromString {
    */
   @Test
   public void testURI() throws IOException {
-    LOG.info("Testing correct Unix URI: " + URI_UNIX);
+    LOG.info("Testing correct Unix URI: {}", URI_UNIX);
     URI u = Util.stringAsURI(URI_UNIX);
-    LOG.info("Uri: " + u);    
+    LOG.info("Uri: {}", u);    
     assertNotNull(u, "Uri should not be null at this point");
     assertEquals(URI_FILE_SCHEMA, u.getScheme());
     assertEquals(URI_PATH_UNIX, u.getPath());
 
-    LOG.info("Testing correct windows URI: " + URI_WINDOWS);
+    LOG.info("Testing correct windows URI: {}", URI_WINDOWS);
     u = Util.stringAsURI(URI_WINDOWS);
-    LOG.info("Uri: " + u);
+    LOG.info("Uri: {}", u);
     assertNotNull(u, "Uri should not be null at this point");
     assertEquals(URI_FILE_SCHEMA, u.getScheme());
     assertEquals(URI_PATH_WINDOWS.replace("%20", " "), u.getPath());

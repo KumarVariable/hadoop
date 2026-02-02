@@ -584,7 +584,7 @@ public abstract class ZKDelegationTokenSecretManager<TokenIdent extends Abstract
       key.readFields(din);
       return key;
     } catch (KeeperException.NoNodeException e) {
-      LOG.error("No node in path [" + nodePath + "]");
+      LOG.error("No node in path [{}", nodePath + "]");
     } catch (Exception ex) {
       throw new IOException(ex);
     }
@@ -603,7 +603,7 @@ public abstract class ZKDelegationTokenSecretManager<TokenIdent extends Abstract
           currentTokens.put(ident, tokenInfo);
         }
       } catch (IOException e) {
-        LOG.error("Error retrieving tokenInfo [" + ident.getSequenceNumber()
+        LOG.error("Error retrieving tokenInfo [{}", ident.getSequenceNumber()
             + "] from ZK", e);
       }
     }
@@ -625,7 +625,7 @@ public abstract class ZKDelegationTokenSecretManager<TokenIdent extends Abstract
         currentTokens.remove(ident);
       }
     } catch (IOException e) {
-      LOG.error("Error retrieving tokenInfo [" + ident.getSequenceNumber()
+      LOG.error("Error retrieving tokenInfo [{}", ident.getSequenceNumber()
           + "] from ZK", e);
     }
   }
@@ -664,7 +664,7 @@ public abstract class ZKDelegationTokenSecretManager<TokenIdent extends Abstract
       }
     } catch (KeeperException.NoNodeException e) {
       if (!quiet) {
-        LOG.error("No node in path [" + nodePath + "]");
+        LOG.error("No node in path [{}", nodePath + "]");
       }
     } catch (Exception ex) {
       throw new IOException(ex);
@@ -690,7 +690,7 @@ public abstract class ZKDelegationTokenSecretManager<TokenIdent extends Abstract
     ByteArrayOutputStream os = new ByteArrayOutputStream();
     DataOutputStream fsOut = new DataOutputStream(os);
     if (LOG.isDebugEnabled()) {
-      LOG.debug("Storing ZKDTSMDelegationKey_" + key.getKeyId());
+      LOG.debug("Storing ZKDTSMDelegationKey_{}", key.getKeyId());
     }
     key.write(fsOut);
     try {
@@ -724,7 +724,7 @@ public abstract class ZKDelegationTokenSecretManager<TokenIdent extends Abstract
         getNodePath(ZK_DTSM_MASTER_KEY_ROOT,
             DELEGATION_KEY_PREFIX + key.getKeyId());
     if (LOG.isDebugEnabled()) {
-      LOG.debug("Removing ZKDTSMDelegationKey_" + key.getKeyId());
+      LOG.debug("Removing ZKDTSMDelegationKey_{}", key.getKeyId());
     }
     try {
       if (zkClient.checkExists().forPath(nodeRemovePath) != null) {
@@ -736,11 +736,11 @@ public abstract class ZKDelegationTokenSecretManager<TokenIdent extends Abstract
             // check and the actual delete.. which might lead to an
             // exception that can bring down the daemon running this
             // SecretManager
-            LOG.debug("Node already deleted by peer " + nodeRemovePath);
+            LOG.debug("Node already deleted by peer {}", nodeRemovePath);
           }
         }
       } else {
-        LOG.debug("Attempted to delete a non-existing znode " + nodeRemovePath);
+        LOG.debug("Attempted to delete a non-existing znode {}", nodeRemovePath);
       }
     } catch (Exception e) {
       LOG.debug(nodeRemovePath + " znode could not be removed!!");
@@ -768,7 +768,7 @@ public abstract class ZKDelegationTokenSecretManager<TokenIdent extends Abstract
         addOrUpdateToken(ident, tokenInfo, true);
       } else {
         addOrUpdateToken(ident, tokenInfo, false);
-        LOG.debug("Attempted to update a non-existing znode " + nodeRemovePath);
+        LOG.debug("Attempted to update a non-existing znode {}", nodeRemovePath);
       }
     } catch (Exception e) {
       throw new RuntimeException("Could not update Stored Token ZKDTSMDelegationToken_"
@@ -811,11 +811,11 @@ public abstract class ZKDelegationTokenSecretManager<TokenIdent extends Abstract
             // check and the actual delete.. which might lead to an
             // exception that can bring down the daemon running this
             // SecretManager
-            LOG.debug("Node already deleted by peer " + nodeRemovePath);
+            LOG.debug("Node already deleted by peer {}", nodeRemovePath);
           }
         }
       } else {
-        LOG.debug("Attempted to remove a non-existing znode " + nodeRemovePath);
+        LOG.debug("Attempted to remove a non-existing znode {}", nodeRemovePath);
       }
     } catch (Exception e) {
       throw new RuntimeException(

@@ -161,7 +161,7 @@ public class NodeHealthScriptRunner extends TimedHealthReporterService {
           status = HealthCheckerExitStatus.TIMED_OUT;
         }
       } catch (Exception e) {
-        LOG.warn("Caught exception : " + e.getMessage());
+        LOG.warn("Caught exception : {}", e.getMessage());
         if (!commandExecutor.isTimedOut()) {
           status = HealthCheckerExitStatus.FAILED_WITH_EXCEPTION;
         } else {

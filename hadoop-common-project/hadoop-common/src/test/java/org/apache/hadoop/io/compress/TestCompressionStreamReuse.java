@@ -88,7 +88,7 @@ public class TestCompressionStreamReuse {
     } catch (ClassNotFoundException cnfe) {
       throw new IOException("Illegal codec!");
     }
-    LOG.info("Created a Codec object of type: " + codecClass);
+    LOG.info("Created a Codec object of type: {}", codecClass);
 
     // Generate data
     DataOutputBuffer data = new DataOutputBuffer();
@@ -101,7 +101,7 @@ public class TestCompressionStreamReuse {
       key.write(data);
       value.write(data);
     }
-    LOG.info("Generated " + count + " records");
+    LOG.info("Generated {}", count + " records");
 
     // Compress data
     DataOutputBuffer compressedDataBuffer = new DataOutputBuffer();
@@ -168,6 +168,6 @@ public class TestCompressionStreamReuse {
       assertTrue(k1.equals(k2) && v1.equals(v2),
           "original and compressed-then-decompressed-output not equal");
     }
-    LOG.info("SUCCESS! Completed checking " + count + " records");
+    LOG.info("SUCCESS! Completed checking {}", count + " records");
   }
 }

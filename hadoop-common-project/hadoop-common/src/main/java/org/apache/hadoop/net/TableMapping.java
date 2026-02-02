@@ -112,7 +112,7 @@ public class TableMapping extends CachedDNSToSwitchMapping {
             if (columns.length == 2) {
               loadMap.put(columns[0], columns[1]);
             } else {
-              LOG.warn("Line does not have two columns. Ignoring. " + line);
+              LOG.warn("Line does not have two columns. Ignoring. {}", line);
             }
           }
           line = reader.readLine();

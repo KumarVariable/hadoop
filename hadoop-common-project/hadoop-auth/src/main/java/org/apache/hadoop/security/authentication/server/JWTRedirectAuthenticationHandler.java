@@ -156,7 +156,7 @@ public class JWTRedirectAuthenticationHandler extends
     serializedJWT = getJWTFromCookie(req);
     if (serializedJWT == null) {
       String loginURL = constructLoginURL(request);
-      LOG.info("sending redirect to: " + loginURL);
+      LOG.info("sending redirect to: {}", loginURL);
       ((HttpServletResponse) response).sendRedirect(loginURL);
     } else {
       String userName = null;
@@ -167,9 +167,9 @@ public class JWTRedirectAuthenticationHandler extends
         valid = validateToken(jwtToken);
         if (valid) {
           userName = jwtToken.getJWTClaimsSet().getSubject();
-          LOG.info("USERNAME: " + userName);
+          LOG.info("USERNAME: {}", userName);
         } else {
-          LOG.warn("jwtToken failed validation: " + jwtToken.serialize());
+          LOG.warn("jwtToken failed validation: {}", jwtToken.serialize());
         }
       } catch(ParseException pe) {
         // unable to parse the token let's try and get another one
@@ -180,7 +180,7 @@ public class JWTRedirectAuthenticationHandler extends
         token = new AuthenticationToken(userName, userName, getType());
       } else {
         String loginURL = constructLoginURL(request);
-        LOG.info("token validation failed - sending redirect to: " + loginURL);
+        LOG.info("token validation failed - sending redirect to: {}", loginURL);
         ((HttpServletResponse) response).sendRedirect(loginURL);
       }
     }

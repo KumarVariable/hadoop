@@ -91,7 +91,7 @@ public class TestAddBlockRetry {
         true, (short) 3, 1024, null, null, null);
 
     // start first addBlock()
-    LOG.info("Starting first addBlock for " + src);
+    LOG.info("Starting first addBlock for {}", src);
     LocatedBlock[] onRetryBlock = new LocatedBlock[1];
     ns.readLock(RwLockMode.GLOBAL);
     FSDirWriteFileOp.ValidateAddBlockResult r;
@@ -108,7 +108,7 @@ public class TestAddBlockRetry {
     assertNotNull(targets, "Targets must be generated");
 
     // run second addBlock()
-    LOG.info("Starting second addBlock for " + src);
+    LOG.info("Starting second addBlock for {}", src);
     nn.addBlock(src, "clientName", null, null,
                 HdfsConstants.GRANDFATHER_INODE_ID, null, null);
     assertTrue(checkFileProgress(src, false), "Penultimate block must be complete");
@@ -161,7 +161,7 @@ public class TestAddBlockRetry {
         new EnumSetWritable<CreateFlag>(EnumSet.of(CreateFlag.CREATE)), true,
         (short) 3, 1024, null, null, null);
     // start first addBlock()
-    LOG.info("Starting first addBlock for " + src);
+    LOG.info("Starting first addBlock for {}", src);
     LocatedBlock lb1 = nameNodeRpc.addBlock(src, "clientName", null, null,
         HdfsConstants.GRANDFATHER_INODE_ID, null, null);
     assertTrue(lb1.getLocations().length > 0,

@@ -162,7 +162,7 @@ public class TestDataNodeFaultInjector {
         out.hflush();
         out.hsync();
       }
-      LOG.info("delay info: " + mdnFaultInjector.getDelayMs() + ":"
+      LOG.info("delay info: {}", mdnFaultInjector.getDelayMs() + ":"
           + datanodeSlowLogThresholdMs);
       assertTrue(mdnFaultInjector.getDelayMs() > datanodeSlowLogThresholdMs,
           "Injected delay should be longer than the configured one");

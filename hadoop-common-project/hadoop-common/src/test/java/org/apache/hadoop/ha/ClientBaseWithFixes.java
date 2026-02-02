@@ -239,7 +239,7 @@ public abstract class ClientBaseWithFixes extends ZKTestCase {
    */
   public static String send4LetterWord(String host, int port, String cmd)
       throws IOException {
-    LOG.info("connecting to " + host + " " + port);
+    LOG.info("connecting to {}", host + " " + port);
     Socket sock = new Socket(host, port);
     BufferedReader reader = null;
     try {
@@ -277,7 +277,7 @@ public abstract class ClientBaseWithFixes extends ZKTestCase {
         }
       } catch (IOException e) {
         // ignore as this is expected
-        LOG.info("server " + hp + " not up " + e);
+        LOG.info("server {}", hp + " not up " + e);
       }
 
       if (Time.now() > start + timeout) {

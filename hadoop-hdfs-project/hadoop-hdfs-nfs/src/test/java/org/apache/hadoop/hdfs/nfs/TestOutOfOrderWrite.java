@@ -107,7 +107,7 @@ public class TestOutOfOrderWrite {
         LOG.info("rsp length is zero, why?");
         return;
       }
-      LOG.info("rsp length=" + rsp.getBytes().length);
+      LOG.info("rsp length={}", rsp.getBytes().length);
 
       RpcReply reply = RpcReply.read(rsp);
       int xid = reply.getXid();
@@ -117,7 +117,7 @@ public class TestOutOfOrderWrite {
       }
       int status = rsp.readInt();
       if (status != Nfs3Status.NFS3_OK) {
-        LOG.error("Create failed, status =" + status);
+        LOG.error("Create failed, status ={}", status);
         return;
       }
       LOG.info("Create succeeded");

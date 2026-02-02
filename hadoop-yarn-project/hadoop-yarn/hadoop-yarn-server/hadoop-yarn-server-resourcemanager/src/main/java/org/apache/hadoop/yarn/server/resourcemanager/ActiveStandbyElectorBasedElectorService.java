@@ -249,7 +249,7 @@ public class ActiveStandbyElectorBasedElectorService extends AbstractService
       proto = YarnServerResourceManagerServiceProtos.ActiveRMInfoProto
           .parseFrom(data);
     } catch (InvalidProtocolBufferException e) {
-      LOG.error("Invalid data in ZK: " + StringUtils.byteToHexString(data));
+      LOG.error("Invalid data in ZK: {}", StringUtils.byteToHexString(data));
       return false;
     }
 

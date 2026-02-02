@@ -89,7 +89,7 @@ public class RMDelegationTokenSecretManager extends
   @Override
   protected void storeNewMasterKey(DelegationKey newKey) {
     try {
-      LOG.info("storing master key with keyID " + newKey.getKeyId());
+      LOG.info("storing master key with keyID {}", newKey.getKeyId());
       rm.getRMContext().getStateStore().storeRMDTMasterKey(newKey);
     } catch (Exception e) {
       if (!shouldIgnoreException(e)) {
@@ -103,11 +103,11 @@ public class RMDelegationTokenSecretManager extends
   @Override
   protected void removeStoredMasterKey(DelegationKey key) {
     try {
-      LOG.info("removing master key with keyID " + key.getKeyId());
+      LOG.info("removing master key with keyID {}", key.getKeyId());
       rm.getRMContext().getStateStore().removeRMDTMasterKey(key);
     } catch (Exception e) {
       if (!shouldIgnoreException(e)) {
-        LOG.error("Error in removing master key with KeyID: " + key.getKeyId());
+        LOG.error("Error in removing master key with KeyID: {}", key.getKeyId());
         ExitUtil.terminate(1, e);
       }
     }

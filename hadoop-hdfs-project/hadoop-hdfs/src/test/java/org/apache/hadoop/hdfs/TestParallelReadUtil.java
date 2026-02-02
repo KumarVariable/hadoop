@@ -73,7 +73,7 @@ public class TestParallelReadUtil {
     util = new BlockReaderTestUtil(replicationFactor, conf);
     dfsClient = util.getDFSClient();
     long seed = Time.now();
-    LOG.info("Random seed: " + seed);
+    LOG.info("Random seed: {}", seed);
     rand = new Random(seed);
   }
 
@@ -357,7 +357,7 @@ public class TestParallelReadUtil {
     long totalRead = 0;
     for (ReadWorker worker : workers) {
       long nread = worker.getBytesRead();
-      LOG.info("--- Report: " + worker.getName() + " read " + nread + " B; " +
+      LOG.info("--- Report: {}", worker.getName() + " read " + nread + " B; " +
                "average " + nread / ReadWorker.N_ITERATIONS + " B per read");
       totalRead += nread;
       if (worker.hasError()) {

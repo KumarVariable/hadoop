@@ -100,13 +100,13 @@ class BlockPoolManager {
       BPOfferService bpos = it.next();
       if (bpos == t) {
         it.remove();
-        LOG.info("Removed " + bpos);
+        LOG.info("Removed {}", bpos);
         removed = true;
       }
     }
     
     if (!removed) {
-      LOG.warn("Couldn't remove BPOS " + t + " from bpByNameserviceId map");
+      LOG.warn("Couldn't remove BPOS {}", t + " from bpByNameserviceId map");
     }
   }
   

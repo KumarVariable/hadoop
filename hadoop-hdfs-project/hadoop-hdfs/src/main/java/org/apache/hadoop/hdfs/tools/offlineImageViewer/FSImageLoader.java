@@ -154,7 +154,7 @@ class FSImageLoader {
             fin, s.getLength())));
 
         if (LOG.isDebugEnabled()) {
-          LOG.debug("Loading section " + s.getName() + " length: " + s.getLength
+          LOG.debug("Loading section {}", s.getName() + " length: " + s.getLength
               ());
         }
 
@@ -209,7 +209,7 @@ class FSImageLoader {
       }
       dirs.put(e.getParent(), l);
     }
-    LOG.info("Loaded " + counter + " directories");
+    LOG.info("Loaded {}", counter + " directories");
     return dirs;
   }
 
@@ -228,7 +228,7 @@ class FSImageLoader {
       ++counter;
       builder.add(e.getReferredId());
     }
-    LOG.info("Loaded " + counter + " inode references");
+    LOG.info("Loaded {}", counter + " inode references");
     return builder.build();
   }
 
@@ -236,7 +236,7 @@ class FSImageLoader {
           throws IOException {
     FsImageProto.INodeSection s = FsImageProto.INodeSection
         .parseDelimitedFrom(in);
-    LOG.info("Loading " + s.getNumInodes() + " inodes.");
+    LOG.info("Loading {}", s.getNumInodes() + " inodes.");
     final byte[][] inodes = new byte[(int) s.getNumInodes()][];
 
     for (int i = 0; i < s.getNumInodes(); ++i) {
@@ -255,7 +255,7 @@ class FSImageLoader {
         throws IOException {
     FsImageProto.StringTableSection s = FsImageProto.StringTableSection
         .parseDelimitedFrom(in);
-    LOG.info("Loading " + s.getNumEntry() + " strings");
+    LOG.info("Loading {}", s.getNumEntry() + " strings");
     SerialNumberManager.StringTable stringTable =
         SerialNumberManager.newStringTable(s.getNumEntry(), s.getMaskBits());
     for (int i = 0; i < s.getNumEntry(); ++i) {

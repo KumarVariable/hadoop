@@ -298,7 +298,7 @@ public class BackupNode extends NameNode {
     @Override
     public FenceResponse fence(JournalInfo journalInfo, long epoch,
         String fencerInfo) throws IOException {
-      LOG.info("Fenced by " + fencerInfo + " with epoch " + epoch);
+      LOG.info("Fenced by {}", fencerInfo + " with epoch " + epoch);
       throw new UnsupportedOperationException(
           "BackupNode does not support fence");
     }
@@ -334,7 +334,7 @@ public class BackupNode extends NameNode {
         nsInfo = handshake(namenode);
         break;
       } catch(SocketTimeoutException e) {  // name-node is busy
-        LOG.info("Problem connecting to server: " + nnAddress);
+        LOG.info("Problem connecting to server: {}", nnAddress);
         try {
           Thread.sleep(1000);
         } catch (InterruptedException ie) {
@@ -386,7 +386,7 @@ public class BackupNode extends NameNode {
         nnReg = namenode.registerSubordinateNamenode(getRegistration());
         break;
       } catch(SocketTimeoutException e) {  // name-node is busy
-        LOG.info("Problem connecting to name-node: " + nnRpcAddress);
+        LOG.info("Problem connecting to name-node: {}", nnRpcAddress);
         try {
           Thread.sleep(1000);
         } catch (InterruptedException ie) {

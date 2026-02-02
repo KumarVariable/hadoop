@@ -266,9 +266,9 @@ public class DelegationTokenAuthenticationFilter
                 HttpServletResponse.SC_FORBIDDEN, ex);
             requestCompleted = true;
             if (LOG.isDebugEnabled()) {
-              LOG.debug("Authentication exception: " + ex.getMessage(), ex);
+              LOG.debug("Authentication exception: {}", ex.getMessage(), ex);
             } else {
-              LOG.warn("Authentication exception: " + ex.getMessage());
+              LOG.warn("Authentication exception: {}", ex.getMessage());
             }
           }
         }

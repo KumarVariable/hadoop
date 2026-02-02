@@ -190,8 +190,8 @@ public abstract class BaseContainerManagerTest {
     tmpDir.mkdir();
     localLogDir.mkdir();
     remoteLogDir.mkdir();
-    LOG.info("Created localDir in " + localDir.getAbsolutePath());
-    LOG.info("Created tmpDir in " + tmpDir.getAbsolutePath());
+    LOG.info("Created localDir in {}", localDir.getAbsolutePath());
+    LOG.info("Created tmpDir in {}", tmpDir.getAbsolutePath());
 
     String bindAddress = "0.0.0.0:" + ServerSocketUtil.getPort(49162, 10);
     conf.set(YarnConfiguration.NM_ADDRESS, bindAddress);
@@ -358,7 +358,7 @@ public abstract class BaseContainerManagerTest {
       timeoutSecs += 1;
     } while (!fStates.contains(containerStatus.getState())
         && timeoutSecs < timeOutMax);
-    LOG.info("Container state is " + containerStatus.getState());
+    LOG.info("Container state is {}", containerStatus.getState());
     assertTrue(fStates.contains(containerStatus.getState()),
         "ContainerState is not correct (timedout)");
   }
@@ -423,7 +423,7 @@ public abstract class BaseContainerManagerTest {
       timeoutSecs += 1;
     } while (!finalStates.contains(currentState)
         && timeoutSecs < timeOutMax);
-    LOG.info("Container state is " + currentState);
+    LOG.info("Container state is {}", currentState);
     assertTrue(finalStates.contains(currentState),
         "ContainerState is not correct (timedout)");
   }

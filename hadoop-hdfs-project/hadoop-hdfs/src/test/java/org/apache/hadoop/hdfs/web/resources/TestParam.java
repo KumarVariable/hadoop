@@ -61,7 +61,7 @@ public class TestParam {
       new AccessTimeParam(-2L);
       fail();
     } catch(IllegalArgumentException e) {
-      LOG.info("EXPECTED: " + e);
+      LOG.info("EXPECTED: {}", e);
     }
   }
 
@@ -80,7 +80,7 @@ public class TestParam {
       new BlockSizeParam(0L);
       fail();
     } catch(IllegalArgumentException e) {
-      LOG.info("EXPECTED: " + e);
+      LOG.info("EXPECTED: {}", e);
     }
   }
 
@@ -99,7 +99,7 @@ public class TestParam {
       new BufferSizeParam(0);
       fail();
     } catch(IllegalArgumentException e) {
-      LOG.info("EXPECTED: " + e);
+      LOG.info("EXPECTED: {}", e);
     }
   }
 
@@ -120,7 +120,7 @@ public class TestParam {
       new DestinationParam("abc");
       fail();
     } catch(IllegalArgumentException e) {
-      LOG.info("EXPECTED: " + e);
+      LOG.info("EXPECTED: {}", e);
     }
   }
 
@@ -141,7 +141,7 @@ public class TestParam {
       new ModificationTimeParam(-2L);
       fail();
     } catch(IllegalArgumentException e) {
-      LOG.info("EXPECTED: " + e);
+      LOG.info("EXPECTED: {}", e);
     }
   }
 
@@ -156,7 +156,7 @@ public class TestParam {
       new OverwriteParam("abc");
       fail();
     } catch(IllegalArgumentException e) {
-      LOG.info("EXPECTED: " + e);
+      LOG.info("EXPECTED: {}", e);
     }
   }
 
@@ -178,7 +178,7 @@ public class TestParam {
       new PermissionParam("-1");
       fail();
     } catch(IllegalArgumentException e) {
-      LOG.info("EXPECTED: " + e);
+      LOG.info("EXPECTED: {}", e);
     }
 
     new PermissionParam("1777");
@@ -187,21 +187,21 @@ public class TestParam {
       new PermissionParam("2000");
       fail();
     } catch(IllegalArgumentException e) {
-      LOG.info("EXPECTED: " + e);
+      LOG.info("EXPECTED: {}", e);
     }
 
     try {
       new PermissionParam("8");
       fail();
     } catch(IllegalArgumentException e) {
-      LOG.info("EXPECTED: " + e);
+      LOG.info("EXPECTED: {}", e);
     }
 
     try {
       new PermissionParam("abc");
       fail();
     } catch(IllegalArgumentException e) {
-      LOG.info("EXPECTED: " + e);
+      LOG.info("EXPECTED: {}", e);
     }
   }
 
@@ -216,7 +216,7 @@ public class TestParam {
       new RecursiveParam("abc");
       fail();
     } catch(IllegalArgumentException e) {
-      LOG.info("EXPECTED: " + e);
+      LOG.info("EXPECTED: {}", e);
     }
   }
 
@@ -241,7 +241,7 @@ public class TestParam {
       new ReplicationParam((short)0);
       fail();
     } catch(IllegalArgumentException e) {
-      LOG.info("EXPECTED: " + e);
+      LOG.info("EXPECTED: {}", e);
     }
   }
 
@@ -333,7 +333,7 @@ public class TestParam {
       new AclPermissionParam("user::rw--,group::rwx-,other::rw-");
       fail();
     } catch (IllegalArgumentException e) {
-      LOG.info("EXPECTED: " + e);
+      LOG.info("EXPECTED: {}", e);
     }
 
     new AclPermissionParam(
@@ -343,21 +343,21 @@ public class TestParam {
       new AclPermissionParam("user:r-,group:rwx,other:rw-");
       fail();
     } catch (IllegalArgumentException e) {
-      LOG.info("EXPECTED: " + e);
+      LOG.info("EXPECTED: {}", e);
     }
 
     try {
       new AclPermissionParam("default:::r-,default:group::rwx,other::rw-");
       fail();
     } catch (IllegalArgumentException e) {
-      LOG.info("EXPECTED: " + e);
+      LOG.info("EXPECTED: {}", e);
     }
 
     try {
       new AclPermissionParam("user:r-,group::rwx,other:rw-,mask:rw-,temp::rwx");
       fail();
     } catch (IllegalArgumentException e) {
-      LOG.info("EXPECTED: " + e);
+      LOG.info("EXPECTED: {}", e);
     }
   }
 
@@ -459,42 +459,42 @@ public class TestParam {
       new FsActionParam("rw");
       fail();
     } catch(IllegalArgumentException e) {
-      LOG.info("EXPECTED: " + e);
+      LOG.info("EXPECTED: {}", e);
     }
 
     try {
       new FsActionParam("qwx");
       fail();
     } catch(IllegalArgumentException e) {
-      LOG.info("EXPECTED: " + e);
+      LOG.info("EXPECTED: {}", e);
     }
 
     try {
       new FsActionParam("qrwx");
       fail();
     } catch(IllegalArgumentException e) {
-      LOG.info("EXPECTED: " + e);
+      LOG.info("EXPECTED: {}", e);
     }
 
     try {
       new FsActionParam("rwxx");
       fail();
     } catch(IllegalArgumentException e) {
-      LOG.info("EXPECTED: " + e);
+      LOG.info("EXPECTED: {}", e);
     }
 
     try {
       new FsActionParam("xwr");
       fail();
     } catch(IllegalArgumentException e) {
-      LOG.info("EXPECTED: " + e);
+      LOG.info("EXPECTED: {}", e);
     }
 
     try {
       new FsActionParam("r-w");
       fail();
     } catch(IllegalArgumentException e) {
-      LOG.info("EXPECTED: " + e);
+      LOG.info("EXPECTED: {}", e);
     }
   }
 

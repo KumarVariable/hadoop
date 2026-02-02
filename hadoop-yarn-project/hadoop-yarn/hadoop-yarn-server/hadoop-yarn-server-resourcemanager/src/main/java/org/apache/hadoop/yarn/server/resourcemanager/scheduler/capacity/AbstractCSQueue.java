@@ -878,7 +878,7 @@ public abstract class AbstractCSQueue implements CSQueue {
           if (Resources.lessThan(resourceCalculator, clusterResource,
               newTotalWithoutReservedResource, currentLimitResource)) {
             if (LOG.isDebugEnabled()) {
-              LOG.debug("try to use reserved: " + getQueuePath()
+              LOG.debug("try to use reserved: {}", getQueuePath()
                   + " usedResources: " + usageTracker.getQueueUsage().getUsed()
                   + ", clusterResources: " + clusterResource
                   + ", reservedResources: " + resourceCouldBeUnreserved
@@ -892,7 +892,7 @@ public abstract class AbstractCSQueue implements CSQueue {
 
         // Can not assign to this queue
         if (LOG.isDebugEnabled()) {
-          LOG.debug("Failed to assign to queue: " + getQueuePath()
+          LOG.debug("Failed to assign to queue: {}", getQueuePath()
               + " nodePartition: " + nodePartition
               + ", usedResources: " + usageTracker.getQueueUsage().getUsed(nodePartition)
               + ", clusterResources: " + clusterResource
@@ -903,7 +903,7 @@ public abstract class AbstractCSQueue implements CSQueue {
         return false;
       }
       if (LOG.isDebugEnabled()) {
-        LOG.debug("Check assign to queue: " + getQueuePath()
+        LOG.debug("Check assign to queue: {}", getQueuePath()
             + " nodePartition: " + nodePartition
             + ", usedResources: " + usageTracker.getQueueUsage().getUsed(nodePartition)
             + ", clusterResources: " + clusterResource
@@ -1094,7 +1094,7 @@ public abstract class AbstractCSQueue implements CSQueue {
             Resources.add(usageTracker.getQueueUsage().getUsed(partition), netAllocated),
             maxResourceLimit)) {
           if (LOG.isDebugEnabled()) {
-            LOG.debug("Used resource=" + usageTracker.getQueueUsage().getUsed(partition)
+            LOG.debug("Used resource={}", usageTracker.getQueueUsage().getUsed(partition)
                 + " exceeded maxResourceLimit of the queue ="
                 + maxResourceLimit);
           }
@@ -1136,7 +1136,7 @@ public abstract class AbstractCSQueue implements CSQueue {
     this.writeLock.lock();
     try {
       if (getState() == QueueState.RUNNING) {
-        LOG.info("The specified queue:" + getQueuePath()
+        LOG.info("The specified queue:{}", getQueuePath()
             + " is already in the RUNNING state.");
       } else {
         CSQueue parentQueue = parent;
@@ -1187,7 +1187,7 @@ public abstract class AbstractCSQueue implements CSQueue {
       if (getState() == QueueState.STOPPED) {
         updateQueueState(QueueState.DRAINING);
       }
-      LOG.info("Recover draining state for queue " + this.getQueuePath());
+      LOG.info("Recover draining state for queue {}", this.getQueuePath());
       if (parent != null && parent.getState() == QueueState.STOPPED) {
         ((AbstractCSQueue) parent).recoverDrainingState();
       }
@@ -1252,7 +1252,7 @@ public abstract class AbstractCSQueue implements CSQueue {
         ret.setResourceValue(i,
             (long) (nResourceInformation.getValue() * ratio));
         if (LOG.isDebugEnabled()) {
-          LOG.debug("Updating min resource for Queue: " + getQueuePath() + " as " + ret
+          LOG.debug("Updating min resource for Queue: {}", getQueuePath() + " as " + ret
               .getResourceInformation(i) + ", Actual resource: "
               + nResourceInformation.getValue() + ", ratio: " + ratio);
         }
@@ -1354,7 +1354,7 @@ public abstract class AbstractCSQueue implements CSQueue {
           newEffectiveMaxResource);
 
       if (LOG.isDebugEnabled()) {
-        LOG.debug("Updating queue:" + getQueuePath()
+        LOG.debug("Updating queue:{}", getQueuePath()
             + " with effective minimum resource=" + newEffectiveMinResource
             + "and effective maximum resource="
             + newEffectiveMaxResource);

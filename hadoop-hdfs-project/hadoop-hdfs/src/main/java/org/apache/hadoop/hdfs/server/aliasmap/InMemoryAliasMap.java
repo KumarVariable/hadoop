@@ -386,7 +386,7 @@ public class InMemoryAliasMap implements InMemoryAliasMapProtocol,
     } finally {
       // delete the archive.
       if(!FileUtil.fullyDelete(tarname)) {
-        LOG.warn("Failed to fully delete aliasmap archive: " + tarname);
+        LOG.warn("Failed to fully delete aliasmap archive: {}", tarname);
       }
     }
   }

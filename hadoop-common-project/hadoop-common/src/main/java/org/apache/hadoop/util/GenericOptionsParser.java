@@ -353,7 +353,7 @@ public class GenericOptionsParser {
       Path p = localFs.makeQualified(new Path(fileName));
       localFs.getFileStatus(p);
       if(LOG.isDebugEnabled()) {
-        LOG.debug("setting conf tokensFile: " + fileName);
+        LOG.debug("setting conf tokensFile: {}", fileName);
       }
       UserGroupInformation.getCurrentUser().addCredentials(
           Credentials.readTokenStorageFile(p, conf));

@@ -136,7 +136,7 @@ class SharedCacheUploader implements Callable<Boolean> {
       // create the temporary file
       tempPath = new Path(directoryPath, getTemporaryFileName(actualPath));
       if (!uploadFile(actualPath, tempPath)) {
-        LOG.warn("Could not copy the file to the shared cache at " + tempPath);
+        LOG.warn("Could not copy the file to the shared cache at {}", tempPath);
         return false;
       }
 
@@ -165,11 +165,11 @@ class SharedCacheUploader implements Callable<Boolean> {
           (short)conf.getInt(YarnConfiguration.SHARED_CACHE_NM_UPLOADER_REPLICATION_FACTOR,
               YarnConfiguration.DEFAULT_SHARED_CACHE_NM_UPLOADER_REPLICATION_FACTOR);
       fs.setReplication(finalPath, replication);
-      LOG.info("File " + actualPath.getName() +
+      LOG.info("File {}", actualPath.getName() +
           " was uploaded to the shared cache at " + finalPath);
       return true;
     } catch (IOException e) {
-      LOG.warn("Exception while uploading the file " + localPath.getName(), e);
+      LOG.warn("Exception while uploading the file {}", localPath.getName(), e);
       // in case an exception is thrown, delete the temp file
       deleteTempFile(tempPath);
       throw e;

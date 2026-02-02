@@ -174,7 +174,7 @@ public class TestRMAppAttemptTransitions {
       try {
         applicationAttempt.handle(event);
       } catch (Throwable t) {
-        LOG.error("Error in handling event type " + event.getType()
+        LOG.error("Error in handling event type {}", event.getType()
             + " for application " + appID, t);
       }
     }
@@ -194,7 +194,7 @@ public class TestRMAppAttemptTransitions {
       try {
         application.handle(event);
       } catch (Throwable t) {
-        LOG.error("Error in handling event type " + event.getType()
+        LOG.error("Error in handling event type {}", event.getType()
             + " for application " + application.getApplicationId(), t);
       }
     }

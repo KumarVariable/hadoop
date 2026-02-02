@@ -80,7 +80,7 @@ public class AppToFlowTableRW extends BaseTableRW<AppToFlowTable> {
     appToFlowTableDescp.addFamily(mappCF);
 
     admin.createTable(appToFlowTableDescp);
-    LOG.info("Status of table creation for " + table.getNameAsString() + "="
+    LOG.info("Status of table creation for {}", table.getNameAsString() + "="
         + admin.tableExists(table));
   }
 }

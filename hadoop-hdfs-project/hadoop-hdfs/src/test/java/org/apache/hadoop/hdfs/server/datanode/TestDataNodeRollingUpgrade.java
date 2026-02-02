@@ -141,7 +141,7 @@ public class TestDataNodeRollingUpgrade {
     assertFalse(trashFile.exists());
 
     // Now delete the file and ensure the corresponding block in trash
-    LOG.info("Deleting file " + pathToDelete + " during rolling upgrade");
+    LOG.info("Deleting file {}", pathToDelete + " during rolling upgrade");
     fs.delete(pathToDelete, false);
     assert(!fs.exists(pathToDelete));
     triggerHeartBeats();

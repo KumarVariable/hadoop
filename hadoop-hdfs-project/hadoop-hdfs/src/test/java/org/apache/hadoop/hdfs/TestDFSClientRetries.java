@@ -621,9 +621,9 @@ public class TestDFSClientRetries {
     boolean pass = busyTest(xcievers, threads, fileLen, timeWin, retries);
     long timestamp2 = Time.now();
     if ( pass ) {
-      LOG.info("Test 1 succeeded! Time spent: " + (timestamp2-timestamp)/1000.0 + " sec.");
+      LOG.info("Test 1 succeeded! Time spent: {}", (timestamp2-timestamp)/1000.0 + " sec.");
     } else {
-      LOG.warn("Test 1 failed, but relax. Time spent: " + (timestamp2-timestamp)/1000.0 + " sec.");
+      LOG.warn("Test 1 failed, but relax. Time spent: {}", (timestamp2-timestamp)/1000.0 + " sec.");
     }
     
     //
@@ -634,7 +634,7 @@ public class TestDFSClientRetries {
     pass = busyTest(xcievers, threads, fileLen, timeWin, retries);
     timestamp2 = Time.now();
     assertTrue(pass, "Something wrong! Test 2 got Exception with maxmum retries!");
-    LOG.info("Test 2 succeeded! Time spent: "  + (timestamp2-timestamp)/1000.0 + " sec.");
+    LOG.info("Test 2 succeeded! Time spent: {}", (timestamp2-timestamp)/1000.0 + " sec.");
     
     //
     // Test 3: might fail
@@ -645,9 +645,9 @@ public class TestDFSClientRetries {
     pass = busyTest(xcievers, threads, fileLen, timeWin, retries);
     timestamp2 = Time.now();
     if ( pass ) {
-      LOG.info("Test 3 succeeded! Time spent: " + (timestamp2-timestamp)/1000.0 + " sec.");
+      LOG.info("Test 3 succeeded! Time spent: {}", (timestamp2-timestamp)/1000.0 + " sec.");
     } else {
-      LOG.warn("Test 3 failed, but relax. Time spent: " + (timestamp2-timestamp)/1000.0 + " sec.");
+      LOG.warn("Test 3 failed, but relax. Time spent: {}", (timestamp2-timestamp)/1000.0 + " sec.");
     }
     
     //
@@ -659,7 +659,7 @@ public class TestDFSClientRetries {
     pass = busyTest(xcievers, threads, fileLen, timeWin, retries);
     timestamp2 = Time.now();
     assertTrue(pass, "Something wrong! Test 4 got Exception with maxmum retries!");
-    LOG.info("Test 4 succeeded! Time spent: "  + (timestamp2-timestamp)/1000.0 + " sec.");
+    LOG.info("Test 4 succeeded! Time spent: {}", (timestamp2-timestamp)/1000.0 + " sec.");
   }
 
   private boolean busyTest(int xcievers, int threads, int fileLen, int timeWin, int retries)
@@ -1150,7 +1150,7 @@ public class TestDFSClientRetries {
 
       //make sure it won't retry on exceptions like FileNotFoundException
       final Path nonExisting = new Path(dir, "nonExisting");
-      LOG.info("setPermission: " + nonExisting);
+      LOG.info("setPermission: {}", nonExisting);
       try {
         fs.setPermission(nonExisting, new FsPermission((short)0));
         fail();

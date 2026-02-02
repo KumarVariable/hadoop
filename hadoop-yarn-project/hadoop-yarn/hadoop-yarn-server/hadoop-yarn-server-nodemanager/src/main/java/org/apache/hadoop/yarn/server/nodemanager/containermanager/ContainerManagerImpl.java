@@ -500,7 +500,7 @@ public class ContainerManagerImpl extends CompositeService implements
           + "{} for an application {}", fc, appId);
     }
 
-    LOG.info("Recovering application " + appId);
+    LOG.info("Recovering application {}", appId);
     ApplicationImpl app = new ApplicationImpl(dispatcher, p.getUser(), fc,
         appId, creds, context, p.getAppLogAggregationInitedTime());
     context.getApplications().put(appId, app);
@@ -536,7 +536,7 @@ public class ContainerManagerImpl extends CompositeService implements
     ApplicationId appId =
         containerId.getApplicationAttemptId().getApplicationId();
 
-    LOG.info("Recovering " + containerId + " in state " + rcs.getStatus()
+    LOG.info("Recovering {}", containerId + " in state " + rcs.getStatus()
         + " with exit code " + rcs.getExitCode());
 
     Application app = context.getApplications().get(appId);
@@ -552,7 +552,7 @@ public class ContainerManagerImpl extends CompositeService implements
       if (rcs.getStatus() != RecoveredContainerStatus.COMPLETED) {
         LOG.warn(containerId + " has no corresponding application!");
       }
-      LOG.info("Adding " + containerId + " to recently stopped containers");
+      LOG.info("Adding {}", containerId + " to recently stopped containers");
       nodeStatusUpdater.addCompletedContainer(containerId);
     }
   }
@@ -587,7 +587,7 @@ public class ContainerManagerImpl extends CompositeService implements
       if (newContainers.isEmpty()) {
         break;
       }
-      LOG.info("Waiting for containers: " + newContainers);
+      LOG.info("Waiting for containers: {}", newContainers);
       Thread.sleep(sleepMsec);
     }
     if (waitIterations < 0) {
@@ -739,8 +739,8 @@ public class ContainerManagerImpl extends CompositeService implements
       }
     }
 
-    LOG.info("ContainerManager started at " + connectAddress);
-    LOG.info("ContainerManager bound to " + initialAddress);
+    LOG.info("ContainerManager started at {}", connectAddress);
+    LOG.info("ContainerManager bound to {}", initialAddress);
   }
 
   private NodeId buildNodeId(InetSocketAddress connectAddress,
@@ -785,7 +785,7 @@ public class ContainerManagerImpl extends CompositeService implements
     if (applications.isEmpty()) {
       return;
     }
-    LOG.info("Applications still running : " + applications.keySet());
+    LOG.info("Applications still running : {}", applications.keySet());
 
     if (this.context.getNMStateStore().canRecover()
         && !this.context.getDecommissioned()) {
@@ -1488,7 +1488,7 @@ public class ContainerManagerImpl extends CompositeService implements
       throws YarnException, IOException {
     String containerIDStr = containerID.toString();
     Container container = this.context.getContainers().get(containerID);
-    LOG.info("Stopping container with container Id: " + containerIDStr);
+    LOG.info("Stopping container with container Id: {}", containerIDStr);
 
     if (container == null) {
       if (!nodeStatusUpdater.isContainerRecentlyStopped(containerID)) {
@@ -1546,7 +1546,7 @@ public class ContainerManagerImpl extends CompositeService implements
     String containerIDStr = containerID.toString();
     Container container = this.context.getContainers().get(containerID);
 
-    LOG.info("Getting container-status for " + containerIDStr);
+    LOG.info("Getting container-status for {}", containerIDStr);
     authorizeGetAndStopContainerRequest(containerID, container, false,
         nmTokenIdentifier, remoteUser);
 
@@ -2027,7 +2027,7 @@ public class ContainerManagerImpl extends CompositeService implements
           new SignalContainersLauncherEvent(container,
               request.getCommand()));
     } else {
-      LOG.info("Container " + containerId + " no longer exists");
+      LOG.info("Container {}", containerId + " no longer exists");
     }
   }
 

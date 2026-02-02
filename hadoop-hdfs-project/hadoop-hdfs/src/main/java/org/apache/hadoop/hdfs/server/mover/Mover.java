@@ -427,7 +427,7 @@ public class Mover {
       }
       final BlockStoragePolicy policy = blockStoragePolicies[policyId];
       if (policy == null) {
-        LOG.warn("Failed to get the storage policy of file " + fullPath);
+        LOG.warn("Failed to get the storage policy of file {}", fullPath);
         return;
       }
       List<StorageType> types = policy.chooseStorageTypes(
@@ -452,7 +452,7 @@ public class Mover {
             // for EC striped mode files.
             // Mover tool will ignore to move the blocks if the storage policy
             // is not in EC Striped mode supported policies
-            LOG.warn("The storage policy " + policy.getName()
+            LOG.warn("The storage policy {}", policy.getName()
                 + " is not suitable for Striped EC files. "
                 + "So, Ignoring to move the blocks");
             return;
@@ -680,7 +680,7 @@ public class Mover {
     AtomicInteger retryCount = new AtomicInteger(0);
     // TODO: Need to limit the size of the pinned blocks to limit memory usage
     Map<Long, Set<DatanodeInfo>> excludedPinnedBlocks = new HashMap<>();
-    LOG.info("namenodes = " + namenodes);
+    LOG.info("namenodes = {}", namenodes);
 
     DefaultMetricsSystem.initialize("Mover");
     JvmMetrics.create("Mover",
@@ -925,7 +925,7 @@ public class Mover {
     try {
       System.exit(ToolRunner.run(new HdfsConfiguration(), new Cli(), args));
     } catch (Throwable e) {
-      LOG.error("Exiting " + Mover.class.getSimpleName()
+      LOG.error("Exiting {}", Mover.class.getSimpleName()
           + " due to an exception", e);
       System.exit(-1);
     }

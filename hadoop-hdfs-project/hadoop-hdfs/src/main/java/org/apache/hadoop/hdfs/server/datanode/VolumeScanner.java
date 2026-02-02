@@ -743,7 +743,7 @@ public class VolumeScanner extends SubjectInheritingThread {
       iter = volume.loadBlockIterator(bpid, BLOCK_ITERATOR_NAME);
       LOG.trace("{}: loaded block iterator for {}.", this, bpid);
     } catch (FileNotFoundException e) {
-      LOG.debug("{}: failed to load block iterator: " + e.getMessage(), this);
+      LOG.debug("{}: failed to load block iterator: {}", e.getMessage(), this);
     } catch (IOException e) {
       LOG.warn("{}: failed to load block iterator.", this, e);
     }

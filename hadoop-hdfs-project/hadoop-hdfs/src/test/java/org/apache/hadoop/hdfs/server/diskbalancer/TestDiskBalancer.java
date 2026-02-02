@@ -672,7 +672,7 @@ public class TestDiskBalancer {
       CountDownLatch removeDiskLatch = new CountDownLatch(1);
       AtomicInteger errorCount = new AtomicInteger(0);
 
-      LOG.info("FSDataSet: " + node.getFSDataset());
+      LOG.info("FSDataSet: {}", node.getFSDataset());
       final FsDatasetSpi<?> fsDatasetSpy = Mockito.spy(node.getFSDataset());
       doAnswer(new Answer<Object>() {
           public Object answer(InvocationOnMock invocation) {
@@ -700,7 +700,7 @@ public class TestDiskBalancer {
             try {
               removeDiskLatch.await();
             } catch (InterruptedException e) {
-              LOG.info("Encountered " + e);
+              LOG.info("Encountered {}", e);
             }
             LOG.info("Got disk removal notification, resuming copyBlocks!");
             diskBalancerMover.copyBlocks((VolumePair)(invocation
@@ -717,7 +717,7 @@ public class TestDiskBalancer {
       List<String> oldDirs = new ArrayList<String>(node.getConf().
           getTrimmedStringCollection(DFSConfigKeys.DFS_DATANODE_DATA_DIR_KEY));
       final String newDirs = oldDirs.get(0);
-      LOG.info("Reconfigure newDirs:" + newDirs);
+      LOG.info("Reconfigure newDirs:{}", newDirs);
       SubjectInheritingThread reconfigThread = new SubjectInheritingThread() {
         public void work() {
           try {

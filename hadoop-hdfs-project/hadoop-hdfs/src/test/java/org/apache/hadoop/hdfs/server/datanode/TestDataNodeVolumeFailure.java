@@ -932,7 +932,7 @@ public class TestDataNodeVolumeFailure {
   @Test
   @Timeout(value = 120)
   public void testVolumeFailureDuringStartup() throws Exception {
-    LOG.debug("Data dir: is " +  dataDir.getPath());
+    LOG.debug("Data dir: is {}", dataDir.getPath());
 
     // fail the volume
     data_fail = cluster.getInstanceStorageDir(1, 0);

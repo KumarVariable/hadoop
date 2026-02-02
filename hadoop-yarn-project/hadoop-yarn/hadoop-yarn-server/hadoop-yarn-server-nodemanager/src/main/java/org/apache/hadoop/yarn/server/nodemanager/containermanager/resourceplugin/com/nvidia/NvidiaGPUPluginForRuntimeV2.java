@@ -177,7 +177,7 @@ public class NvidiaGPUPluginForRuntimeV2 implements DevicePlugin,
         gpuMinorNumbersSB.append(device.getMinorNumber() + ",");
       }
       String minorNumbers = gpuMinorNumbersSB.toString();
-      LOG.info("Nvidia Docker v2 assigned GPU: " + minorNumbers);
+      LOG.info("Nvidia Docker v2 assigned GPU: {}", minorNumbers);
       return DeviceRuntimeSpec.Builder.newInstance()
           .addEnv(nvidiaVisibleDevices,
               minorNumbers.substring(0, minorNumbers.length() - 1))
@@ -422,7 +422,7 @@ public class NvidiaGPUPluginForRuntimeV2 implements DevicePlugin,
       Map.Entry<Set<Device>, Integer> element = iterator.next();
       if (availableDevices.containsAll(element.getKey())) {
         allocation.addAll(element.getKey());
-        LOG.info("Topology scheduler allocated: " + allocation);
+        LOG.info("Topology scheduler allocated: {}", allocation);
         return;
       }
     }
@@ -666,7 +666,7 @@ public class NvidiaGPUPluginForRuntimeV2 implements DevicePlugin,
       if (null != envBinaryPath) {
         if (new File(envBinaryPath).exists()) {
           pathOfGpuBinary = envBinaryPath;
-          LOG.info("Use nvidia gpu binary: " + pathOfGpuBinary);
+          LOG.info("Use nvidia gpu binary: {}", pathOfGpuBinary);
           return;
         }
       }
@@ -679,7 +679,7 @@ public class NvidiaGPUPluginForRuntimeV2 implements DevicePlugin,
         if (binaryFile.exists()) {
           found = true;
           pathOfGpuBinary = binaryFile.getAbsolutePath();
-          LOG.info("Found binary:" + pathOfGpuBinary);
+          LOG.info("Found binary:{}", pathOfGpuBinary);
           break;
         }
       }

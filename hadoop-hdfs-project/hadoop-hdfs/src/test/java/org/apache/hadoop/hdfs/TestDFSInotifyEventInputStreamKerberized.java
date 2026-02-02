@@ -113,7 +113,7 @@ public class TestDFSInotifyEventInputStreamKerberized {
     ugi.doAs(new PrivilegedExceptionAction<Void>() {
       @Override
       public Void run() throws Exception {
-        LOG.info("Current user is: " + UserGroupInformation.getCurrentUser()
+        LOG.info("Current user is: {}", UserGroupInformation.getCurrentUser()
             + " login user is:" + UserGroupInformation.getLoginUser());
         Configuration clientConf =
             new Configuration(cluster.getDfsCluster().getConfiguration(0));
@@ -126,7 +126,7 @@ public class TestDFSInotifyEventInputStreamKerberized {
           // verify we can poll
           EventBatch batch;
           while ((batch = eis.poll()) != null) {
-            LOG.info("txid: " + batch.getTxid());
+            LOG.info("txid: {}", batch.getTxid());
           }
           assertNull(eis.poll(), "poll should not return anything");
 

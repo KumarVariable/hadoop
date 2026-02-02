@@ -34,7 +34,7 @@ public class InlineDispatcher extends AsyncDispatcher {
   }
   @Override
   protected void dispatch(Event event) {
-      LOG.info("Dispatching the event " + event.getClass().getName() + "."
+      LOG.info("Dispatching the event {}", event.getClass().getName() + "."
         + event.toString());
 
     Class<? extends Enum> type = event.getType().getDeclaringClass();

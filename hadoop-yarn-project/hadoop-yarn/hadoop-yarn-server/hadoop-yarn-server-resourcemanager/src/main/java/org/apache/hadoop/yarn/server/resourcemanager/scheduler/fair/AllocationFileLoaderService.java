@@ -148,7 +148,7 @@ public class AllocationFileLoaderService extends AbstractService {
               lastReloadAttemptFailed = true;
             }
           } catch (IOException e) {
-            LOG.error("Exception while loading allocation file: " + e);
+            LOG.error("Exception while loading allocation file: {}", e);
           }
           try {
             Thread.sleep(reloadIntervalMs);
@@ -244,7 +244,7 @@ public class AllocationFileLoaderService extends AbstractService {
       reloadListener.onReload(null);
       return;
     }
-    LOG.info("Loading allocation file " + allocFile);
+    LOG.info("Loading allocation file {}", allocFile);
 
     // Read and parse the allocations file.
     DocumentBuilderFactory docBuilderFactory = XMLUtils.newSecureDocumentBuilderFactory();

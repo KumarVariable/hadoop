@@ -265,7 +265,7 @@ public class TestExternalBlockReader {
     }
 
     synchronized void addError(String text) {
-      LOG.error("SyntheticReplicaAccessor error: " + text);
+      LOG.error("SyntheticReplicaAccessor error: {}", text);
       error = error + prefix + text;
       prefix = "; ";
     }

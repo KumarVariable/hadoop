@@ -203,7 +203,7 @@ public class ServiceClient extends AppAdminClient implements SliderExitCodes,
           fileName);
     }
     Path filePath = new Path(file.getAbsolutePath());
-    LOG.info("Loading service definition from local FS: " + filePath);
+    LOG.info("Loading service definition from local FS: {}", filePath);
     Service service = jsonSerDeser
         .load(FileSystem.getLocal(getConfig()), filePath);
     if (!StringUtils.isEmpty(serviceName)) {
@@ -753,11 +753,11 @@ public class ServiceClient extends AppAdminClient implements SliderExitCodes,
         // try to stop the app gracefully.
         StopRequestProto request = StopRequestProto.newBuilder().build();
         proxy.stop(request);
-        LOG.info("Service " + serviceName + " is being gracefully stopped...");
+        LOG.info("Service {}", serviceName + " is being gracefully stopped...");
       } else {
         yarnClient.killApplication(currentAppId,
             serviceName + " is forcefully killed by user!");
-        LOG.info("Forcefully kill the service: " + serviceName);
+        LOG.info("Forcefully kill the service: {}", serviceName);
         cleanUpRegistry(serviceName);
         return EXIT_SUCCESS;
       }
@@ -773,7 +773,7 @@ public class ServiceClient extends AppAdminClient implements SliderExitCodes,
         Thread.sleep(2000);
         report = yarnClient.getApplicationReport(currentAppId);
         if (terminatedStates.contains(report.getYarnApplicationState())) {
-          LOG.info("Service " + serviceName + " is stopped.");
+          LOG.info("Service {}", serviceName + " is stopped.");
           break;
         }
         // Forcefully kill after 10 seconds.
@@ -785,7 +785,7 @@ public class ServiceClient extends AppAdminClient implements SliderExitCodes,
           break;
         }
         if (++pollCount % 10 == 0) {
-          LOG.info("Waiting for service " + serviceName + " to be stopped.");
+          LOG.info("Waiting for service {}", serviceName + " to be stopped.");
         }
       }
     } catch (IOException | YarnException | InterruptedException e) {
@@ -854,7 +854,7 @@ public class ServiceClient extends AppAdminClient implements SliderExitCodes,
       LOG.info("Successfully destroyed service {}", serviceName);
       return ret;
     } else if (ret == EXIT_NOT_FOUND) {
-      LOG.error("Error on destroy '" + serviceName + "': not found.");
+      LOG.error("Error on destroy '{}", serviceName + "': not found.");
       return ret;
     } else {
       LOG.error("Error on destroy '" + serviceName + "': error cleaning up " +
@@ -922,7 +922,7 @@ public class ServiceClient extends AppAdminClient implements SliderExitCodes,
     String zkPath = ServiceRegistryUtils.mkServiceHomePath(user, serviceName);
     if (curatorFramework.checkExists().forPath(zkPath) != null) {
       curatorFramework.delete().deletingChildrenIfNeeded().forPath(zkPath);
-      LOG.info("Deleted zookeeper path: " + zkPath);
+      LOG.info("Deleted zookeeper path: {}", zkPath);
       return true;
     } else {
       LOG.info(
@@ -1176,7 +1176,7 @@ public class ServiceClient extends AppAdminClient implements SliderExitCodes,
       }
       localResources.put("sysfs", localResource);
       if (!tmpDir.delete()) {
-        LOG.warn("Failed to delete temp file: " + tmpDir.getAbsolutePath());
+        LOG.warn("Failed to delete temp file: {}", tmpDir.getAbsolutePath());
       }
     } else {
       throw new IOException("Fail to localize sysfs resource.");
@@ -1303,7 +1303,7 @@ public class ServiceClient extends AppAdminClient implements SliderExitCodes,
             libPath, "lib", false);
     Path dependencyLibTarGzip = fs.getDependencyTarGzip();
     if (actionDependency(null, false) == EXIT_SUCCESS) {
-      LOG.info("Loading lib tar from " + dependencyLibTarGzip);
+      LOG.info("Loading lib tar from {}", dependencyLibTarGzip);
       fs.submitTarGzipAndUpdate(localResources);
     } else {
       if (dependencyLibTarGzip != null) {
@@ -1348,7 +1348,7 @@ public class ServiceClient extends AppAdminClient implements SliderExitCodes,
         localResources.put(localFilePath.getName(), localResource);
         hasAMLog4j = true;
       } else {
-        LOG.warn("AM log4j property file doesn't exist: " + localFile);
+        LOG.warn("AM log4j property file doesn't exist: {}", localFile);
       }
     }
     return hasAMLog4j;
@@ -1383,7 +1383,7 @@ public class ServiceClient extends AppAdminClient implements SliderExitCodes,
       service.setId(appId.toString());
       // write app definition on to hdfs
       Path appJson = ServiceApiUtil.writeAppDefinition(fs, appDir, service);
-      LOG.info("Persisted service " + service.getName() + " at " + appJson);
+      LOG.info("Persisted service {}", service.getName() + " at " + appJson);
       return appId;
     } else {
       LOG.info("Finalize service {} upgrade", serviceName);
@@ -1475,11 +1475,11 @@ public class ServiceClient extends AppAdminClient implements SliderExitCodes,
     }
     String principalName = service.getKerberosPrincipal().getPrincipalName();
     if (StringUtils.isEmpty(principalName)) {
-      LOG.warn("No Kerberos principal name specified for " + service.getName());
+      LOG.warn("No Kerberos principal name specified for {}", service.getName());
       return;
     }
     if (StringUtils.isEmpty(service.getKerberosPrincipal().getKeytab())) {
-      LOG.warn("No Kerberos keytab specified for " + service.getName());
+      LOG.warn("No Kerberos keytab specified for {}", service.getName());
       return;
     }
 
@@ -1491,7 +1491,7 @@ public class ServiceClient extends AppAdminClient implements SliderExitCodes,
     }
 
     if ("file".equals(keytabURI.getScheme())) {
-      LOG.info("Using a keytab from localhost: " + keytabURI);
+      LOG.info("Using a keytab from localhost: {}", keytabURI);
     } else {
       Path keytabPath = new Path(keytabURI);
       if (!fileSystem.getFileSystem().exists(keytabPath)) {
@@ -1503,7 +1503,7 @@ public class ServiceClient extends AppAdminClient implements SliderExitCodes,
           LocalResourceType.FILE, LocalResourceVisibility.PRIVATE);
       localResource.put(String.format(YarnServiceConstants.KEYTAB_LOCATION,
           service.getName()), keytabRes);
-      LOG.info("Adding " + service.getName() + "'s keytab for "
+      LOG.info("Adding {}", service.getName() + "'s keytab for "
           + "localization, uri = " + keytabPath);
     }
   }

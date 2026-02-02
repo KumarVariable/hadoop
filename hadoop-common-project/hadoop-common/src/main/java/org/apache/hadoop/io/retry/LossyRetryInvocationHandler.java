@@ -52,7 +52,7 @@ public class LossyRetryInvocationHandler<T> extends RetryInvocationHandler<T> {
     if (retryCount < this.numToDrop) {
       RetryCount.set(++retryCount);
       if (LOG.isDebugEnabled()) {
-        LOG.debug("Drop the response. Current retryCount == " + retryCount);
+        LOG.debug("Drop the response. Current retryCount == {}", retryCount);
       }
       throw new RetriableException("Fake Exception");
     } else {

@@ -174,7 +174,7 @@ public class TestLeaseRecovery2 {
     int size = AppendTestUtil.nextInt((int) BLOCK_SIZE);
     String filestr = "/testCloseWhileRecoverLease";
 
-    AppendTestUtil.LOG.info("filestr=" + filestr);
+    AppendTestUtil.LOG.info("filestr={}", filestr);
     Path filepath = new Path(filestr);
     FSDataOutputStream stm = dfs.create(filepath, true, BUF_SIZE,
         REPLICATION_NUM, BLOCK_SIZE);
@@ -197,7 +197,7 @@ public class TestLeaseRecovery2 {
       DataNodeTestUtils.pauseIBR(dn);
     }
 
-    AppendTestUtil.LOG.info("size=" + size);
+    AppendTestUtil.LOG.info("size={}", size);
     stm.write(buffer, 0, size);
 
     // hflush file
@@ -240,13 +240,13 @@ public class TestLeaseRecovery2 {
   private Path createFile(final String filestr, final int size,
       final boolean triggerLeaseRenewerInterrupt)
   throws IOException, InterruptedException {
-    AppendTestUtil.LOG.info("filestr=" + filestr);
+    AppendTestUtil.LOG.info("filestr={}", filestr);
     Path filepath = new Path(filestr);
     FSDataOutputStream stm = dfs.create(filepath, true, BUF_SIZE,
       REPLICATION_NUM, BLOCK_SIZE);
     assertTrue(dfs.dfs.exists(filestr));
 
-    AppendTestUtil.LOG.info("size=" + size);
+    AppendTestUtil.LOG.info("size={}", size);
     stm.write(buffer, 0, size);
 
     // hflush file
@@ -267,7 +267,7 @@ public class TestLeaseRecovery2 {
     }
 
     while (!dfs.recoverLease(filepath)) {
-      AppendTestUtil.LOG.info("sleep " + 5000 + "ms");
+      AppendTestUtil.LOG.info("sleep {}", 5000 + "ms");
       Thread.sleep(5000);
     }
   }
@@ -283,7 +283,7 @@ public class TestLeaseRecovery2 {
       throws IOException, InterruptedException {
     FileSystem dfs2 = getFSAsAnotherUser(conf);
     for(int i = 0; i < 10; i++) {
-      AppendTestUtil.LOG.info("i=" + i);
+      AppendTestUtil.LOG.info("i={}", i);
       try {
         dfs2.create(filepath, false, BUF_SIZE, (short)1, BLOCK_SIZE);
         fail("Creation of an existing file should never succeed.");
@@ -293,7 +293,7 @@ public class TestLeaseRecovery2 {
         return; // expected
       } catch(IOException ioe) {
         AppendTestUtil.LOG.warn("UNEXPECTED ", ioe);
-        AppendTestUtil.LOG.info("sleep " + 5000 + "ms");
+        AppendTestUtil.LOG.info("sleep {}", 5000 + "ms");
         try {Thread.sleep(5000);} catch (InterruptedException e) {}
       }
     }
@@ -346,7 +346,7 @@ public class TestLeaseRecovery2 {
   public void testHardLeaseRecovery() throws Exception {
     //create a file
     String filestr = "/hardLeaseRecovery";
-    AppendTestUtil.LOG.info("filestr=" + filestr);
+    AppendTestUtil.LOG.info("filestr={}", filestr);
     Path filepath = new Path(filestr);
     FSDataOutputStream stm = dfs.create(filepath, true,
         BUF_SIZE, REPLICATION_NUM, BLOCK_SIZE);
@@ -354,7 +354,7 @@ public class TestLeaseRecovery2 {
 
     // write bytes into the file.
     int size = AppendTestUtil.nextInt(FILE_SIZE);
-    AppendTestUtil.LOG.info("size=" + size);
+    AppendTestUtil.LOG.info("size={}", size);
     stm.write(buffer, 0, size);
 
     // hflush file
@@ -413,7 +413,7 @@ public class TestLeaseRecovery2 {
     //create a file
     // create a random file name
     String filestr = "/foo" + AppendTestUtil.nextInt();
-    AppendTestUtil.LOG.info("filestr=" + filestr);
+    AppendTestUtil.LOG.info("filestr={}", filestr);
     Path filepath = new Path(filestr);
     FSDataOutputStream stm = dfs.create(filepath, true,
         BUF_SIZE, REPLICATION_NUM, BLOCK_SIZE);
@@ -421,7 +421,7 @@ public class TestLeaseRecovery2 {
 
     // write random number of bytes into it.
     int size = AppendTestUtil.nextInt(FILE_SIZE);
-    AppendTestUtil.LOG.info("size=" + size);
+    AppendTestUtil.LOG.info("size={}", size);
     stm.write(buffer, 0, size);
 
     // hflush file
@@ -445,20 +445,20 @@ public class TestLeaseRecovery2 {
 
       boolean done = false;
       for(int i = 0; i < 10 && !done; i++) {
-        AppendTestUtil.LOG.info("i=" + i);
+        AppendTestUtil.LOG.info("i={}", i);
         try {
           dfs2.create(filepath, false, BUF_SIZE, REPLICATION_NUM, BLOCK_SIZE);
           fail("Creation of an existing file should never succeed.");
         } catch (FileAlreadyExistsException ex) {
           done = true;
         } catch (AlreadyBeingCreatedException ex) {
-          AppendTestUtil.LOG.info("GOOD! got " + ex.getMessage());
+          AppendTestUtil.LOG.info("GOOD! got {}", ex.getMessage());
         } catch (IOException ioe) {
           AppendTestUtil.LOG.warn("UNEXPECTED IOException", ioe);
         }
 
         if (!done) {
-          AppendTestUtil.LOG.info("sleep " + 5000 + "ms");
+          AppendTestUtil.LOG.info("sleep {}", 5000 + "ms");
           try {Thread.sleep(5000);} catch (InterruptedException e) {}
         }
       }
@@ -519,14 +519,14 @@ public class TestLeaseRecovery2 {
 
     //create a file
     String fileStr = "/hardLeaseRecovery";
-    AppendTestUtil.LOG.info("filestr=" + fileStr);
+    AppendTestUtil.LOG.info("filestr={}", fileStr);
     Path filePath = new Path(fileStr);
     FSDataOutputStream stm = dfs.create(filePath, true,
         BUF_SIZE, REPLICATION_NUM, BLOCK_SIZE);
     assertTrue(dfs.dfs.exists(fileStr));
 
     // write bytes into the file.
-    AppendTestUtil.LOG.info("size=" + size);
+    AppendTestUtil.LOG.info("size={}", size);
     stm.write(buffer, 0, size);
     
     String originalLeaseHolder = NameNodeAdapter.getLeaseHolderForPath(

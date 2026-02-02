@@ -212,7 +212,7 @@ class Checkpointer extends Daemon {
     sig.validateStorageInfo(bnImage);
 
     long lastApplied = bnImage.getLastAppliedTxId();
-    LOG.debug("Doing checkpoint. Last applied: " + lastApplied);
+    LOG.debug("Doing checkpoint. Last applied: {}", lastApplied);
     RemoteEditLogManifest manifest =
       getRemoteNamenodeProxy().getEditLogManifest(bnImage.getLastAppliedTxId() + 1);
 
@@ -244,7 +244,7 @@ class Checkpointer extends Daemon {
       }
 
       if(needReloadImage) {
-        LOG.info("Loading image with txid " + sig.mostRecentCheckpointTxId);
+        LOG.info("Loading image with txid {}", sig.mostRecentCheckpointTxId);
         backupNode.namesystem.writeLock(RwLockMode.GLOBAL);
         try {
           File file = bnStorage.findImageFile(NameNodeFile.IMAGE,

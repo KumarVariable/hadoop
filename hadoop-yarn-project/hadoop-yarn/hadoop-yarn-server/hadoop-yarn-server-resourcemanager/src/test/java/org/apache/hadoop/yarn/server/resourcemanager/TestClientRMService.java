@@ -249,7 +249,7 @@ public class TestClientRMService {
     conf = new Configuration();
     rpc = YarnRPC.create(conf);
     InetSocketAddress rmAddress = rm.getClientRMService().getBindAddress();
-    LOG.info("Connecting to ResourceManager at " + rmAddress);
+    LOG.info("Connecting to ResourceManager at {}", rmAddress);
     client = (ApplicationClientProtocol) rpc.getProxy(
         ApplicationClientProtocol.class, rmAddress, conf);
 
@@ -297,7 +297,7 @@ public class TestClientRMService {
     conf = new Configuration();
     rpc = YarnRPC.create(conf);
     InetSocketAddress rmAddress = rm.getClientRMService().getBindAddress();
-    LOG.info("Connecting to ResourceManager at " + rmAddress);
+    LOG.info("Connecting to ResourceManager at {}", rmAddress);
     client = (ApplicationClientProtocol) rpc.getProxy(
         ApplicationClientProtocol.class, rmAddress, conf);
 
@@ -2145,7 +2145,7 @@ public class TestClientRMService {
     conf = new Configuration();
     rpc = YarnRPC.create(conf);
     InetSocketAddress rmAddress = rm.getClientRMService().getBindAddress();
-    LOG.info("Connecting to ResourceManager at " + rmAddress);
+    LOG.info("Connecting to ResourceManager at {}", rmAddress);
     client = (ApplicationClientProtocol) rpc.getProxy(
         ApplicationClientProtocol.class, rmAddress, conf);
 
@@ -2206,7 +2206,7 @@ public class TestClientRMService {
     conf = new Configuration();
     rpc = YarnRPC.create(conf);
     InetSocketAddress rmAddress = rm.getClientRMService().getBindAddress();
-    LOG.info("Connecting to ResourceManager at " + rmAddress);
+    LOG.info("Connecting to ResourceManager at {}", rmAddress);
     client = (ApplicationClientProtocol) rpc.getProxy(
         ApplicationClientProtocol.class, rmAddress, conf);
 
@@ -2278,7 +2278,7 @@ public class TestClientRMService {
     conf = new Configuration();
     rpc = YarnRPC.create(conf);
     InetSocketAddress rmAddress = rm.getClientRMService().getBindAddress();
-    LOG.info("Connecting to ResourceManager at " + rmAddress);
+    LOG.info("Connecting to ResourceManager at {}", rmAddress);
     client = (ApplicationClientProtocol) rpc.getProxy(
         ApplicationClientProtocol.class, rmAddress, conf);
 
@@ -2330,7 +2330,7 @@ public class TestClientRMService {
     conf = new Configuration();
     rpc = YarnRPC.create(conf);
     InetSocketAddress rmAddress = rm.getClientRMService().getBindAddress();
-    LOG.info("Connecting to ResourceManager at " + rmAddress);
+    LOG.info("Connecting to ResourceManager at {}", rmAddress);
     client = (ApplicationClientProtocol) rpc.getProxy(
         ApplicationClientProtocol.class, rmAddress, conf);
 
@@ -2422,7 +2422,7 @@ public class TestClientRMService {
     conf = new Configuration();
     rpc = YarnRPC.create(conf);
     InetSocketAddress rmAddress = rm.getClientRMService().getBindAddress();
-    LOG.info("Connecting to ResourceManager at " + rmAddress);
+    LOG.info("Connecting to ResourceManager at {}", rmAddress);
     client = (ApplicationClientProtocol) rpc.getProxy(
         ApplicationClientProtocol.class, rmAddress, conf);
 
@@ -2598,7 +2598,7 @@ public class TestClientRMService {
 
       rpc = YarnRPC.create(conf);
       InetSocketAddress rmAddress = rm.getClientRMService().getBindAddress();
-      LOG.info("Connecting to ResourceManager at " + rmAddress);
+      LOG.info("Connecting to ResourceManager at {}", rmAddress);
       client = (ApplicationClientProtocol) rpc.getProxy(
           ApplicationClientProtocol.class, rmAddress, conf);
 
@@ -2628,7 +2628,7 @@ public class TestClientRMService {
 
     rpc = YarnRPC.create(conf);
     InetSocketAddress rmAddress = rm.getClientRMService().getBindAddress();
-    LOG.info("Connecting to ResourceManager at " + rmAddress);
+    LOG.info("Connecting to ResourceManager at {}", rmAddress);
     client = (ApplicationClientProtocol) rpc.getProxy(
         ApplicationClientProtocol.class, rmAddress, conf);
 
@@ -2761,7 +2761,7 @@ public class TestClientRMService {
     conf = new Configuration();
     rpc = YarnRPC.create(conf);
     InetSocketAddress rmAddress = rm.getClientRMService().getBindAddress();
-    LOG.info("Connecting to ResourceManager at " + rmAddress);
+    LOG.info("Connecting to ResourceManager at {}", rmAddress);
     client = (ApplicationClientProtocol) rpc.getProxy(
         ApplicationClientProtocol.class, rmAddress, conf);
 
@@ -2822,7 +2822,7 @@ public class TestClientRMService {
     conf = new Configuration();
     rpc = YarnRPC.create(conf);
     InetSocketAddress rmAddress = rm.getClientRMService().getBindAddress();
-    LOG.info("Connecting to ResourceManager at " + rmAddress);
+    LOG.info("Connecting to ResourceManager at {}", rmAddress);
     client = (ApplicationClientProtocol) rpc.getProxy(
         ApplicationClientProtocol.class, rmAddress, conf);
 

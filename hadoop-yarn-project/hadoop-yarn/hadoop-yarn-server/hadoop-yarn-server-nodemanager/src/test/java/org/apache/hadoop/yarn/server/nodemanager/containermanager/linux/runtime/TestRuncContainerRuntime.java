@@ -435,7 +435,7 @@ public class TestRuncContainerRuntime {
       when(localDirsHandler.getLocalPathForWrite(anyString()))
           .thenReturn(new Path(tmpPath));
     } catch (IOException ioe) {
-      LOG.info("LocalDirsHandler failed" + ioe);
+      LOG.info("LocalDirsHandler failed{}", ioe);
     }
     return mockNMContext;
   }
@@ -836,7 +836,7 @@ public class TestRuncContainerRuntime {
       runtime.launchContainer(builder.build());
       fail("Expected a launch container failure due to invalid mount.");
     } catch (ContainerExecutionException e) {
-      LOG.info("Caught expected exception : " + e);
+      LOG.info("Caught expected exception : {}", e);
     }
   }
 
@@ -891,7 +891,7 @@ public class TestRuncContainerRuntime {
       runtime.launchContainer(builder.build());
       fail("Expected a launch container failure due to invalid mount.");
     } catch (ContainerExecutionException e) {
-      LOG.info("Caught expected exception : " + e);
+      LOG.info("Caught expected exception : {}", e);
     }
   }
 
@@ -951,7 +951,7 @@ public class TestRuncContainerRuntime {
       runtime.launchContainer(builder.build());
       fail("Expected a launch container failure due to invalid mount.");
     } catch (ContainerExecutionException e) {
-      LOG.info("Caught expected exception : " + e);
+      LOG.info("Caught expected exception : {}", e);
     }
   }
 
@@ -969,7 +969,7 @@ public class TestRuncContainerRuntime {
       runtime.launchContainer(builder.build());
       fail("Expected a launch container failure due to invalid mount.");
     } catch (ContainerExecutionException e) {
-      LOG.info("Caught expected exception : " + e);
+      LOG.info("Caught expected exception : {}", e);
     }
   }
 
@@ -988,7 +988,7 @@ public class TestRuncContainerRuntime {
       runtime.launchContainer(builder.build());
       fail("Expected a launch container failure due to invalid mount.");
     } catch (ContainerExecutionException e) {
-      LOG.info("Caught expected exception : " + e);
+      LOG.info("Caught expected exception : {}", e);
     }
   }
 

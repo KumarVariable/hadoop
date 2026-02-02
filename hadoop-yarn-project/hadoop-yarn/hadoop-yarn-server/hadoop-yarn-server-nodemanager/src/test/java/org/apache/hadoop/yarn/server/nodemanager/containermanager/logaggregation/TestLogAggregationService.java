@@ -978,7 +978,7 @@ public class TestLogAggregationService extends BaseContainerManagerTest {
     String containerStr = containerId.toString();
     File containerLogDir = new File(appLogDir, containerStr);
     boolean created = containerLogDir.mkdirs();
-    LOG.info("Created Dir:" + containerLogDir.getAbsolutePath() + " status :"
+    LOG.info("Created Dir:{}", containerLogDir.getAbsolutePath() + " status :"
         + created);
     for (String fileType : fileName) {
       Writer writer11 = new FileWriter(new File(containerLogDir, fileType));
@@ -1072,7 +1072,7 @@ public class TestLogAggregationService extends BaseContainerManagerTest {
       valueStream = reader.next(key);
 
       while (valueStream != null) {
-        LOG.info("Found container " + key.toString());
+        LOG.info("Found container {}", key.toString());
         Map<String, String> perContainerMap = new HashMap<String, String>();
         logMap.put(key.toString(), perContainerMap);
 
@@ -1101,9 +1101,9 @@ public class TestLogAggregationService extends BaseContainerManagerTest {
               Arrays.copyOfRange(writtenLines, 3, writtenLines.length), "\n");
             perContainerMap.put(fileType, logContents);
 
-            LOG.info("LogType:" + fileType);
-            LOG.info("LogLength:" + fileLength);
-            LOG.info("Log Contents:\n" + perContainerMap.get(fileType));
+            LOG.info("LogType:{}", fileType);
+            LOG.info("LogLength:{}", fileLength);
+            LOG.info("Log Contents:\n{}", perContainerMap.get(fileType));
           } catch (EOFException eof) {
             break;
           }
@@ -1129,7 +1129,7 @@ public class TestLogAggregationService extends BaseContainerManagerTest {
           String expectedValue =
               containerStr + " Hello " + fileType + "!\nEnd of LogType:"
                   + fileType;
-          LOG.info("Expected log-content : " + new String(expectedValue));
+          LOG.info("Expected log-content : {}", new String(expectedValue));
           String foundValue = thisContainerMap.remove(fileType);
           assertNotNull(foundValue, cId + " " + fileType
               + " not present in aggregated log-file!");
@@ -2764,7 +2764,7 @@ public class TestLogAggregationService extends BaseContainerManagerTest {
           FileContext.getFileContext(qualifiedLogDir.toUri(), this.conf)
             .listStatus(appLogDir);
     } catch (FileNotFoundException fnf) {
-      LOG.info("Context file not vailable: " + fnf);
+      LOG.info("Context file not vailable: {}", fnf);
       return -1;
     }
     int count = 0;
@@ -2774,17 +2774,17 @@ public class TestLogAggregationService extends BaseContainerManagerTest {
       if (filename.contains(LogAggregationUtils.TMP_FILE_SUFFIX)
           || (lastLogFile != null && filename.contains(lastLogFile)
               && sizeLimited)) {
-        LOG.info("fileName :" + filename);
-        LOG.info("lastLogFile :" + lastLogFile);
+        LOG.info("fileName :{}", filename);
+        LOG.info("lastLogFile :{}", lastLogFile);
         return -1;
       }
       if (filename.contains(LogAggregationUtils
         .getNodeString(logAggregationService.getNodeId()))) {
-        LOG.info("Node list filename :" + filename);
+        LOG.info("Node list filename :{}", filename);
         count++;
       }
     }
-    LOG.info("File Count :" + count);
+    LOG.info("File Count :{}", count);
     return count;
   }
 

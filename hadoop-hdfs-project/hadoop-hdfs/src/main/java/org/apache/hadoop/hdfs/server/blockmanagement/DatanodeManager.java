@@ -1194,7 +1194,7 @@ public class DatanodeManager {
         // impact of repetitive DNS lookups later.
         final String message = "hostname cannot be resolved (ip="
             + ip + ", hostname=" + hostname + ")";
-        LOG.warn("Unresolved datanode registration: " + message);
+        LOG.warn("Unresolved datanode registration: {}", message);
         throw new DisallowedDatanodeException(nodeReg, message);
       }
       // update node registration with the ip and hostname from rpc request
@@ -1219,7 +1219,7 @@ public class DatanodeManager {
           nodeReg.getIpAddr(), nodeReg.getXferPort());
         
       if (nodeN != null && nodeN != nodeS) {
-        NameNode.LOG.info("BLOCK* registerDatanode: " + nodeN);
+        NameNode.LOG.info("BLOCK* registerDatanode: {}", nodeN);
         // nodeN previously served a different data storage, 
         // which is not served by anybody anymore.
         removeDatanode(nodeN);
@@ -1625,7 +1625,7 @@ public class DatanodeManager {
       try {
         ipAddr = InetAddress.getByName(hostStr).getHostAddress();
       } catch (UnknownHostException e) {
-        LOG.warn("Invalid hostname " + hostStr + " in hosts file");
+        LOG.warn("Invalid hostname {}", hostStr + " in hosts file");
       }
       dnId = new DatanodeID(ipAddr, hostStr, "", port,
           DFSConfigKeys.DFS_DATANODE_HTTP_DEFAULT_PORT,

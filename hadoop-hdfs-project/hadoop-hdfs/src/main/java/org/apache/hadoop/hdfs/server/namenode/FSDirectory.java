@@ -337,15 +337,15 @@ public class FSDirectory implements Closeable {
     this.aclsEnabled = conf.getBoolean(
         DFSConfigKeys.DFS_NAMENODE_ACLS_ENABLED_KEY,
         DFSConfigKeys.DFS_NAMENODE_ACLS_ENABLED_DEFAULT);
-    LOG.info("ACLs enabled? " + aclsEnabled);
+    LOG.info("ACLs enabled? {}", aclsEnabled);
     this.posixAclInheritanceEnabled = conf.getBoolean(
         DFSConfigKeys.DFS_NAMENODE_POSIX_ACL_INHERITANCE_ENABLED_KEY,
         DFSConfigKeys.DFS_NAMENODE_POSIX_ACL_INHERITANCE_ENABLED_DEFAULT);
-    LOG.info("POSIX ACL inheritance enabled? " + posixAclInheritanceEnabled);
+    LOG.info("POSIX ACL inheritance enabled? {}", posixAclInheritanceEnabled);
     this.xattrsEnabled = conf.getBoolean(
         DFSConfigKeys.DFS_NAMENODE_XATTRS_ENABLED_KEY,
         DFSConfigKeys.DFS_NAMENODE_XATTRS_ENABLED_DEFAULT);
-    LOG.info("XAttrs enabled? " + xattrsEnabled);
+    LOG.info("XAttrs enabled? {}", xattrsEnabled);
     this.xattrMaxSize = (int) conf.getLongBytes(
         DFSConfigKeys.DFS_NAMENODE_MAX_XATTR_SIZE_KEY,
         DFSConfigKeys.DFS_NAMENODE_MAX_XATTR_SIZE_DEFAULT);
@@ -863,7 +863,7 @@ public class FSDirectory implements Closeable {
     writeLock();
     try {
       int threads = (initThreads < 1) ? 1 : initThreads;
-      LOG.info("Initializing quota with " + threads + " thread(s)");
+      LOG.info("Initializing quota with {}", threads + " thread(s)");
       long start = Time.monotonicNow();
       QuotaCounts counts = new QuotaCounts.Builder().build();
       ForkJoinPool p = new ForkJoinPool(threads);
@@ -872,7 +872,7 @@ public class FSDirectory implements Closeable {
       p.execute(task);
       task.join();
       p.shutdown();
-      LOG.info("Quota initialization completed in " + (Time.monotonicNow() - start) +
+      LOG.info("Quota initialization completed in {}", (Time.monotonicNow() - start) +
           " milliseconds\n" + counts);
     } finally {
       writeUnlock();
@@ -958,7 +958,7 @@ public class FSDirectory implements Closeable {
           }
         }
         if (LOG.isDebugEnabled()) {
-          LOG.debug("Setting quota for " + dir + "\n" + myCounts);
+          LOG.debug("Setting quota for {}", dir + "\n" + myCounts);
         }
         dir.getDirectoryWithQuotaFeature().setSpaceConsumed(nsConsumed,
             ssConsumed, tsConsumed);

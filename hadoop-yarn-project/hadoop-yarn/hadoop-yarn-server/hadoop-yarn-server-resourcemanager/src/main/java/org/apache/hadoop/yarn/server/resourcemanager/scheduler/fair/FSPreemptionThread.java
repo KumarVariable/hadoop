@@ -285,7 +285,7 @@ class FSPreemptionThread extends SubjectInheritingThread {
         ContainerStatus status = SchedulerUtils.createPreemptedContainerStatus(
             container.getContainerId(), SchedulerUtils.PREEMPTED_CONTAINER);
 
-        LOG.info("Killing container " + container);
+        LOG.info("Killing container {}", container);
         scheduler.completedContainer(
             container, status, RMContainerEventType.KILL);
       }

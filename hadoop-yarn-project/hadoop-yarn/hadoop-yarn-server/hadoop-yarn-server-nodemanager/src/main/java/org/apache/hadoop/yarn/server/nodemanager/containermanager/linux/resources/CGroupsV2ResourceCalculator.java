@@ -121,7 +121,7 @@ public class CGroupsV2ResourceCalculator extends AbstractCGroupsResourceCalculat
     try (Stream<Path> cGroupFiles = Files.list(getCGroupPath())){
       cGroupFiles.forEach(result::add);
     } catch (IOException e) {
-      LOG.debug("Failed to list cgroup files for pid: " + getPid(), e);
+      LOG.debug("Failed to list cgroup files for pid: {}", getPid(), e);
     }
     LOG.debug("Found cgroup files for pid {} is {}", getPid(), result);
     return  result;

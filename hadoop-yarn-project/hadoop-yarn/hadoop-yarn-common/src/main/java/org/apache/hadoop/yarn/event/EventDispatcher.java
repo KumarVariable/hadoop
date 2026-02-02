@@ -70,7 +70,7 @@ public class EventDispatcher<T extends Event> extends
         try {
           event = eventQueue.take();
         } catch (InterruptedException e) {
-          LOG.error("Returning, interrupted : " + e);
+          LOG.error("Returning, interrupted : {}", e);
           return; // TODO: Kill RM.
         }
 
@@ -133,11 +133,11 @@ public class EventDispatcher<T extends Event> extends
     try {
       int qSize = eventQueue.size();
       if (qSize !=0 && qSize %1000 == 0) {
-        LOG.info("Size of " + getName() + " event-queue is " + qSize);
+        LOG.info("Size of {}", getName() + " event-queue is " + qSize);
       }
       int remCapacity = eventQueue.remainingCapacity();
       if (remCapacity < 1000) {
-        LOG.info("Very low remaining capacity on " + getName() + "" +
+        LOG.info("Very low remaining capacity on {}", getName() + "" +
             "event queue: " + remCapacity);
       }
       this.eventQueue.put(event);

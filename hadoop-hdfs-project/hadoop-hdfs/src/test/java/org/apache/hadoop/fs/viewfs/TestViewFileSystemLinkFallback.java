@@ -174,17 +174,17 @@ public class TestViewFileSystemLinkFallback extends ViewFileSystemBaseTest {
     assertEquals(ViewFileSystem.class, vfs.getClass());
     FileStatus baseFileStat = vfs.getFileStatus(new Path(viewFsUri.toString()
         + testBaseFile.toUri().toString()));
-    LOG.info("BaseFileStat: " + baseFileStat);
+    LOG.info("BaseFileStat: {}", baseFileStat);
     FileStatus baseFileRelStat = vfs.getFileStatus(new Path(viewFsUri.toString()
         + testBaseFileRelative.toUri().toString()));
-    LOG.info("BaseFileRelStat: " + baseFileRelStat);
+    LOG.info("BaseFileRelStat: {}", baseFileRelStat);
     assertEquals(1, baseFileStat.getLen(),
         "Unexpected file length for " + testBaseFile);
     assertEquals(baseFileStat.getLen(), baseFileRelStat.getLen(),
         "Unexpected file length for " + testBaseFileRelative);
     FileStatus level2FileStat = vfs.getFileStatus(new Path(viewFsUri.toString()
         + testLevel2File.toUri().toString()));
-    LOG.info("Level2FileStat: " + level2FileStat);
+    LOG.info("Level2FileStat: {}", level2FileStat);
     vfs.close();
   }
 
@@ -226,12 +226,12 @@ public class TestViewFileSystemLinkFallback extends ViewFileSystemBaseTest {
     assertEquals(ViewFileSystem.class, vfs.getClass());
     FileStatus baseFileStat = vfs.getFileStatus(
         new Path(viewFsUri.toString() + testBaseFile.toUri().toString()));
-    LOG.info("BaseFileStat: " + baseFileStat);
+    LOG.info("BaseFileStat: {}", baseFileStat);
     assertEquals(0, baseFileStat.getLen(),
         "Unexpected file length for " + testBaseFile);
     FileStatus level2FileStat = vfs.getFileStatus(new Path(viewFsUri.toString()
         + testLevel2File.toUri().toString()));
-    LOG.info("Level2FileStat: " + level2FileStat);
+    LOG.info("Level2FileStat: {}", level2FileStat);
 
     dataOutputStream = vfs.append(testLevel2File);
     dataOutputStream.write("Writing via viewfs fallback path".getBytes());

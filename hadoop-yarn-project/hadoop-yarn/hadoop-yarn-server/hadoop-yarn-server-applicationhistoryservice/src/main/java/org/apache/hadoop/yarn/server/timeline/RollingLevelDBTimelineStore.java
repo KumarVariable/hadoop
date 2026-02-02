@@ -340,7 +340,7 @@ public class RollingLevelDBTimelineStore extends AbstractService implements
     options.writeBufferSize(conf.getInt(
         TIMELINE_SERVICE_LEVELDB_WRITE_BUFFER_SIZE,
         DEFAULT_TIMELINE_SERVICE_LEVELDB_WRITE_BUFFER_SIZE));
-    LOG.info("Using leveldb path " + dbPath);
+    LOG.info("Using leveldb path {}", dbPath);
     domaindb = LeveldbUtils.loadOrRepairLevelDb(factory, domainDBPath, options);
     entitydb = new RollingLevelDB(ENTITY);
     entitydb.init(conf);
@@ -1080,7 +1080,7 @@ public class RollingLevelDBTimelineStore extends AbstractService implements
       putCount += writePrimaryFilterEntries(indexWriteBatch, primaryFilters,
           markerKey, EMPTY_BYTES);
     } catch (IOException e) {
-      LOG.error("Error putting entity " + entity.getEntityId() + " of type "
+      LOG.error("Error putting entity {}", entity.getEntityId() + " of type "
           + entity.getEntityType(), e);
       TimelinePutError error = new TimelinePutError();
       error.setEntityId(entity.getEntityId());
@@ -1501,7 +1501,7 @@ public class RollingLevelDBTimelineStore extends AbstractService implements
 
   @VisibleForTesting
   long evictOldStartTimes(long minStartTime) throws IOException {
-    LOG.info("Searching for start times to evict earlier than " + minStartTime);
+    LOG.info("Searching for start times to evict earlier than {}", minStartTime);
 
     long batchSize = 0;
     long totalCount = 0;
@@ -1616,12 +1616,12 @@ public class RollingLevelDBTimelineStore extends AbstractService implements
    */
   private void checkVersion() throws IOException {
     Version loadedVersion = loadVersion();
-    LOG.info("Loaded timeline store version info " + loadedVersion);
+    LOG.info("Loaded timeline store version info {}", loadedVersion);
     if (loadedVersion.equals(getCurrentVersion())) {
       return;
     }
     if (loadedVersion.isCompatibleTo(getCurrentVersion())) {
-      LOG.info("Storing timeline store version info " + getCurrentVersion());
+      LOG.info("Storing timeline store version info {}", getCurrentVersion());
       dbStoreVersion(CURRENT_VERSION_INFO);
     } else {
       String incompatibleMessage = "Incompatible version for timeline store: "
@@ -1820,7 +1820,7 @@ public class RollingLevelDBTimelineStore extends AbstractService implements
           domain.setCreatedTime(readReverseOrderedLong(value, 0));
           domain.setModifiedTime(readReverseOrderedLong(value, 8));
         } else {
-          LOG.error("Unrecognized domain column: " + key[prefix.length]);
+          LOG.error("Unrecognized domain column: {}", key[prefix.length]);
         }
       }
     }

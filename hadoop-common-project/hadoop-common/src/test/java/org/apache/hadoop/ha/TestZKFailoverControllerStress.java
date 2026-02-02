@@ -78,7 +78,7 @@ public class TestZKFailoverControllerStress extends ClientBaseWithFixes {
       int to = (i + 1) % 2;
 
       // Expire one service, it should fail over to the other
-      LOG.info("Failing over via expiration from " + from + " to " + to);
+      LOG.info("Failing over via expiration from {}", from + " to " + to);
       cluster.expireAndVerifyFailover(from, to);
 
       i++;
@@ -155,7 +155,7 @@ public class TestZKFailoverControllerStress extends ClientBaseWithFixes {
     @Override
     public Object answer(InvocationOnMock invocation) throws Throwable {
       if (r.nextBoolean()) {
-        LOG.info("Throwing an exception for svc " + svcIdx);
+        LOG.info("Throwing an exception for svc {}", svcIdx);
         throw new HealthCheckFailedException("random failure");
       }
       return invocation.callRealMethod();

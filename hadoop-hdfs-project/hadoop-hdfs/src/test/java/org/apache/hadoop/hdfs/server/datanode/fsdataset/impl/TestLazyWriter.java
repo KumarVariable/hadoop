@@ -147,7 +147,7 @@ public class TestLazyWriter extends LazyPersistTestCase {
     Collections.shuffle(indexes);
 
     for (int i = 0; i < NUM_PATHS; ++i) {
-      LOG.info("Touching file " + paths[indexes.get(i)]);
+      LOG.info("Touching file {}", paths[indexes.get(i)]);
       DFSTestUtil.readFile(fs, paths[indexes.get(i)]);
     }
 

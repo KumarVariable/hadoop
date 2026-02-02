@@ -51,7 +51,7 @@ public class PowerShellFencer extends Configured implements FenceMethod {
 
   @Override
   public void checkArgs(String argStr) throws BadFencingConfigurationException {
-    LOG.info("The parameter for the PowerShell fencer is " + argStr);
+    LOG.info("The parameter for the PowerShell fencer is {}", argStr);
   }
 
   @Override
@@ -70,7 +70,7 @@ public class PowerShellFencer extends Configured implements FenceMethod {
     }
 
     // Execute PowerShell script
-    LOG.info("Executing " + ps1script);
+    LOG.info("Executing {}", ps1script);
     ProcessBuilder builder = new ProcessBuilder("powershell.exe", ps1script);
     Process p = null;
     try {
@@ -97,7 +97,7 @@ public class PowerShellFencer extends Configured implements FenceMethod {
       errPumper.join();
       outPumper.join();
     } catch (InterruptedException ie) {
-      LOG.warn("Interrupted while waiting for fencing command: " + ps1script);
+      LOG.warn("Interrupted while waiting for fencing command: {}", ps1script);
       return false;
     }
 
@@ -138,7 +138,7 @@ public class PowerShellFencer extends Configured implements FenceMethod {
       // Kill it
       cmd += " |% { $_.Terminate() }";
 
-      LOG.info("PowerShell command: " + cmd);
+      LOG.info("PowerShell command: {}", cmd);
       writer.write(cmd);
       writer.flush();
 

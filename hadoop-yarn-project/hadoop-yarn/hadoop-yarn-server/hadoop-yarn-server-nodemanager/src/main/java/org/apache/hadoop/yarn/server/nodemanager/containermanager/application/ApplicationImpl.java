@@ -460,7 +460,7 @@ public class ApplicationImpl implements Application {
         (ApplicationContainerInitEvent) event;
       Container container = initEvent.getContainer();
       app.containers.put(container.getContainerId(), container);
-      LOG.info("Adding " + container.getContainerId()
+      LOG.info("Adding {}", container.getContainerId()
           + " to application " + app.toString());
 
       ApplicationState appState = app.getApplicationState();
@@ -506,10 +506,10 @@ public class ApplicationImpl implements Application {
       ApplicationContainerFinishedEvent containerEvent =
           (ApplicationContainerFinishedEvent) event;
       if (null == app.containers.remove(containerEvent.getContainerID())) {
-        LOG.warn("Removing unknown " + containerEvent.getContainerID() +
+        LOG.warn("Removing unknown {}", containerEvent.getContainerID() +
             " from application " + app.toString());
       } else {
-        LOG.info("Removing " + containerEvent.getContainerID() +
+        LOG.info("Removing {}", containerEvent.getContainerID() +
             " from application " + app.toString());
       }
     }
@@ -564,7 +564,7 @@ public class ApplicationImpl implements Application {
 
       ApplicationContainerFinishedEvent containerFinishEvent =
           (ApplicationContainerFinishedEvent) event;
-      LOG.info("Removing " + containerFinishEvent.getContainerID()
+      LOG.info("Removing {}", containerFinishEvent.getContainerID()
           + " from application " + app.toString());
       app.containers.remove(containerFinishEvent.getContainerID());
 

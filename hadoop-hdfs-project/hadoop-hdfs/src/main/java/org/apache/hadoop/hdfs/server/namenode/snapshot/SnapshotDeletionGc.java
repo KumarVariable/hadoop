@@ -95,7 +95,7 @@ public class SnapshotDeletionGc {
     try {
       namesystem.gcDeletedSnapshot(snapshotRoot, snapshotName);
     } catch (Throwable e) {
-      LOG.error("Failed to gcDeletedSnapshot " + deleted.getFullPathName(), e);
+      LOG.error("Failed to gcDeletedSnapshot {}", deleted.getFullPathName(), e);
     }
   }
 

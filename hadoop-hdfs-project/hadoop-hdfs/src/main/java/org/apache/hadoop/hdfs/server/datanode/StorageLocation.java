@@ -275,7 +275,7 @@ public class StorageLocation
     try {
       DiskChecker.checkDir(localFS, new Path(data.toURI()), permission);
     } catch (IOException e) {
-      DataStorage.LOG.warn("Invalid directory in: " + data.getCanonicalPath() +
+      DataStorage.LOG.warn("Invalid directory in: {}", data.getCanonicalPath() +
           ": " + e.getMessage());
     }
   }

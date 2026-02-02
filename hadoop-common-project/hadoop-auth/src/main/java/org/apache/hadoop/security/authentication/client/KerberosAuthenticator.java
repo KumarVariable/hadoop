@@ -311,7 +311,7 @@ public class KerberosAuthenticator implements Authenticator {
       }
 
       if (LOG.isDebugEnabled()) {
-        LOG.debug("Using subject: " + subject);
+        LOG.debug("Using subject: {}", subject);
       }
       Subject.doAs(subject, new PrivilegedExceptionAction<Void>() {
 

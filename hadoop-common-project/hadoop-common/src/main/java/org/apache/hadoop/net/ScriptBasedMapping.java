@@ -228,7 +228,7 @@ public class ScriptBasedMapping extends CachedDNSToSwitchMapping {
       StringBuilder allOutput = new StringBuilder();
       int numProcessed = 0;
       if (maxArgs < MIN_ALLOWABLE_ARGS) {
-        LOG.warn("Invalid value " + Integer.toString(maxArgs)
+        LOG.warn("Invalid value {}", Integer.toString(maxArgs)
             + " for " + SCRIPT_ARG_COUNT_KEY + "; must be >= "
             + Integer.toString(MIN_ALLOWABLE_ARGS));
         return null;

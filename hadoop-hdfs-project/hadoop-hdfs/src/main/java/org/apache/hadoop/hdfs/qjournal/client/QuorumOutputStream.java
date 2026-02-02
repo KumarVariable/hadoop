@@ -70,7 +70,7 @@ class QuorumOutputStream extends EditLogOutputStream {
 
   @Override
   public void abort() throws IOException {
-    QuorumJournalManager.LOG.warn("Aborting " + this);
+    QuorumJournalManager.LOG.warn("Aborting {}", this);
     buf = null;
     close();
   }

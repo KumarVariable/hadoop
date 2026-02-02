@@ -173,7 +173,7 @@ public class TestBootstrapStandby {
       assertEquals(0, forceBootstrap(i));
 
       // Should have copied over the namespace from the active
-      LOG.info("Checking namenode: " + i);
+      LOG.info("Checking namenode: {}", i);
       FSImageTestUtil.assertNNHasCheckpoints(cluster, i,
           ImmutableList.of((int) expectedCheckpointTxId));
     }
@@ -469,7 +469,7 @@ public class TestBootstrapStandby {
       for (URI u : cluster.getNameDirs(i)) {
         assertTrue(u.getScheme().equals("file"));
         File dir = new File(u.getPath());
-        LOG.info("Removing standby dir " + dir);
+        LOG.info("Removing standby dir {}", dir);
         assertTrue(FileUtil.fullyDelete(dir));
       }
     }

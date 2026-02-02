@@ -64,7 +64,7 @@ public class TestGlobalFilter extends HttpServerFunctionalTest {
          return;
 
       String uri = ((HttpServletRequest)request).getRequestURI();
-      LOG.info("filtering " + uri);
+      LOG.info("filtering {}", uri);
       RECORDS.add(uri);
       chain.doFilter(request, response);
     }
@@ -83,7 +83,7 @@ public class TestGlobalFilter extends HttpServerFunctionalTest {
   
   /** access a url, ignoring some IOException such as the page does not exist */
   static void access(String urlstring) throws IOException {
-    LOG.warn("access " + urlstring);
+    LOG.warn("access {}", urlstring);
     URL url = new URL(urlstring);
     URLConnection connection = url.openConnection();
     connection.connect();
@@ -136,7 +136,7 @@ public class TestGlobalFilter extends HttpServerFunctionalTest {
       http.stop();
     }
 
-    LOG.info("RECORDS = " + RECORDS);
+    LOG.info("RECORDS = {}", RECORDS);
     
     //verify records
     for(int i = 0; i < urls.length; i++) {

@@ -330,7 +330,7 @@ public class BlockReaderRemote implements BlockReader {
       sentStatusCode = true;
     } catch (IOException e) {
       // It's ok not to be able to send this. But something is probably wrong.
-      LOG.info("Could not send read status (" + statusCode + ") to datanode " +
+      LOG.info("Could not send read status ({}", statusCode + ") to datanode " +
           peer.getRemoteAddressString() + ": " + e.getMessage());
     }
   }

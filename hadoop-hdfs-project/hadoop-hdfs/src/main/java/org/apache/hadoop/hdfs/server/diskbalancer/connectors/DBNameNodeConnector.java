@@ -65,7 +65,7 @@ class DBNameNodeConnector implements ClusterConnector {
       connector = new NameNodeConnector("DiskBalancer",
           clusterURI, DISKBALANCER_ID_PATH, null, conf, 1);
     } catch (IOException ex) {
-      LOG.error("Unable to connect to NameNode " + ex.toString());
+      LOG.error("Unable to connect to NameNode {}", ex.toString());
       throw ex;
     }
 

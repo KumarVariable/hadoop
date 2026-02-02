@@ -75,7 +75,7 @@ public class MultiNodeSorter<N extends SchedulerNode> extends AbstractService {
   }
 
   public void serviceInit(Configuration conf) throws Exception {
-    LOG.info("Initializing MultiNodeSorter=" + policySpec.getPolicyClassName()
+    LOG.info("Initializing MultiNodeSorter={}", policySpec.getPolicyClassName()
         + ", with sorting interval=" + policySpec.getSortingInterval());
     initPolicy(policySpec.getPolicyClassName());
     super.serviceInit(conf);
@@ -96,7 +96,7 @@ public class MultiNodeSorter<N extends SchedulerNode> extends AbstractService {
 
   @Override
   public void serviceStart() throws Exception {
-    LOG.info("Starting SchedulingMonitor=" + getName());
+    LOG.info("Starting SchedulingMonitor={}", getName());
     assert !stopped : "starting when already stopped";
     ses = Executors.newSingleThreadScheduledExecutor(new ThreadFactory() {
       public Thread newThread(Runnable r) {
@@ -118,7 +118,7 @@ public class MultiNodeSorter<N extends SchedulerNode> extends AbstractService {
   public void serviceStop() throws Exception {
     stopped = true;
     if (handler != null) {
-      LOG.info("Stop " + getName());
+      LOG.info("Stop {}", getName());
       handler.cancel(true);
       ses.shutdown();
     }

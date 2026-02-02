@@ -113,11 +113,11 @@ public class FSSchedulerNode extends SchedulerNode {
             " on node " + this);
       }
 
-      LOG.info("Updated reserved container " + container.getContainer().getId()
+      LOG.info("Updated reserved container {}", container.getContainer().getId()
           + " on node " + this + " for application "
           + application.getApplicationId());
     } else {
-      LOG.info("Reserved container " + container.getContainer().getId()
+      LOG.info("Reserved container {}", container.getContainer().getId()
           + " on node " + this + " for application "
           + application.getApplicationId());
     }
@@ -245,7 +245,7 @@ public class FSSchedulerNode extends SchedulerNode {
     super.allocateContainer(rmContainer, launchedOnNode);
     if (LOG.isDebugEnabled()) {
       final Container container = rmContainer.getContainer();
-      LOG.debug("Assigned container " + container.getId() + " of capacity "
+      LOG.debug("Assigned container {}", container.getId() + " of capacity "
           + container.getResource() + " on host " + getRMNode().getNodeAddress()
           + ", which has " + getNumContainers() + " containers, "
           + getAllocatedResource() + " used and " + getUnallocatedResource()
@@ -269,7 +269,7 @@ public class FSSchedulerNode extends SchedulerNode {
         }
       }
     } else {
-      LOG.error("Allocated empty container" + rmContainer.getContainerId());
+      LOG.error("Allocated empty container{}", rmContainer.getContainerId());
     }
   }
 

@@ -337,7 +337,7 @@ public class NodeManager extends CompositeService
               + " due to decommission");
           FileSystem recoveryFs = FileSystem.getLocal(conf);
           if (!recoveryFs.delete(recoveryRoot, true)) {
-            LOG.warn("Unable to delete " + recoveryRoot);
+            LOG.warn("Unable to delete {}", recoveryRoot);
           }
         }
       }
@@ -987,7 +987,7 @@ public class NodeManager extends CompositeService
       resyncWithRM();
       break;
     default:
-      LOG.warn("Invalid shutdown event " + event.getType() + ". Ignoring.");
+      LOG.warn("Invalid shutdown event {}", event.getType() + ". Ignoring.");
     }
   }
 

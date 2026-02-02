@@ -302,7 +302,7 @@ public abstract class SchedulerNode {
     updateResourceForReleasedContainer(container);
 
     if (LOG.isDebugEnabled()) {
-      LOG.debug("Released container " + container.getId() + " of capacity "
+      LOG.debug("Released container {}", container.getId() + " of capacity "
               + container.getResource() + " on host " + rmNode.getNodeAddress()
               + ", which currently has " + numContainers + " containers, "
               + getAllocatedResource() + " used and " + getUnallocatedResource()

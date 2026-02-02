@@ -463,7 +463,7 @@ public class TestStorageMover {
           if (!srcDir.equals(dstDir)) {
             final Path src = new Path(srcDir, "file" + i++);
             final Path dst = new Path(dstDir, srcDir.getName() + "2" + dstDir.getName());
-            LOG.info("rename " + src + " to " + dst);
+            LOG.info("rename {}", src + " to " + dst);
             dfs.rename(src, dst);
           }
         }
@@ -564,7 +564,7 @@ public class TestStorageMover {
       // make sure the under construction block has not been migrated
       LocatedBlocks lbs = test.dfs.getClient().getLocatedBlocks(
           barFile.toString(), BLOCK_SIZE);
-      LOG.info("Locations: " + lbs);
+      LOG.info("Locations: {}", lbs);
       List<LocatedBlock> blks = lbs.getLocatedBlocks();
       assertEquals(1, blks.size());
       assertEquals(1, blks.get(0).getLocations().length);
@@ -577,7 +577,7 @@ public class TestStorageMover {
 
       lbs = test.dfs.getClient().getLocatedBlocks(
           barFile.toString(), BLOCK_SIZE);
-      LOG.info("Locations: " + lbs);
+      LOG.info("Locations: {}", lbs);
       blks = lbs.getLocatedBlocks();
       assertEquals(1, blks.size());
       assertEquals(1, blks.get(0).getLocations().length);
@@ -639,7 +639,7 @@ public class TestStorageMover {
       for (FsVolumeSpi fvs : refs) {
         FsVolumeImpl volume = (FsVolumeImpl) fvs;
         if (volume.getStorageType() == type) {
-          LOG.info("setCapacity to 0 for [" + volume.getStorageType() + "]"
+          LOG.info("setCapacity to 0 for [{}", volume.getStorageType() + "]"
               + volume.getStorageID());
           volume.setCapacityForTesting(0);
         }

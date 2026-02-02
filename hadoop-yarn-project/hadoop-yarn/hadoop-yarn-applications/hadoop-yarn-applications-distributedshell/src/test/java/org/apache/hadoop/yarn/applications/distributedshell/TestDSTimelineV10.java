@@ -202,7 +202,7 @@ public class TestDSTimelineV10 extends DistributedShellBaseTest {
     LOG.info("Running DS Client");
     boolean result = getDSClient().run();
 
-    LOG.info("Client run completed. Result=" + result);
+    LOG.info("Client run completed. Result={}", result);
     // application should be failed
     assertFalse(result);
   }
@@ -259,7 +259,7 @@ public class TestDSTimelineV10 extends DistributedShellBaseTest {
 
     LOG.info("Running DS Client");
     boolean result = getDSClient().run();
-    LOG.info("Client run completed. Result=" + result);
+    LOG.info("Client run completed. Result={}", result);
     assertTrue(verifyContainerLog(3, null, true, "DEBUG") > 10);
     //After DS is finished, the log level should be DEBUG
     assertTrue(LOG_Client.isInfoEnabled());
@@ -316,7 +316,7 @@ public class TestDSTimelineV10 extends DistributedShellBaseTest {
     LOG.info("Running DS Client");
 
     boolean result = getDSClient().run();
-    LOG.info("Client run completed. Result=" + result);
+    LOG.info("Client run completed. Result={}", result);
     List<String> expectedContent = new ArrayList<>();
     expectedContent.add("HADOOP YARN MAPREDUCE HDFS");
     verifyContainerLog(4, expectedContent, false, "");

@@ -674,7 +674,7 @@ public class ContainerLaunch implements Callable<Integer> {
             exitCode);
       }
     } catch (IOException e) {
-      LOG.error("Unable to set exit code for container " + containerId);
+      LOG.error("Unable to set exit code for container {}", containerId);
     }
   }
 
@@ -699,7 +699,7 @@ public class ContainerLaunch implements Callable<Integer> {
       handleContainerExitWithFailure(containerId, exitCode, containerLogDir,
           diagnosticInfo);
     } else {
-      LOG.info("Container " + containerId + " succeeded ");
+      LOG.info("Container {}", containerId + " succeeded ");
       dispatcher.getEventHandler().handle(
           new ContainerEvent(containerId,
               ContainerEventType.CONTAINER_EXITED_WITH_SUCCESS));
@@ -718,7 +718,7 @@ public class ContainerLaunch implements Callable<Integer> {
    */
   protected void handleContainerExitWithFailure(ContainerId containerID,
       int ret, Path containerLogDir, StringBuilder diagnosticInfo) {
-    LOG.warn("Container launch failed : " + diagnosticInfo.toString());
+    LOG.warn("Container launch failed : {}", diagnosticInfo.toString());
 
     FileSystem fileSystem = null;
     long tailSizeInBytes =
@@ -857,11 +857,11 @@ public class ContainerLaunch implements Callable<Integer> {
     String user = container.getUser();
     Signal signal = translateCommandToSignal(command);
     if (signal.equals(Signal.NULL)) {
-      LOG.info("ignore signal command " + command);
+      LOG.info("ignore signal command {}", command);
       return;
     }
 
-    LOG.info("Sending signal " + command + " to container " + containerIdStr);
+    LOG.info("Sending signal {}", command + " to container " + containerIdStr);
 
     boolean alreadyLaunched =
         !containerAlreadyLaunched.compareAndSet(false, true);
@@ -937,7 +937,7 @@ public class ContainerLaunch implements Callable<Integer> {
   public void pauseContainer() throws IOException {
     ContainerId containerId = container.getContainerId();
     String containerIdStr = containerId.toString();
-    LOG.info("Pausing the container " + containerIdStr);
+    LOG.info("Pausing the container {}", containerIdStr);
 
     // The pause event is only handled if the container is in the running state
     // (the container state machine), so we don't check for
@@ -963,7 +963,7 @@ public class ContainerLaunch implements Callable<Integer> {
         this.context.getNMStateStore().storeContainerPaused(
             container.getContainerId());
       } catch (IOException e) {
-        LOG.warn("Could not store container [" + container.getContainerId()
+        LOG.warn("Could not store container [{}", container.getContainerId()
             + "] state. The Container has been paused.", e);
       }
     } catch (Exception e) {
@@ -986,7 +986,7 @@ public class ContainerLaunch implements Callable<Integer> {
   public void resumeContainer() throws IOException {
     ContainerId containerId = container.getContainerId();
     String containerIdStr = containerId.toString();
-    LOG.info("Resuming the container " + containerIdStr);
+    LOG.info("Resuming the container {}", containerIdStr);
 
     // The resume event is only handled if the container is in a paused state
     // so we don't check for the launched flag here.
@@ -1012,7 +1012,7 @@ public class ContainerLaunch implements Callable<Integer> {
         this.context.getNMStateStore().removeContainerPaused(
             container.getContainerId());
       } catch (IOException e) {
-        LOG.warn("Could not store container [" + container.getContainerId()
+        LOG.warn("Could not store container [{}", container.getContainerId()
             + "] state. The Container has been resumed.", e);
       }
     } catch (Exception e) {

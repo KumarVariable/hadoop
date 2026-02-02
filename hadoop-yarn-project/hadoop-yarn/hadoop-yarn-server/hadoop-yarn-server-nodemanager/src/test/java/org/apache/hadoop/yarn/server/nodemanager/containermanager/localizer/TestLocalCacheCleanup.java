@@ -236,7 +236,7 @@ public class TestLocalCacheCleanup {
     public boolean remove(LocalizedResource rem, DeletionService delService) {
       LocalizedResource r = localrsrc.remove(rem.getRequest());
       if (r != null) {
-        LOG.info("Removed " + rem.getRequest().getPath()
+        LOG.info("Removed {}", rem.getRequest().getPath()
             + " from localized cache");
         return true;
       }

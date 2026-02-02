@@ -377,7 +377,7 @@ public class ClientRMService extends AbstractService implements
     ApplicationId applicationId = org.apache.hadoop.yarn.server.utils.BuilderUtils
         .newApplicationId(recordFactory, ResourceManager.getClusterTimeStamp(),
             applicationCounter.incrementAndGet());
-    LOG.info("Allocated new applicationId: " + applicationId.getId());
+    LOG.info("Allocated new applicationId: {}", applicationId.getId());
     return applicationId;
   }
 
@@ -634,7 +634,7 @@ public class ClientRMService extends AbstractService implements
     // Check whether app has already been put into rmContext,
     // If it is, simply return the response
     if (rmContext.getRMApps().get(applicationId) != null) {
-      LOG.info("This is an earlier submitted application: " + applicationId);
+      LOG.info("This is an earlier submitted application: {}", applicationId);
       return SubmitApplicationResponse.newInstance();
     }
 
@@ -687,7 +687,7 @@ public class ClientRMService extends AbstractService implements
       rmAppManager.submitApplication(submissionContext,
           System.currentTimeMillis(), userUgi);
 
-      LOG.info("Application with id " + applicationId.getId() + 
+      LOG.info("Application with id {}", applicationId.getId() + 
           " submitted by user " + user);
       RMAuditLogger.logSuccess(user, AuditConstants.SUBMIT_APP_REQUEST,
           "ClientRMService", applicationId, callerContext,
@@ -1085,7 +1085,7 @@ public class ClientRMService extends AbstractService implements
           AuditConstants.GET_QUEUE_INFO_REQUEST,
           "ClientRMService", arguments);
     } catch (IOException ioe) {
-      LOG.info("Failed to getQueueInfo for " + request.getQueueName(), ioe);
+      LOG.info("Failed to getQueueInfo for {}", request.getQueueName(), ioe);
       RMAuditLogger.logFailure(callerUGI.getUserName(),
           AuditConstants.GET_QUEUE_INFO_REQUEST, "UNKNOWN", "ClientRMService",
           ioe.getMessage(), arguments);

@@ -228,7 +228,7 @@ public class TestBPOfferService {
       if (requestFullBlockReportLease) {
         fullBlockReportLeaseId = nextFullBlockReportLeaseId++;
       }
-      LOG.info("fullBlockReportLeaseId=" + fullBlockReportLeaseId);
+      LOG.info("fullBlockReportLeaseId={}", fullBlockReportLeaseId);
       HeartbeatResponse heartbeatResponse = new HeartbeatResponse(
           datanodeCommands[nnIdx], mockHaStatuses[nnIdx], null,
           fullBlockReportLeaseId);
@@ -654,7 +654,7 @@ public class TestBPOfferService {
               Mockito.any());
           return true;
         } catch (Throwable t) {
-          LOG.info("waiting on block report: " + t.getMessage());
+          LOG.info("waiting on block report: {}", t.getMessage());
           return false;
         }
       }
@@ -680,7 +680,7 @@ public class TestBPOfferService {
                   Mockito.any());
           return true;
         } catch (Throwable t) {
-          LOG.info("waiting on block report: " + t.getMessage());
+          LOG.info("waiting on block report: {}", t.getMessage());
           return false;
         }
       }
@@ -700,7 +700,7 @@ public class TestBPOfferService {
               .registerDatanode(Mockito.any());
           return true;
         } catch (Throwable t) {
-          LOG.info("waiting on block registerDatanode: " + t.getMessage());
+          LOG.info("waiting on block registerDatanode: {}", t.getMessage());
           return false;
         }
       }

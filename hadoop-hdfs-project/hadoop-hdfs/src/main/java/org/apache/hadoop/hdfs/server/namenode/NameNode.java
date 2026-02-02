@@ -1754,7 +1754,7 @@ public class NameNode extends ReconfigurableBase implements
           } else if (StartupOption.FORCE.getName().equals(args[i])) {
             startOpt.setForceFormat(true);
           } else {
-            LOG.error("Invalid argument: " + args[i]);
+            LOG.error("Invalid argument: {}", args[i]);
             return null;
           }
         }
@@ -1848,7 +1848,7 @@ public class NameNode extends ReconfigurableBase implements
 
   public static NameNode createNameNode(String argv[], Configuration conf)
       throws IOException {
-    LOG.info("createNameNode " + Arrays.asList(argv));
+    LOG.info("createNameNode {}", Arrays.asList(argv));
     if (conf == null)
       conf = new HdfsConfiguration();
     // Parse out some generic args into Configuration.

@@ -194,7 +194,7 @@ public class TimelineV2ClientImpl extends TimelineV2Client {
         !collectorInfo.getCollectorAddr().isEmpty() &&
         !collectorInfo.getCollectorAddr().equals(timelineServiceAddress)) {
       this.timelineServiceAddress = collectorInfo.getCollectorAddr();
-      LOG.info("Updated timeline service address to " + timelineServiceAddress);
+      LOG.info("Updated timeline service address to {}", timelineServiceAddress);
     }
   }
 
@@ -242,7 +242,7 @@ public class TimelineV2ClientImpl extends TimelineV2Client {
         SecurityUtil.getTokenServiceAddr(timelineToken);
     SecurityUtil.setTokenService(timelineToken, serviceAddr);
     authUgi.addToken(timelineToken);
-    LOG.info("Updated timeline delegation token " + timelineToken);
+    LOG.info("Updated timeline delegation token {}", timelineToken);
   }
 
   @Private
@@ -476,7 +476,7 @@ public class TimelineV2ClientImpl extends TimelineV2Client {
             }
           } finally {
             if (!timelineEntityQueue.isEmpty()) {
-              LOG.info("Yet to publish " + timelineEntityQueue.size()
+              LOG.info("Yet to publish {}", timelineEntityQueue.size()
                   + " timelineEntities, draining them now. ");
             }
             // Try to drain the remaining entities to be published @ the max for

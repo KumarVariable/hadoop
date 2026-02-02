@@ -96,7 +96,7 @@ public class TestAggregatedLogFormat {
   @AfterEach
   public void cleanupTestDir() throws Exception {
     Path workDirPath = new Path(testWorkDir.getAbsolutePath());
-    LOG.info("Cleaning test directory [" + workDirPath + "]");
+    LOG.info("Cleaning test directory [{}", workDirPath + "]");
     fs.delete(workDirPath, true);
   }
 

@@ -632,7 +632,7 @@ public class TestBlockReaderFactory {
             } finally {
               if (blockReader != null) blockReader.close();
             }
-            LOG.info("read another " + TEST_FILE_LEN + " bytes.");
+            LOG.info("read another {}", TEST_FILE_LEN + " bytes.");
           }
         } catch (Throwable t) {
           LOG.error("getBlockReader failure", t);

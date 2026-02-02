@@ -393,7 +393,7 @@ public class StoragePolicySatisfier implements SPSService, Runnable {
           // Currently we support only limited policies (HOT, COLD, ALLSSD)
           // for EC striped mode files. SPS will ignore to move the blocks if
           // the storage policy is not in EC Striped mode supported policies
-          LOG.warn("The storage policy " + existingStoragePolicy.getName()
+          LOG.warn("The storage policy {}", existingStoragePolicy.getName()
               + " is not suitable for Striped EC files. "
               + "So, ignoring to move the blocks");
           return new BlocksMovingAnalysis(

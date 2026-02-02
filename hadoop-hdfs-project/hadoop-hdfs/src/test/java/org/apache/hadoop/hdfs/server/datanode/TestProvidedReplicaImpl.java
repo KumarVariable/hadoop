@@ -80,7 +80,7 @@ public class TestProvidedReplicaImpl {
     File providedFile = new File(BASE_DIR, FILE_NAME);
     replicas = new ArrayList<ProvidedReplica>();
 
-    LOG.info("Creating " + numReplicas + " provided replicas");
+    LOG.info("Creating {}", numReplicas + " provided replicas");
     for (int i=0; i<numReplicas; i++) {
       long currentReplicaLength =
           FILE_LEN >= (i+1)*BLK_LEN ? BLK_LEN : FILE_LEN - i*BLK_LEN;

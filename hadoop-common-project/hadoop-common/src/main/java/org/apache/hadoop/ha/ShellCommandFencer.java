@@ -127,7 +127,7 @@ public class ShellCommandFencer
       errPumper.join();
       outPumper.join();
     } catch (InterruptedException ie) {
-      LOG.warn("Interrupted while waiting for fencing command: " + cmd);
+      LOG.warn("Interrupted while waiting for fencing command: {}", cmd);
       return false;
     }
     

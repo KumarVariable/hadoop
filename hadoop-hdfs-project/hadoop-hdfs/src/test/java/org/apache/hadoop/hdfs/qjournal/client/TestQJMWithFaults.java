@@ -119,7 +119,7 @@ public class TestQJMWithFaults {
       assertEquals(1, ipcCounts.size());
       
       ret = ipcCounts.first();
-      LOG.info("Max IPC count = " + ret);
+      LOG.info("Max IPC count = {}", ret);
     } finally {
       IOUtils.closeStream(qjm);
       cluster.shutdown();
@@ -226,7 +226,7 @@ public class TestQJMWithFaults {
     } else {
       seed = new Random().nextLong();
     }
-    LOG.info("Random seed: " + seed);
+    LOG.info("Random seed: {}", seed);
     
     Random r = new Random(seed);
     
@@ -245,7 +245,7 @@ public class TestQJMWithFaults {
       long lastAcked = 0;
       
       for (int i = 0; i < NUM_WRITER_ITERS; i++) {
-        LOG.info("Starting writer " + i + "\n-------------------");
+        LOG.info("Starting writer {}", i + "\n-------------------");
         
         QuorumJournalManager qjm = createRandomFaultyQJM(cluster, r);
         try {
@@ -450,7 +450,7 @@ public class TestQJMWithFaults {
                     callStr);
                 inject.call();
               } else {
-                LOG.info("IPC call #" + rpcCount + ": " + callStr);
+                LOG.info("IPC call #{}", rpcCount + ": " + callStr);
               }
             }
           });

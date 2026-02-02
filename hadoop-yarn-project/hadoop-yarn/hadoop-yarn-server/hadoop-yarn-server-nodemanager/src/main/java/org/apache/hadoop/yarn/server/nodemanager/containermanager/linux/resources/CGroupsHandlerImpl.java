@@ -138,21 +138,21 @@ class CGroupsHandlerImpl extends AbstractCGroupsHandler {
         PrivilegedOperation op = new PrivilegedOperation(opType);
 
         op.appendArgs(cGroupPrefix, cGroupKV);
-        LOG.info("Mounting controller " + controller.getName() + " at " +
+        LOG.info("Mounting controller {}", controller.getName() + " at " +
                 requestedMountPath);
         privilegedOperationExecutor.executePrivilegedOperation(op, false);
 
         //if privileged operation succeeds, update controller paths
         controllerPaths.put(controller, requestedMountPath);
       } catch (PrivilegedOperationException e) {
-        LOG.error("Failed to mount controller: " + controller.getName());
+        LOG.error("Failed to mount controller: {}", controller.getName());
         throw new ResourceHandlerException("Failed to mount controller: "
                 + controller.getName());
       } finally {
         rwLock.writeLock().unlock();
       }
     } else {
-      LOG.info("CGroup controller already mounted at: " + existingMountPath);
+      LOG.info("CGroup controller already mounted at: {}", existingMountPath);
     }
   }
 

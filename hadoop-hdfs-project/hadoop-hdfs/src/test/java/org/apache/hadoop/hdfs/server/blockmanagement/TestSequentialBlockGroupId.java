@@ -127,7 +127,7 @@ public class TestSequentialBlockGroupId {
               + MAX_BLOCKS_IN_GROUP);
       long nextBlockExpectedId = blockGrpIdGenerator.getCurrentValue();
       long nextBlockGrpId = blocks.get(i).getBlock().getBlockId();
-      LOG.info("BlockGrp" + i + " id is " + nextBlockGrpId);
+      LOG.info("BlockGrp{}", i + " id is " + nextBlockGrpId);
       assertThat(nextBlockGrpId)
           .as("BlockGrpId mismatches!")
           .isEqualTo(nextBlockExpectedId);

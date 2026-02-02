@@ -59,7 +59,7 @@ public abstract class LocalKeyStoreProvider extends
   @Override
   protected OutputStream getOutputStreamForKeystore() throws IOException {
     if (LOG.isDebugEnabled()) {
-      LOG.debug("using '" + file + "' for output stream.");
+      LOG.debug("using '{}", file + "' for output stream.");
     }
     OutputStream out = Files.newOutputStream(file.toPath());
     return out;
@@ -120,9 +120,9 @@ public abstract class LocalKeyStoreProvider extends
     try {
       file = new File(new URI(getPath().toString()));
       if (LOG.isDebugEnabled()) {
-        LOG.debug("initialized local file as '" + file + "'.");
+        LOG.debug("initialized local file as '{}", file + "'.");
         if (file.exists()) {
-          LOG.debug("the local file exists and is size " + file.length());
+          LOG.debug("the local file exists and is size {}", file.length());
           if (LOG.isTraceEnabled()) {
             if (file.canRead()) {
               LOG.trace("we can read the local file.");
@@ -144,7 +144,7 @@ public abstract class LocalKeyStoreProvider extends
   public void flush() throws IOException {
     super.flush();
     if (LOG.isDebugEnabled()) {
-      LOG.debug("Resetting permissions to '" + permissions + "'");
+      LOG.debug("Resetting permissions to '{}", permissions + "'");
     }
     if (!Shell.WINDOWS) {
       Files.setPosixFilePermissions(Paths.get(file.getCanonicalPath()),

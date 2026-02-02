@@ -97,13 +97,13 @@ public final class EntityTypeReader extends AbstractTimelineStorageReader {
         }
         ++counter;
         if (!types.add(entity.getType())) {
-          LOG.warn("Failed to add type " + entity.getType()
+          LOG.warn("Failed to add type {}", entity.getType()
               + " to the result set because there is a duplicated copy. ");
         }
         String currType = entity.getType();
         if (LOG.isDebugEnabled()) {
-          LOG.debug("Current row key: " + Arrays.toString(currRowKey));
-          LOG.debug("New entity type discovered: " + currType);
+          LOG.debug("Current row key: {}", Arrays.toString(currRowKey));
+          LOG.debug("New entity type discovered: {}", currType);
         }
         currRowKey = getNextRowKey(prefix.getRowKeyPrefix(), currType);
       }

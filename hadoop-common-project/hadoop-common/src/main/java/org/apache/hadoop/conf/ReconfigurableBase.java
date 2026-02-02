@@ -226,7 +226,7 @@ public abstract class ReconfigurableBase
   public final void reconfigureProperty(String property, String newVal)
     throws ReconfigurationException {
     if (isPropertyReconfigurable(property)) {
-      LOG.info("changing property " + property + " to " + newVal);
+      LOG.info("changing property {}", property + " to " + newVal);
       synchronized(getConf()) {
         getConf().get(property);
         String effectiveValue = reconfigurePropertyImpl(property, newVal);

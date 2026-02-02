@@ -97,7 +97,7 @@ public final class MBeans {
     if (name != null) {
       try {
         mbs.registerMBean(theMbean, name);
-        LOG.debug("Registered " + name);
+        LOG.debug("Registered {}", name);
         return name;
       } catch (InstanceAlreadyExistsException iaee) {
         if (LOG.isTraceEnabled()) {

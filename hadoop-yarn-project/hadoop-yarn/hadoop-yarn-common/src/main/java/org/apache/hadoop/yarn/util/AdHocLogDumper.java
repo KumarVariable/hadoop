@@ -133,7 +133,7 @@ public class AdHocLogDumper {
         }
       }
       logFlag = false;
-      LOG.info("Done dumping adhoc logs for " + name);
+      LOG.info("Done dumping adhoc logs for {}", name);
     }
   }
 }

@@ -219,7 +219,7 @@ public class TestReplaceDatanodeOnFailure {
   }
 
   static void sleepSeconds(final int waittime) throws InterruptedException {
-    LOG.info("Wait " + waittime + " seconds");
+    LOG.info("Wait {}", waittime + " seconds");
     Thread.sleep(waittime * 1000L);
   }
 
@@ -288,7 +288,7 @@ public class TestReplaceDatanodeOnFailure {
       final Path f = new Path(DIR, "testAppend");
       
       {
-        LOG.info("create an empty file " + f);
+        LOG.info("create an empty file {}", f);
         fs.create(f, REPLICATION).close();
         final FileStatus status = fs.getFileStatus(f);
         Assertions.assertEquals(REPLICATION, status.getReplication());
@@ -298,7 +298,7 @@ public class TestReplaceDatanodeOnFailure {
       
       final byte[] bytes = new byte[1000];
       {
-        LOG.info("append " + bytes.length + " bytes to " + f);
+        LOG.info("append {}", bytes.length + " bytes to " + f);
         final FSDataOutputStream out = fs.append(f);
         out.write(bytes);
         out.close();
@@ -309,7 +309,7 @@ public class TestReplaceDatanodeOnFailure {
       }
 
       {
-        LOG.info("append another " + bytes.length + " bytes to " + f);
+        LOG.info("append another {}", bytes.length + " bytes to " + f);
         try {
           final FSDataOutputStream out = fs.append(f);
           out.write(bytes);
@@ -341,7 +341,7 @@ public class TestReplaceDatanodeOnFailure {
       
       final byte[] bytes = new byte[1000];
       {
-        LOG.info("write " + bytes.length + " bytes to " + f);
+        LOG.info("write {}", bytes.length + " bytes to " + f);
         final FSDataOutputStream out = fs.create(f, REPLICATION);
         out.write(bytes);
         out.close();
@@ -352,7 +352,7 @@ public class TestReplaceDatanodeOnFailure {
       }
 
       {
-        LOG.info("append another " + bytes.length + " bytes to " + f);
+        LOG.info("append another {}", bytes.length + " bytes to " + f);
         final FSDataOutputStream out = fs.append(f);
         out.write(bytes);
         out.close();

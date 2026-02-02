@@ -311,7 +311,7 @@ class DummyHAService extends HAServiceTarget {
     @Override
     public boolean tryFence(HAServiceTarget target, String args)
         throws BadFencingConfigurationException {
-      LOG.info("tryFence(" + target + ")");
+      LOG.info("tryFence({}", target + ")");
       DummyHAService svc = (DummyHAService)target;
       synchronized (svc) {
         svc.fenceCount++;

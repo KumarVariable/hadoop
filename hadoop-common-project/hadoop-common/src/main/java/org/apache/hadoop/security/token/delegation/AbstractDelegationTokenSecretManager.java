@@ -567,7 +567,7 @@ extends AbstractDelegationTokenIdentifier>
       identifier.setMaxDate(now + tokenMaxLifetime);
       identifier.setMasterKeyId(currentKey.getKeyId());
       identifier.setSequenceNumber(sequenceNum);
-      LOG.info("Creating password for identifier: " + formatTokenId(identifier) +
+      LOG.info("Creating password for identifier: {}", formatTokenId(identifier) +
           ", currentKey: " + currentKey.getKeyId());
       byte[] password = createPassword(identifier.getBytes(), currentKey.getKey());
       DelegationTokenInformation tokenInfo =
@@ -576,7 +576,7 @@ extends AbstractDelegationTokenIdentifier>
       try {
         METRICS.trackStoreToken(() -> storeToken(identifier, tokenInfo));
       } catch (IOException ioe) {
-        LOG.error("Could not store token " + formatTokenId(identifier) + "!!", ioe);
+        LOG.error("Could not store token {}", formatTokenId(identifier) + "!!", ioe);
       }
       return password;
     } finally {
@@ -682,7 +682,7 @@ extends AbstractDelegationTokenIdentifier>
       DataInputStream in = new DataInputStream(buf);
       TokenIdent id = createIdentifier();
       id.readFields(in);
-      LOG.info("Token renewal for identifier: " + formatTokenId(id) + "; total currentTokens "
+      LOG.info("Token renewal for identifier: {}", formatTokenId(id) + "; total currentTokens "
           + currentTokens.size());
 
       long now = Time.now();
@@ -742,7 +742,7 @@ extends AbstractDelegationTokenIdentifier>
       DataInputStream in = new DataInputStream(buf);
       TokenIdent id = createIdentifier();
       id.readFields(in);
-      LOG.info("Token cancellation requested for identifier: " + formatTokenId(id));
+      LOG.info("Token cancellation requested for identifier: {}", formatTokenId(id));
 
       if (id.getUser() == null) {
         throw new InvalidToken("Token with no owner " + formatTokenId(id));
@@ -877,7 +877,7 @@ extends AbstractDelegationTokenIdentifier>
       Collection<TokenIdent> expiredTokens) throws IOException {
     for (TokenIdent ident : expiredTokens) {
       logExpireToken(ident);
-      LOG.info("Removing expired token " + formatTokenId(ident));
+      LOG.info("Removing expired token {}", formatTokenId(ident));
       removeExpiredStoredToken(ident);
     }
   }
@@ -939,7 +939,7 @@ extends AbstractDelegationTokenIdentifier>
           try {
             Thread.sleep(Math.min(5000, keyUpdateInterval)); // 5 seconds
           } catch (InterruptedException ie) {
-            LOG.error("ExpiredTokenRemover received " + ie);
+            LOG.error("ExpiredTokenRemover received {}", ie);
           }
         }
       } catch (Throwable t) {

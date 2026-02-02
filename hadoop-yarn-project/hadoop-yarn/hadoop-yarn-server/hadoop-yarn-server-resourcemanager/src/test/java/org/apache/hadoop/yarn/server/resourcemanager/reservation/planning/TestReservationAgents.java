@@ -109,7 +109,7 @@ public class TestReservationAgents {
 
     long seed = rand.nextLong();
     rand.setSeed(seed);
-    LOG.info("Running with seed: " + seed);
+    LOG.info("Running with seed: {}", seed);
 
     // setting completely loose quotas
     long timeWindow = 1000000L;

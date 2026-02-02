@@ -247,7 +247,7 @@ class FsDatasetAsyncDiskService {
    */
   void deleteAsync(FsVolumeReference volumeRef, ReplicaInfo replicaToDelete,
       ExtendedBlock block, String trashDirectory) {
-    LOG.info("Scheduling " + block.getLocalBlock()
+    LOG.info("Scheduling {}", block.getLocalBlock()
         + " replica " + replicaToDelete + " on volume " +
         replicaToDelete.getVolume() + " for deletion");
     ReplicaFileDeleteTask deletionTask = new ReplicaFileDeleteTask(
@@ -261,7 +261,7 @@ class FsDatasetAsyncDiskService {
    */
   void deleteSync(FsVolumeReference volumeRef, ReplicaInfo replicaToDelete,
       ExtendedBlock block, String trashDirectory) {
-    LOG.info("Deleting " + block.getLocalBlock() + " replica " + replicaToDelete);
+    LOG.info("Deleting {}", block.getLocalBlock() + " replica " + replicaToDelete);
     ReplicaFileDeleteTask deletionTask = new ReplicaFileDeleteTask(volumeRef,
         replicaToDelete, block, trashDirectory);
     deletionTask.run();
@@ -306,7 +306,7 @@ class FsDatasetAsyncDiskService {
 
     private boolean moveFiles() {
       if (trashDirectory == null) {
-        LOG.error("Trash dir for replica " + replicaToDelete + " is null");
+        LOG.error("Trash dir for replica {}", replicaToDelete + " is null");
         return false;
       }
 
@@ -319,7 +319,7 @@ class FsDatasetAsyncDiskService {
       }
 
       if (LOG.isDebugEnabled()) {
-        LOG.debug("Moving files " + replicaToDelete.getBlockURI() + " and " +
+        LOG.debug("Moving files {}", replicaToDelete.getBlockURI() + " and " +
             replicaToDelete.getMetadataURI() + " to trash.");
       }
 
@@ -364,7 +364,7 @@ class FsDatasetAsyncDiskService {
           }
           volume.onBlockFileDeletion(block.getBlockPoolId(), blockLength);
           volume.onMetaFileDeletion(block.getBlockPoolId(), metaLength);
-          LOG.info("Deleted " + block.getBlockPoolId() + " " +
+          LOG.info("Deleted {}", block.getBlockPoolId() + " " +
               block.getLocalBlock() + " URI " + replicaToDelete.getBlockURI());
         }
         updateDeletedBlockId(block);

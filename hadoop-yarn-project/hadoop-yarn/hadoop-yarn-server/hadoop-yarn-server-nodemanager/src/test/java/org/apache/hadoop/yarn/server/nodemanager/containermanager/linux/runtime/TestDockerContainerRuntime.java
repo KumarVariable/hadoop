@@ -238,20 +238,20 @@ public class TestDockerContainerRuntime {
       // get rid of newline at the end
       uid = shexec1.getOutput().replaceAll("\n$", "");
     } catch (Exception e) {
-      LOG.info("Could not run id -u command: " + e);
+      LOG.info("Could not run id -u command: {}", e);
     }
     try {
       shexec2.execute();
       // get rid of newline at the end
       gid = shexec2.getOutput().replaceAll("\n$", "");
     } catch (Exception e) {
-      LOG.info("Could not run id -g command: " + e);
+      LOG.info("Could not run id -g command: {}", e);
     }
     try {
       shexec3.execute();
       groups = shexec3.getOutput().replace("\n", " ").split(" ");
     } catch (Exception e) {
-      LOG.info("Could not run id -G command: " + e);
+      LOG.info("Could not run id -G command: {}", e);
     }
     uidGidPair = uid + ":" + gid;
     // Prevent gid threshold failures for these tests
@@ -361,7 +361,7 @@ public class TestDockerContainerRuntime {
       when(localDirsHandler.getLocalPathForWrite(anyString()))
           .thenReturn(new Path(tmpPath));
     } catch (IOException ioe) {
-      LOG.info("LocalDirsHandler failed" + ioe);
+      LOG.info("LocalDirsHandler failed{}", ioe);
     }
     return mockNMContext;
   }
@@ -770,7 +770,7 @@ public class TestDockerContainerRuntime {
       fail("Invalid default network configuration should did not "
           + "trigger initialization failure.");
     } catch (ContainerExecutionException e) {
-      LOG.info("Caught expected exception : " + e);
+      LOG.info("Caught expected exception : {}", e);
     }
 
     //valid default network configuration - sdn1 is included in allowed
@@ -806,7 +806,7 @@ public class TestDockerContainerRuntime {
       fail("Network was expected to be disallowed: " +
           disallowedNetwork);
     } catch (ContainerExecutionException e) {
-      LOG.info("Caught expected exception: " + e);
+      LOG.info("Caught expected exception: {}", e);
     }
 
     String allowedNetwork = "bridge";
@@ -1027,7 +1027,7 @@ public class TestDockerContainerRuntime {
       fail("Disallowed network : " + customNetwork3
           + "did not trigger launch failure.");
     } catch (ContainerExecutionException e) {
-      LOG.info("Caught expected exception : " + e);
+      LOG.info("Caught expected exception : {}", e);
     }
   }
 
@@ -1070,7 +1070,7 @@ public class TestDockerContainerRuntime {
       runtime.launchContainer(builder.build());
       fail("Expected a pid host disabled container failure.");
     } catch (ContainerExecutionException e) {
-      LOG.info("Caught expected exception : " + e);
+      LOG.info("Caught expected exception : {}", e);
     }
   }
 
@@ -1166,7 +1166,7 @@ public class TestDockerContainerRuntime {
       runtime.launchContainer(builder.build());
       fail("Expected a privileged launch container failure.");
     } catch (ContainerExecutionException e) {
-      LOG.info("Caught expected exception : " + e);
+      LOG.info("Caught expected exception : {}", e);
     }
   }
 
@@ -1193,7 +1193,7 @@ public class TestDockerContainerRuntime {
       runtime.launchContainer(builder.build());
       fail("Expected a privileged launch container failure.");
     } catch (ContainerExecutionException e) {
-      LOG.info("Caught expected exception : " + e);
+      LOG.info("Caught expected exception : {}", e);
     }
   }
 
@@ -1219,7 +1219,7 @@ public class TestDockerContainerRuntime {
       runtime.launchContainer(builder.build());
       fail("Expected a privileged launch container failure.");
     } catch (ContainerExecutionException e) {
-      LOG.info("Caught expected exception : " + e);
+      LOG.info("Caught expected exception : {}", e);
     }
   }
 
@@ -1345,7 +1345,7 @@ public class TestDockerContainerRuntime {
       runtime.launchContainer(builder.build());
       fail("Expected a launch container failure due to invalid mount.");
     } catch (ContainerExecutionException e) {
-      LOG.info("Caught expected exception : " + e);
+      LOG.info("Caught expected exception : {}", e);
     }
   }
 
@@ -1520,7 +1520,7 @@ public class TestDockerContainerRuntime {
       runtime.launchContainer(builder.build());
       fail("Expected a launch container failure due to invalid mount.");
     } catch (ContainerExecutionException e) {
-      LOG.info("Caught expected exception : " + e);
+      LOG.info("Caught expected exception : {}", e);
     }
   }
 
@@ -1540,7 +1540,7 @@ public class TestDockerContainerRuntime {
       runtime.launchContainer(builder.build());
       fail("Expected a launch container failure due to invalid mode.");
     } catch (ContainerExecutionException e) {
-      LOG.info("Caught expected exception : " + e);
+      LOG.info("Caught expected exception : {}", e);
     }
   }
 
@@ -1560,7 +1560,7 @@ public class TestDockerContainerRuntime {
       runtime.launchContainer(builder.build());
       fail("Expected a launch container failure due to NUL in mount.");
     } catch (ContainerExecutionException e) {
-      LOG.info("Caught expected exception : " + e);
+      LOG.info("Caught expected exception : {}", e);
     }
   }
 
@@ -1643,7 +1643,7 @@ public class TestDockerContainerRuntime {
       runtime.launchContainer(builder.build());
       fail("Expected a launch container failure due to non-absolute path.");
     } catch (ContainerExecutionException e) {
-      LOG.info("Caught expected exception : " + e);
+      LOG.info("Caught expected exception : {}", e);
     }
   }
 
@@ -1664,7 +1664,7 @@ public class TestDockerContainerRuntime {
       runtime.launchContainer(builder.build());
       fail("Expected a launch container failure due to non-absolute path.");
     } catch (ContainerExecutionException e) {
-      LOG.info("Caught expected exception : " + e);
+      LOG.info("Caught expected exception : {}", e);
     }
   }
 
@@ -1684,7 +1684,7 @@ public class TestDockerContainerRuntime {
       runtime.launchContainer(builder.build());
       fail("Expected a launch container failure due to invalid character.");
     } catch (ContainerExecutionException e) {
-      LOG.info("Caught expected exception : " + e);
+      LOG.info("Caught expected exception : {}", e);
     }
   }
 
@@ -1704,7 +1704,7 @@ public class TestDockerContainerRuntime {
       runtime.launchContainer(builder.build());
       fail("Expected a launch container failure due to NUL in tmpfs mount.");
     } catch (ContainerExecutionException e) {
-      LOG.info("Caught expected exception : " + e);
+      LOG.info("Caught expected exception : {}", e);
     }
   }
 
@@ -1770,7 +1770,7 @@ public class TestDockerContainerRuntime {
       runtime.launchContainer(builder.build());
       fail("Expected a launch container failure due to invalid mount.");
     } catch (ContainerExecutionException e) {
-      LOG.info("Caught expected exception : " + e);
+      LOG.info("Caught expected exception : {}", e);
     }
   }
 
@@ -1836,7 +1836,7 @@ public class TestDockerContainerRuntime {
       runtime.launchContainer(builder.build());
       fail("Expected a launch container failure due to invalid mount.");
     } catch (ContainerExecutionException e) {
-      LOG.info("Caught expected exception : " + e);
+      LOG.info("Caught expected exception : {}", e);
     }
   }
 
@@ -2686,7 +2686,7 @@ public class TestDockerContainerRuntime {
       fail("Runtime was expected to be disallowed: " +
           disallowedRuntime);
     } catch (ContainerExecutionException e) {
-      LOG.info("Caught expected exception: " + e);
+      LOG.info("Caught expected exception: {}", e);
     }
 
     String allowedRuntime = "runc";

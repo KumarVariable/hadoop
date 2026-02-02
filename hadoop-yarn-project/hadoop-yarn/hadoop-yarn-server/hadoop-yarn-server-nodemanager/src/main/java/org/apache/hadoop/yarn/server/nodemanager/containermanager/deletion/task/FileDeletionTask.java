@@ -104,7 +104,7 @@ public class FileDeletionTask extends DeletionTask implements Runnable {
           lfs.delete(subDir, true);
         } catch (IOException e) {
           error = true;
-          LOG.warn("Failed to delete " + subDir);
+          LOG.warn("Failed to delete {}", subDir);
         }
       } else {
         for (Path baseDir : baseDirs) {
@@ -114,7 +114,7 @@ public class FileDeletionTask extends DeletionTask implements Runnable {
             lfs.delete(del, true);
           } catch (IOException e) {
             error = true;
-            LOG.warn("Failed to delete " + subDir);
+            LOG.warn("Failed to delete {}", subDir);
           }
         }
       }
@@ -137,7 +137,7 @@ public class FileDeletionTask extends DeletionTask implements Runnable {
         }
       } catch (IOException|InterruptedException e) {
         error = true;
-        LOG.warn("Failed to delete as user " + getUser(), e);
+        LOG.warn("Failed to delete as user {}", getUser(), e);
       }
     }
     if (error) {

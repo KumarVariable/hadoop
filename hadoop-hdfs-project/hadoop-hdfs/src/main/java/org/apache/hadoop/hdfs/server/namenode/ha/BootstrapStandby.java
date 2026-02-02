@@ -475,7 +475,7 @@ public class BootstrapStandby implements Tool, Configurable {
     List<RemoteNameNodeInfo> remove = new ArrayList<RemoteNameNodeInfo>(remoteNNs.size());
     for (RemoteNameNodeInfo info : remoteNNs) {
       InetSocketAddress address = info.getIpcAddress();
-      LOG.info("Found nn: " + info.getNameNodeID() + ", ipc: " + info.getIpcAddress());
+      LOG.info("Found nn: {}", info.getNameNodeID() + ", ipc: " + info.getIpcAddress());
       if (address.getPort() == 0 || address.getAddress().isAnyLocalAddress()) {
         LOG.error("Could not determine valid IPC address for other NameNode ("
             + info.getNameNodeID() + ") , got: " + address);

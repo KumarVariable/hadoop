@@ -337,7 +337,7 @@ public class AMLauncher implements Runnable {
     switch (eventType) {
     case LAUNCH:
       try {
-        LOG.info("Launching master" + application.getAppAttemptId());
+        LOG.info("Launching master{}", application.getAppAttemptId());
         launch();
         handler.handle(new RMAppAttemptEvent(application.getAppAttemptId(),
             RMAppAttemptEventType.LAUNCHED, System.currentTimeMillis()));
@@ -347,7 +347,7 @@ public class AMLauncher implements Runnable {
       break;
     case CLEANUP:
       try {
-        LOG.info("Cleaning master " + application.getAppAttemptId());
+        LOG.info("Cleaning master {}", application.getAppAttemptId());
         cleanup();
       } catch(IOException ie) {
         LOG.info("Error cleaning master ", ie);
@@ -362,7 +362,7 @@ public class AMLauncher implements Runnable {
       }
       break;
     default:
-      LOG.warn("Received unknown event-type " + eventType + ". Ignoring.");
+      LOG.warn("Received unknown event-type {}", eventType + ". Ignoring.");
       break;
     }
   }

@@ -39,7 +39,7 @@ public class ContainerShellClientSocketTest extends WebSocketAdapter {
 
   @Override
   public void onWebSocketText(String message) {
-    LOG.info("Message received from server:" + message);
+    LOG.info("Message received from server:{}", message);
   }
 
   @Override

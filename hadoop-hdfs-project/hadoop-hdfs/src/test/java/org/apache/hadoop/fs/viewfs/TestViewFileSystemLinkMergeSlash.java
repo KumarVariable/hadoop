@@ -167,7 +167,7 @@ public class TestViewFileSystemLinkMergeSlash extends ViewFileSystemBaseTest {
     FileStatus stat = vfs.getFileStatus(new Path(viewFsUri.toString() +
         testFileName));
 
-    LOG.info("File stat: " + stat);
+    LOG.info("File stat: {}", stat);
     vfs.close();
   }
 

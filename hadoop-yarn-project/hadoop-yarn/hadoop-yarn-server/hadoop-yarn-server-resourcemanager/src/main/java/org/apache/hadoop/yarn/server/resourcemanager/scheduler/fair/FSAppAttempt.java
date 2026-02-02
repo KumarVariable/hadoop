@@ -475,7 +475,7 @@ public class FSAppAttempt extends SchedulerApplicationAttempt
           new RMContainerEvent(container.getId(), RMContainerEventType.START));
 
       if (LOG.isDebugEnabled()) {
-        LOG.debug("allocate: applicationAttemptId=" + container.getId()
+        LOG.debug("allocate: applicationAttemptId={}", container.getId()
             .getApplicationAttemptId() + " container=" + container.getId()
             + " host=" + container.getNodeId().getHost() + " type=" + type);
       }
@@ -709,7 +709,7 @@ public class FSAppAttempt extends SchedulerApplicationAttempt
         nodeReservedContainer.getApplicationAttemptId()
             .equals(getApplicationAttemptId());
     if (reservableForThisApp &&!reservationExceedsThreshold(node, type)) {
-      LOG.info("Making reservation: node=" + node.getNodeName() +
+      LOG.info("Making reservation: node={}", node.getNodeName() +
               " app_id=" + getApplicationId());
       if (reservedContainer == null) {
         reservedContainer =
@@ -916,7 +916,7 @@ public class FSAppAttempt extends SchedulerApplicationAttempt
       updateAMDiagnosticMsg(capability, " exceeds the available resources of "
           + "the node and the request cannot be reserved)");
       if (LOG.isDebugEnabled()) {
-        LOG.debug("Couldn't create reservation for app:  " + getName()
+        LOG.debug("Couldn't create reservation for app:  {}", getName()
             + ", at priority " +  schedulerKey.getPriority());
       }
       return Resources.none();
@@ -1376,7 +1376,7 @@ public class FSAppAttempt extends SchedulerApplicationAttempt
       updateAMDiagnosticMsg(amAsk.getPerAllocationResource(),
           " exceeds maximum AM resource allowed).");
       if (LOG.isDebugEnabled()) {
-        LOG.debug("AM resource request: " + amAsk.getPerAllocationResource()
+        LOG.debug("AM resource request: {}", amAsk.getPerAllocationResource()
             + " exceeds maximum AM resource allowed, "
             + getQueue().dumpState());
       }

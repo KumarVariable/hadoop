@@ -241,7 +241,7 @@ public class TestReplaceDatanodeFailureReplication {
   }
 
   static void sleepSeconds(final int waittime) throws InterruptedException {
-    LOG.info("Wait " + waittime + " seconds");
+    LOG.info("Wait {}", waittime + " seconds");
     Thread.sleep(waittime * 1000L);
   }
 

@@ -147,7 +147,7 @@ public class NNThroughputBenchmark implements Tool {
   }
 
   static void setNameNodeLoggingLevel(Level logLevel) {
-    LOG.info("Log level = " + logLevel.toString());
+    LOG.info("Log level = {}", logLevel.toString());
     // change log level to NameNode logs
     DFSTestUtil.setNameNodeLogLevel(logLevel);
     GenericTestUtils.setLogLevel(LoggerFactory.getLogger(
@@ -264,7 +264,7 @@ public class NNThroughputBenchmark implements Tool {
         for(tIdx=0; tIdx < numThreads; tIdx++)
           daemons.add(new StatsDaemon(tIdx, opsPerThread[tIdx], this));
         start = Time.now();
-        LOG.info("Starting " + numOpsRequired + " " + getOpName() + "(s).");
+        LOG.info("Starting {}", numOpsRequired + " " + getOpName() + "(s).");
         for(StatsDaemon d : daemons)
           d.start();
       } finally {
@@ -412,11 +412,11 @@ public class NNThroughputBenchmark implements Tool {
     }
 
     void printStats() {
-      LOG.info("--- " + getOpName() + " stats  ---");
-      LOG.info("# operations: " + getNumOpsExecuted());
-      LOG.info("Elapsed Time: " + getElapsedTime());
-      LOG.info(" Ops per sec: " + getOpsPerSecond());
-      LOG.info("Average Time: " + getAverageTime());
+      LOG.info("--- {}", getOpName() + " stats  ---");
+      LOG.info("# operations: {}", getNumOpsExecuted());
+      LOG.info("Elapsed Time: {}", getElapsedTime());
+      LOG.info(" Ops per sec: {}", getOpsPerSecond());
+      LOG.info("Average Time: {}", getAverageTime());
     }
   }
 
@@ -543,8 +543,8 @@ public class NNThroughputBenchmark implements Tool {
 
     @Override
     void printResults() {
-      LOG.info("--- " + getOpName() + " inputs ---");
-      LOG.info("Remove directory " + getBaseDirName());
+      LOG.info("--- {}", getOpName() + " inputs ---");
+      LOG.info("Remove directory {}", getBaseDirName());
       printStats();
     }
   }
@@ -622,8 +622,8 @@ public class NNThroughputBenchmark implements Tool {
         }
       }
       // int generatedFileIdx = 0;
-      LOG.info("Generate " + numOpsRequired + " intputs for " + getOpName());
-      LOG.info("basedir: " + getBaseDir());
+      LOG.info("Generate {}", numOpsRequired + " intputs for " + getOpName());
+      LOG.info("basedir: {}", getBaseDir());
       fileNames = new String[numThreads][];
       try {
         for(int idx=0; idx < numThreads; idx++) {
@@ -673,11 +673,11 @@ public class NNThroughputBenchmark implements Tool {
 
     @Override
     void printResults() {
-      LOG.info("--- " + getOpName() + " inputs ---");
-      LOG.info("baseDir = " + getBaseDir());
-      LOG.info("nrFiles = " + numOpsRequired);
-      LOG.info("nrThreads = " + numThreads);
-      LOG.info("nrFilesPerDir = " + nameGenerator.getFilesPerDirectory());
+      LOG.info("--- {}", getOpName() + " inputs ---");
+      LOG.info("baseDir = {}", getBaseDir());
+      LOG.info("nrFiles = {}", numOpsRequired);
+      LOG.info("nrThreads = {}", numThreads);
+      LOG.info("nrFilesPerDir = {}", nameGenerator.getFilesPerDirectory());
       printStats();
     }
   }
@@ -745,7 +745,7 @@ public class NNThroughputBenchmark implements Tool {
           throw e;
         }
       }
-      LOG.info("Generate " + numOpsRequired + " inputs for " + getOpName());
+      LOG.info("Generate {}", numOpsRequired + " inputs for " + getOpName());
       dirPaths = new String[numThreads][];
       try {
         for(int idx=0; idx < numThreads; idx++) {
@@ -787,11 +787,11 @@ public class NNThroughputBenchmark implements Tool {
 
     @Override
     void printResults() {
-      LOG.info("--- " + getOpName() + " inputs ---");
-      LOG.info("baseDir = " + getBaseDir());
-      LOG.info("nrDirs = " + numOpsRequired);
-      LOG.info("nrThreads = " + numThreads);
-      LOG.info("nrDirsPerDir = " + nameGenerator.getFilesPerDirectory());
+      LOG.info("--- {}", getOpName() + " inputs ---");
+      LOG.info("baseDir = {}", getBaseDir());
+      LOG.info("nrDirs = {}", numOpsRequired);
+      LOG.info("nrThreads = {}", numThreads);
+      LOG.info("nrDirsPerDir = {}", nameGenerator.getFilesPerDirectory());
       printStats();
     }
   }
@@ -851,7 +851,7 @@ public class NNThroughputBenchmark implements Tool {
       CreateFileStats opCreate =  new CreateFileStats(createArgsList);
       if(!useExisting) {  // create files if they were not created before
         opCreate.benchmark();
-        LOG.info("Created " + numOpsRequired + " files.");
+        LOG.info("Created {}", numOpsRequired + " files.");
       } else {
         LOG.info("useExisting = true. Assuming "
             + numOpsRequired + " files have been created before.");
@@ -1109,7 +1109,7 @@ public class NNThroughputBenchmark implements Tool {
       if(cmds != null) {
         for (DatanodeCommand cmd : cmds ) {
           if(LOG.isDebugEnabled()) {
-            LOG.debug("sendHeartbeat Name-node reply: " + cmd.getAction());
+            LOG.debug("sendHeartbeat Name-node reply: {}", cmd.getAction());
           }
         }
       }
@@ -1118,7 +1118,7 @@ public class NNThroughputBenchmark implements Tool {
     boolean addBlock(Block blk) {
       if(nrBlocks == blocks.size()) {
         if(LOG.isDebugEnabled()) {
-          LOG.debug("Cannot add block: datanode capacity = " + blocks.size());
+          LOG.debug("Cannot add block: datanode capacity = {}", blocks.size());
         }
         return false;
       }
@@ -1287,7 +1287,7 @@ public class NNThroughputBenchmark implements Tool {
       }
 
       // create files
-      LOG.info("Creating " + nrFiles + " files with " + blocksPerFile + " blocks each.");
+      LOG.info("Creating {}", nrFiles + " files with " + blocksPerFile + " blocks each.");
       FileNameGenerator nameGenerator;
       nameGenerator = new FileNameGenerator(getBaseDir(), 100);
       String clientName = getClientName(007);
@@ -1417,12 +1417,12 @@ public class NNThroughputBenchmark implements Tool {
         delim = ", ";
       }
       blockDistribution += ")";
-      LOG.info("--- " + getOpName() + " inputs ---");
-      LOG.info("baseDir = " + getBaseDir());
-      LOG.info("reports = " + numOpsRequired);
-      LOG.info("datanodes = " + numThreads + " " + blockDistribution);
-      LOG.info("blocksPerReport = " + blocksPerReport);
-      LOG.info("blocksPerFile = " + blocksPerFile);
+      LOG.info("--- {}", getOpName() + " inputs ---");
+      LOG.info("baseDir = {}", getBaseDir());
+      LOG.info("reports = {}", numOpsRequired);
+      LOG.info("datanodes = {}", numThreads + " " + blockDistribution);
+      LOG.info("blocksPerReport = {}", blocksPerReport);
+      LOG.info("blocksPerFile = {}", blocksPerFile);
       printStats();
     }
   }   // end BlockReportStats
@@ -1542,7 +1542,7 @@ public class NNThroughputBenchmark implements Tool {
         numDecommissionedBlocks += dn.nrBlocks;
         excludeFile.write(dn.getXferAddr().getBytes());
         excludeFile.write('\n');
-        LOG.info("Datanode " + dn + " is decommissioned.");
+        LOG.info("Datanode {}", dn + " is decommissioned.");
       }
       excludeFile.close();
       clientProto.refreshNodes();
@@ -1579,17 +1579,17 @@ public class NNThroughputBenchmark implements Tool {
         delim = ", ";
       }
       blockDistribution += ")";
-      LOG.info("--- " + getOpName() + " inputs ---");
-      LOG.info("baseDir = " + getBaseDir());
-      LOG.info("numOpsRequired = " + numOpsRequired);
-      LOG.info("datanodes = " + numDatanodes + " " + blockDistribution);
-      LOG.info("decommissioned datanodes = " + nodesToDecommission);
-      LOG.info("datanode replication limit = " + nodeReplicationLimit);
-      LOG.info("total blocks = " + totalBlocks);
+      LOG.info("--- {}", getOpName() + " inputs ---");
+      LOG.info("baseDir = {}", getBaseDir());
+      LOG.info("numOpsRequired = {}", numOpsRequired);
+      LOG.info("datanodes = {}", numDatanodes + " " + blockDistribution);
+      LOG.info("decommissioned datanodes = {}", nodesToDecommission);
+      LOG.info("datanode replication limit = {}", nodeReplicationLimit);
+      LOG.info("total blocks = {}", totalBlocks);
       printStats();
-      LOG.info("decommissioned blocks = " + numDecommissionedBlocks);
-      LOG.info("pending replications = " + numPendingBlocks);
-      LOG.info("replications per sec: " + getBlocksPerSecond());
+      LOG.info("decommissioned blocks = {}", numDecommissionedBlocks);
+      LOG.info("pending replications = {}", numPendingBlocks);
+      LOG.info("replications per sec: {}", getBlocksPerSecond());
     }
 
     private double getBlocksPerSecond() {
@@ -1727,7 +1727,7 @@ public class NNThroughputBenchmark implements Tool {
       }
       // run each benchmark
       for(OperationStatsBase op : ops) {
-        LOG.info("Starting benchmark: " + op.getOpName() + ", baseDir: " + op.getBaseDir());
+        LOG.info("Starting benchmark: {}", op.getOpName() + ", baseDir: " + op.getBaseDir());
         op.benchmark();
         op.cleanUp();
       }

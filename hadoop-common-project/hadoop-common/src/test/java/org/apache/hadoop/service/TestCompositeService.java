@@ -284,7 +284,7 @@ public class TestCompositeService {
     serviceManager.addTestService(service);
     try {
       serviceManager.init(null);
-      LOG.warn("Null Configurations are permitted " + serviceManager);
+      LOG.warn("Null Configurations are permitted {}", serviceManager);
     } catch (ServiceStateException e) {
       //expected
     }

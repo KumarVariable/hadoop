@@ -214,7 +214,7 @@ public class TestSchedulingPolicy {
       if (fairShareComparator.compare(copy[0], copy[2]) <= 0) {
         return true;
       } else {
-        LOG.error("Failure data: " + copy[0] + " " + copy[1] + " " + copy[2]);
+        LOG.error("Failure data: {}", copy[0] + " " + copy[1] + " " + copy[2]);
         return false;
       }
     }

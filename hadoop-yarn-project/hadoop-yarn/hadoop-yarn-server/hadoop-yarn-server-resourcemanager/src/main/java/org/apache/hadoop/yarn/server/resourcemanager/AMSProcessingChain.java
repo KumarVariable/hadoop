@@ -73,7 +73,7 @@ class AMSProcessingChain implements ApplicationMasterServiceProcessor {
    */
   public synchronized void addProcessor(
       ApplicationMasterServiceProcessor processor) {
-    LOG.info("Adding [" + processor.getClass().getName() + "] tp top of" +
+    LOG.info("Adding [{}", processor.getClass().getName() + "] tp top of" +
         " AMS Processing chain. ");
     processor.init(this.rmContext, this.head);
     this.head = processor;

@@ -74,7 +74,7 @@ public class CsiAdaptorServices extends AuxiliaryService {
         try {
           service.serviceStop();
         } catch (Exception e) {
-          LOG.warn("Unable to stop service " + service.getName(), e);
+          LOG.warn("Unable to stop service {}", service.getName(), e);
         }
       }
     }

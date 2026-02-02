@@ -100,7 +100,7 @@ public class TestReadStripedFileWithDecoding {
     File blkFile = MiniDFSCluster.getBlockFile(storageDir, blks[0].getBlock());
     Assertions.assertTrue(blkFile.exists(), "Block file does not exist");
     // corrupt the block file
-    LOG.info("Deliberately corrupting file " + blkFile.getName());
+    LOG.info("Deliberately corrupting file {}", blkFile.getName());
     try (FileOutputStream out = new FileOutputStream(blkFile)) {
       out.write("corruption".getBytes());
     }
@@ -215,7 +215,7 @@ public class TestReadStripedFileWithDecoding {
     File blkFile = MiniDFSCluster.getBlockFile(storageDir, blks[0].getBlock());
     Assertions.assertTrue(blkFile.exists(), "Block file does not exist");
     // Corrupt the block file.
-    LOG.info("Deliberately corrupting file " + blkFile.getName());
+    LOG.info("Deliberately corrupting file {}", blkFile.getName());
     try (FileOutputStream out = new FileOutputStream(blkFile)) {
       out.write("corruption".getBytes());
       out.flush();
@@ -226,7 +226,7 @@ public class TestReadStripedFileWithDecoding {
     File blkFile2 = MiniDFSCluster.getBlockFile(storageDir2, blks[1].getBlock());
     Assertions.assertTrue(blkFile2.exists(), "Block file does not exist");
     // Corrupt the second block file.
-    LOG.info("Deliberately corrupting file " + blkFile2.getName());
+    LOG.info("Deliberately corrupting file {}", blkFile2.getName());
     try (FileOutputStream out = new FileOutputStream(blkFile2)) {
       out.write("corruption".getBytes());
       out.flush();

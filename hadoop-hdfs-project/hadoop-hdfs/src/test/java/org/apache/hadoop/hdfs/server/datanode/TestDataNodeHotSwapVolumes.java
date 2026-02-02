@@ -578,7 +578,7 @@ public class TestDataNodeHotSwapVolumes {
               dn.getStorage().listStorageDirectories();
             } catch (Exception e) {
               listStorageError.set(true);
-              LOG.error("Error listing storage: " + e);
+              LOG.error("Error listing storage: {}", e);
             }
           }
         }
@@ -606,7 +606,7 @@ public class TestDataNodeHotSwapVolumes {
                   invocationOnMock.callRealMethod();
                 } catch (Throwable throwable) {
                   addVolumeError.set(true);
-                  LOG.error("Error adding volume: " + throwable);
+                  LOG.error("Error adding volume: {}", throwable);
                 } finally {
                   addVolumeCompletionLatch.countDown();
                 }

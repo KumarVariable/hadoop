@@ -53,7 +53,7 @@ public class TestBlockReportRateLimiting {
   private static void setFailure(AtomicReference<String> failure,
                                  String what) {
     failure.compareAndSet("", what);
-    LOG.error("Test error: " + what);
+    LOG.error("Test error: {}", what);
   }
 
   @AfterEach
@@ -140,7 +140,7 @@ public class TestBlockReportRateLimiting {
         new MiniDFSCluster.Builder(conf).numDataNodes(NUM_DATANODES).build();
     cluster.waitActive();
     for (int n = 1; n <= NUM_DATANODES; n++) {
-      LOG.info("Waiting for " + n + " datanode(s) to report in.");
+      LOG.info("Waiting for {}", n + " datanode(s) to report in.");
       fbrSem.release();
       Uninterruptibles.sleepUninterruptibly(20, TimeUnit.MILLISECONDS);
       final int currentN = n;

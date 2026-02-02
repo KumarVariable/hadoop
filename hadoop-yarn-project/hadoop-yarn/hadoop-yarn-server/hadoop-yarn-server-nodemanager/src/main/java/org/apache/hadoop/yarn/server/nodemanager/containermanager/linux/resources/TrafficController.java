@@ -135,7 +135,7 @@ import java.util.regex.Pattern;
 
     File tmpDir = new File(tmpDirPath);
     if (!(tmpDir.exists() || tmpDir.mkdirs())) {
-      LOG.warn("Unable to create directory: " + tmpDirPath);
+      LOG.warn("Unable to create directory: {}", tmpDirPath);
       throw new ResourceHandlerException("Unable to create directory: " +
           tmpDirPath);
     }
@@ -257,7 +257,7 @@ import java.util.regex.Pattern;
       String output =
           privilegedOperationExecutor.executePrivilegedOperation(op, true);
 
-      LOG.debug("TC state: {}" + output);
+      LOG.debug("TC state: {}{}", output);
 
       return output;
     } catch (PrivilegedOperationException e) {
@@ -309,10 +309,10 @@ import java.util.regex.Pattern;
             int classId = Integer.parseInt(classMatcher.group(1));
             if (classId >= MIN_CONTAINER_CLASS_ID) {
               classIdSet.set(classId - MIN_CONTAINER_CLASS_ID);
-              LOG.info("Reacquired container classid: " + classId);
+              LOG.info("Reacquired container classid: {}", classId);
             }
           } else {
-            LOG.warn("Unable to match classid in string:" + tcClass);
+            LOG.warn("Unable to match classid in string:{}", tcClass);
           }
         }
       }

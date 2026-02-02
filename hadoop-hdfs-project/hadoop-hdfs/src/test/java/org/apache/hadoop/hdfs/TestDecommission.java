@@ -139,7 +139,7 @@ public class TestDecommission extends AdminStatesBaseTest {
               + nodes[j] + " was not last node in list: "
               + (j + 1) + " of " + nodes.length;
           }
-          LOG.info("Block " + blk.getBlock() + " replica on " +
+          LOG.info("Block {}", blk.getBlock() + " replica on " +
             nodes[j] + " is decommissioned.");
         } else {
           //Non-downnodes must not be decommissioned
@@ -150,7 +150,7 @@ public class TestDecommission extends AdminStatesBaseTest {
         }
       }
 
-      LOG.info("Block " + blk.getBlock() + " has " + hasdown
+      LOG.info("Block {}", blk.getBlock() + " has " + hasdown
         + " decommissioned replica.");
       if(Math.min(numDatanodes, repl+hasdown) != nodes.length) {
         return "Wrong number of replicas for block " + blk.getBlock() +
@@ -495,7 +495,7 @@ public class TestDecommission extends AdminStatesBaseTest {
             }
           }
           LOG.info(sb.toString());
-          LOG.info("Count: " + count);
+          LOG.info("Count: {}", count);
           return count == replicas;
         }
       }, 500, 30000);
@@ -722,7 +722,7 @@ public class TestDecommission extends AdminStatesBaseTest {
     if (actualOpenFilesListedSize >= expOpenFilesListSize) {
       return true;
     } else {
-      LOG.info("Open files that are not listed yet: " + openFilesNotListed);
+      LOG.info("Open files that are not listed yet: {}", openFilesNotListed);
       return false;
     }
   }
@@ -784,7 +784,7 @@ public class TestDecommission extends AdminStatesBaseTest {
 
             return result1 && result2;
           } catch (Exception e) {
-            LOG.warn("Unexpected exception: " + e);
+            LOG.warn("Unexpected exception: {}", e);
           }
           return false;
         }
@@ -876,7 +876,7 @@ public class TestDecommission extends AdminStatesBaseTest {
                 getCluster().getNamesystem().getBlockManager());
             Thread.sleep(1000);
           } catch (Exception e) {
-            LOG.warn("Encountered exception during redundancy monitor: " + e);
+            LOG.warn("Encountered exception during redundancy monitor: {}", e);
           }
         }
       }
@@ -1660,11 +1660,11 @@ public class TestDecommission extends AdminStatesBaseTest {
           String errMsg = checkFile(fileSys, file, repl,
               decomDataNodes.get(0).getXferAddr(), 5);
           if (errMsg != null) {
-            LOG.warn("Check file: " + errMsg);
+            LOG.warn("Check file: {}", errMsg);
           }
           return true;
         } catch (IOException e) {
-          LOG.warn("Check file: " + e);
+          LOG.warn("Check file: {}", e);
           return false;
         }
       }

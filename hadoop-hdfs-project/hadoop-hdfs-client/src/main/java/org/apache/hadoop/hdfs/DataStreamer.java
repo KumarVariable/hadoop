@@ -1847,14 +1847,14 @@ class DataStreamer extends Daemon {
         success = false;
       }
       if (!success) {
-        LOG.warn("Abandoning " + block);
+        LOG.warn("Abandoning {}", block);
         dfsClient.namenode.abandonBlock(block.getCurrentBlock(),
             stat.getFileId(), src, dfsClient.clientName);
         block.setCurrentBlock(null);
         final DatanodeInfo badNode = errorState.getBadNodeIndex() == -1
               ? Iterables.getLast(failed)
               : nodes[errorState.getBadNodeIndex()];
-        LOG.warn("Excluding datanode " + badNode);
+        LOG.warn("Excluding datanode {}", badNode);
         excludedNodes.put(badNode, badNode);
         setPipeline(null, null, null);
       }
@@ -1872,13 +1872,13 @@ class DataStreamer extends Daemon {
       StorageType[] nodeStorageTypes, String[] nodeStorageIDs,
       long newGS, boolean recoveryFlag) {
     if (nodes.length == 0) {
-      LOG.info("nodes are empty for write pipeline of " + block);
+      LOG.info("nodes are empty for write pipeline of {}", block);
       return false;
     }
     String firstBadLink = "";
     boolean checkRestart = false;
     if (LOG.isDebugEnabled()) {
-      LOG.debug("pipeline = " + Arrays.toString(nodes) + ", " + this);
+      LOG.debug("pipeline = {}", Arrays.toString(nodes) + ", " + this);
     }
 
     // persist blocks on namenode on next flush
@@ -2143,7 +2143,7 @@ class DataStreamer extends Daemon {
           public void onRemoval(
               @Nonnull RemovalNotification<DatanodeInfo, DatanodeInfo>
                   notification) {
-            LOG.info("Removing node " + notification.getKey()
+            LOG.info("Removing node {}", notification.getKey()
                 + " from the excluded nodes list");
           }
         }).build(new CacheLoader<DatanodeInfo, DatanodeInfo>() {

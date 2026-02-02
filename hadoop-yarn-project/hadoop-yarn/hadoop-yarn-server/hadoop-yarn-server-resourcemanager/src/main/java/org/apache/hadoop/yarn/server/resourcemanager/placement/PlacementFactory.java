@@ -54,7 +54,7 @@ public final class PlacementFactory {
       throws ClassNotFoundException {
     Class<? extends PlacementRule> ruleClass = Class.forName(ruleStr)
         .asSubclass(PlacementRule.class);
-    LOG.info("Using PlacementRule implementation - " + ruleClass);
+    LOG.info("Using PlacementRule implementation - {}", ruleClass);
     return ReflectionUtils.newInstance(ruleClass, conf);
   }
 
@@ -68,7 +68,7 @@ public final class PlacementFactory {
    */
   public static PlacementRule getPlacementRule(
       Class<? extends PlacementRule> ruleClass, Object initArg) {
-    LOG.info("Creating PlacementRule implementation: " + ruleClass);
+    LOG.info("Creating PlacementRule implementation: {}", ruleClass);
     PlacementRule rule = ReflectionUtils.newInstance(ruleClass, null);
     rule.setConfig(initArg);
     return rule;

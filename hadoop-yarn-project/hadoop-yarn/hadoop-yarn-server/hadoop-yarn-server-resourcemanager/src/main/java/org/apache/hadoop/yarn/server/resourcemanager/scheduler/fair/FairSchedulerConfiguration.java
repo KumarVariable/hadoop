@@ -308,7 +308,7 @@ public class FairSchedulerConfiguration extends Configuration {
       if (get(RM_SCHEDULER_INCREMENT_ALLOCATION_MB) != null) {
         String overridingKey = getAllocationIncrementPropKey(
                 ResourceInformation.MEMORY_MB.getName());
-        LOG.warn("Configuration " + overridingKey + "=" + get(overridingKey) +
+        LOG.warn("Configuration {}", overridingKey + "=" + get(overridingKey) +
             " is overriding the " + RM_SCHEDULER_INCREMENT_ALLOCATION_MB +
             "=" + get(RM_SCHEDULER_INCREMENT_ALLOCATION_MB) + " property");
       }
@@ -323,7 +323,7 @@ public class FairSchedulerConfiguration extends Configuration {
       if (get(RM_SCHEDULER_INCREMENT_ALLOCATION_VCORES) != null) {
         String overridingKey = getAllocationIncrementPropKey(
             ResourceInformation.VCORES.getName());
-        LOG.warn("Configuration " + overridingKey + "=" + get(overridingKey) +
+        LOG.warn("Configuration {}", overridingKey + "=" + get(overridingKey) +
             " is overriding the " + RM_SCHEDULER_INCREMENT_ALLOCATION_VCORES +
             "=" + get(RM_SCHEDULER_INCREMENT_ALLOCATION_VCORES) + " property");
       }

@@ -443,7 +443,7 @@ public class FsDatasetCache {
               blockFileName, key);
         } catch (ChecksumException e) {
           // Exception message is bogus since this wasn't caused by a file read
-          LOG.warn("Failed to cache " + key + ": checksum verification failed.");
+          LOG.warn("Failed to cache {}", key + ": checksum verification failed.");
           return;
         } catch (IOException e) {
           LOG.warn("Failed to cache the block [key=" + key + "]!", e);
@@ -457,7 +457,7 @@ public class FsDatasetCache {
                                    value.state == State.CACHING_CANCELLED);
           if (value.state == State.CACHING_CANCELLED) {
             mappableBlockMap.remove(key);
-            LOG.warn("Caching of " + key + " was cancelled.");
+            LOG.warn("Caching of {}", key + " was cancelled.");
             return;
           }
           mappableBlockMap.put(key, new Value(mappableBlock, State.CACHED));

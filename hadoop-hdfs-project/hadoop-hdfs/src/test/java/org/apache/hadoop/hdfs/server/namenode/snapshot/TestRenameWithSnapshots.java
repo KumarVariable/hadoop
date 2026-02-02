@@ -242,7 +242,7 @@ public class TestRenameWithSnapshots {
     
     // Query the diff report and make sure it looks as expected.
     diffReport = hdfs.getSnapshotDiffReport(sub1, snap1, snap2);
-    LOG.info("DiffList is " + diffReport.toString());
+    LOG.info("DiffList is {}", diffReport.toString());
     List<DiffReportEntry> entries = diffReport.getDiffList();
     assertTrue(entries.size() == 2);
     assertTrue(existsInDiffReport(entries, DiffType.MODIFY, "", null));
@@ -250,7 +250,7 @@ public class TestRenameWithSnapshots {
         file2.getName()));
     
     diffReport = hdfs.getSnapshotDiffReport(sub1, snap2, "");
-    LOG.info("DiffList is " + diffReport.toString());
+    LOG.info("DiffList is {}", diffReport.toString());
     entries = diffReport.getDiffList();
     assertTrue(entries.size() == 2);
     assertTrue(existsInDiffReport(entries, DiffType.MODIFY, "", null));
@@ -258,7 +258,7 @@ public class TestRenameWithSnapshots {
         file3.getName()));
     
     diffReport = hdfs.getSnapshotDiffReport(sub1, snap1, "");
-    LOG.info("DiffList is " + diffReport.toString());
+    LOG.info("DiffList is {}", diffReport.toString());
     entries = diffReport.getDiffList();
     assertTrue(entries.size() == 2);
     assertTrue(existsInDiffReport(entries, DiffType.MODIFY, "", null));

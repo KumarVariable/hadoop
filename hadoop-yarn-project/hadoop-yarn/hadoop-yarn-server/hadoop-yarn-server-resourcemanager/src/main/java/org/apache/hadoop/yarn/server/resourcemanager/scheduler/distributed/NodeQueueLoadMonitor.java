@@ -348,7 +348,7 @@ public class NodeQueueLoadMonitor implements ClusterMonitor {
     }
     if (LOG.isDebugEnabled()) {
       if (node != null) {
-        LOG.debug("Delete ClusterNode: " + removedRMNode.getNodeID());
+        LOG.debug("Delete ClusterNode: {}", removedRMNode.getNodeID());
       } else {
         LOG.debug("Node not in list!");
       }
@@ -457,7 +457,7 @@ public class NodeQueueLoadMonitor implements ClusterMonitor {
 
     } else {
       this.clusterNodes.remove(rmNode.getNodeID());
-      LOG.info("Deleting ClusterNode [" + rmNode.getNodeID() + "] " +
+      LOG.info("Deleting ClusterNode [{}", rmNode.getNodeID() + "] " +
           "with queue wait time [" + clusterNode.getQueueWaitTime() + "] and " +
           "wait queue length [" + clusterNode.getQueueLength() + "]");
     }

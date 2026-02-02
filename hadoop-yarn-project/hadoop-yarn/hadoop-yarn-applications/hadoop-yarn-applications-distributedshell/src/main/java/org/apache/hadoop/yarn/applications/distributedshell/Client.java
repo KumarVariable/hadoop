@@ -453,7 +453,7 @@ public class Client {
       try {
         Log4jPropertyHelper.updateLog4jConfiguration(Client.class, log4jPath);
       } catch (Exception e) {
-        LOG.warn("Can not set up custom log4j properties. " + e);
+        LOG.warn("Can not set up custom log4j properties. {}", e);
       }
     }
 
@@ -759,7 +759,7 @@ public class Client {
     // Memory ask has to be a multiple of min and less than max. 
     // Dump out information about cluster capability as seen by the resource manager
     long maxMem = appResponse.getMaximumResourceCapability().getMemorySize();
-    LOG.info("Max mem capability of resources in this cluster " + maxMem);
+    LOG.info("Max mem capability of resources in this cluster {}", maxMem);
 
     // A resource ask cannot exceed the max. 
     if (amMemory > maxMem) {
@@ -770,7 +770,7 @@ public class Client {
     }
 
     int maxVCores = appResponse.getMaximumResourceCapability().getVirtualCores();
-    LOG.info("Max virtual cores capability of resources in this cluster " + maxVCores);
+    LOG.info("Max virtual cores capability of resources in this cluster {}", maxVCores);
     
     if (amVCores > maxVCores) {
       LOG.info("AM virtual cores specified above max threshold of cluster. " 
@@ -985,7 +985,7 @@ public class Client {
       // Encode the spec to avoid passing special chars via shell arguments.
       String encodedSpec = Base64.getEncoder()
           .encodeToString(placementSpec.getBytes(StandardCharsets.UTF_8));
-      LOG.info("Encode placement spec: " + encodedSpec);
+      LOG.info("Encode placement spec: {}", encodedSpec);
       vargs.add("--placement_spec " + encodedSpec);
     }
     if (null != nodeLabelExpression) {
@@ -1020,7 +1020,7 @@ public class Client {
       command.append(str).append(" ");
     }
 
-    LOG.info("Completed setting up app master command " + command.toString());
+    LOG.info("Completed setting up app master command {}", command.toString());
     List<String> commands = new ArrayList<String>();
     commands.add(command.toString());
 
@@ -1048,7 +1048,7 @@ public class Client {
           fs.addDelegationTokens(tokenRenewer, rmCredentials);
       if (tokens != null) {
         for (Token<?> token : tokens) {
-          LOG.info("Got dt for " + fs.getUri() + "; " + token);
+          LOG.info("Got dt for {}", fs.getUri() + "; " + token);
         }
       }
     }
@@ -1244,7 +1244,7 @@ public class Client {
         ApplicationMaster.getRelativePath(appName, appId, fileDstPath);
     Path dst =
         new Path(fs.getHomeDirectory(), relativePath);
-    LOG.info("Uploading file: " + fileSrcPath + " to " + dst);
+    LOG.info("Uploading file: {}", fileSrcPath + " to " + dst);
     fs.copyFromLocalFile(new Path(fileSrcPath), dst);
   }
 
@@ -1334,7 +1334,7 @@ public class Client {
     capability.setVirtualCores(amVCores);
     appContext.getAMContainerResourceRequests().get(0).setCapability(
         capability);
-    LOG.warn("AM Resource capability=" + capability);
+    LOG.warn("AM Resource capability={}", capability);
   }
 
   private void setContainerResources(Map<String, Resource> profiles,

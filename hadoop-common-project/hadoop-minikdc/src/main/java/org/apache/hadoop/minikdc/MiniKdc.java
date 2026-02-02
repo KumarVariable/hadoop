@@ -362,7 +362,7 @@ public class MiniKdc {
   private void delete(File f) {
     if (f.isFile()) {
       if (! f.delete()) {
-        LOG.warn("WARNING: cannot delete file " + f.getAbsolutePath());
+        LOG.warn("WARNING: cannot delete file {}", f.getAbsolutePath());
       }
     } else {
       File[] fileList = f.listFiles();
@@ -372,7 +372,7 @@ public class MiniKdc {
         }
       }
       if (! f.delete()) {
-        LOG.warn("WARNING: cannot delete directory " + f.getAbsolutePath());
+        LOG.warn("WARNING: cannot delete directory {}", f.getAbsolutePath());
       }
     }
   }
@@ -402,7 +402,7 @@ public class MiniKdc {
           throws Exception {
     simpleKdc.createPrincipals(principals);
     if (keytabFile.exists() && !keytabFile.delete()) {
-      LOG.error("Failed to delete keytab file: " + keytabFile);
+      LOG.error("Failed to delete keytab file: {}", keytabFile);
     }
     for (String principal : principals) {
       simpleKdc.getKadmin().exportKeytab(keytabFile, principal);

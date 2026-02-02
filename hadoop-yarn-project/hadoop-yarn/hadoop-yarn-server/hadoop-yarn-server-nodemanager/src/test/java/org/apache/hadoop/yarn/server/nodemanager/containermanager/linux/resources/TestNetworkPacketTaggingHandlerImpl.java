@@ -100,7 +100,7 @@ public class TestNetworkPacketTaggingHandlerImpl {
           eq(CGroupsHandler.CGroupController.NET_CLS));
       verifyNoMoreInteractions(cGroupsHandlerMock);
     } catch (ResourceHandlerException e) {
-      LOG.error("Unexpected exception: " + e);
+      LOG.error("Unexpected exception: {}", e);
       fail("Caught unexpected ResourceHandlerException!");
     }
   }
@@ -114,7 +114,7 @@ public class TestNetworkPacketTaggingHandlerImpl {
       testPreStart(handlerImpl);
       testPostComplete(handlerImpl);
     } catch (ResourceHandlerException e) {
-      LOG.error("Unexpected exception: " + e);
+      LOG.error("Unexpected exception: {}", e);
       fail("Caught unexpected ResourceHandlerException!");
     }
   }

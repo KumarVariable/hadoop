@@ -34,7 +34,7 @@ public final class ExecutorHelper {
 
   static void logThrowableFromAfterExecute(Runnable r, Throwable t) {
     if (LOG.isDebugEnabled()) {
-      LOG.debug("afterExecute in thread: " + Thread.currentThread()
+      LOG.debug("afterExecute in thread: {}", Thread.currentThread()
           .getName() + ", runnable type: " + r.getClass().getName());
     }
 

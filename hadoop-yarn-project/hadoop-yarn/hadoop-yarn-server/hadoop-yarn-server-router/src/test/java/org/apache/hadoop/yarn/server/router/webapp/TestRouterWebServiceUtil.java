@@ -568,7 +568,7 @@ public class TestRouterWebServiceUtil {
   }
 
   private void setUpClusterMetrics(ClusterMetricsInfo metrics, long seed) {
-    LOG.info("Using seed: " + seed);
+    LOG.info("Using seed: {}", seed);
     Random rand = new Random(seed);
     metrics.setAppsSubmitted(rand.nextInt(1000));
     metrics.setAppsCompleted(rand.nextInt(1000));

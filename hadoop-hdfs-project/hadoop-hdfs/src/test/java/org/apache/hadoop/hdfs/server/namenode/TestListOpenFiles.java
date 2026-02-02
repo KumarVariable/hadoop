@@ -153,7 +153,7 @@ public class TestListOpenFiles {
       for (int i = 0; i < batchedEntries.size(); i++) {
         lastEntry = batchedEntries.get(i);
         String filePath = lastEntry.getFilePath();
-        LOG.info("OpenFile: " + filePath);
+        LOG.info("OpenFile: {}", filePath);
         assertTrue(remainingFiles.remove(new Path(filePath)), "Unexpected open file: " + filePath);
       }
     } while (batchedEntries.hasMore());

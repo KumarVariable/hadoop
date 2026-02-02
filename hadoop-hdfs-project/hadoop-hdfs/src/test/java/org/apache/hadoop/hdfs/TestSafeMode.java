@@ -236,7 +236,7 @@ public class TestSafeMode {
     BlockManagerTestUtil.updateState(nn.getNamesystem().getBlockManager());
     long underReplicatedBlocks = nn.getNamesystem().getUnderReplicatedBlocks();
     while (underReplicatedBlocks != (15 - safe)) {
-      LOG.info("UnderReplicatedBlocks expected=" + (15 - safe) +
+      LOG.info("UnderReplicatedBlocks expected={}", (15 - safe) +
                ", actual=" + underReplicatedBlocks);
       Thread.sleep(100);
       BlockManagerTestUtil.updateState(nn.getNamesystem().getBlockManager());

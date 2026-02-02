@@ -169,7 +169,7 @@ public class CgroupsLCEResourcesHandler implements LCEResourcesHandler {
     yarnProcessors = NodeManagerHardwareUtils.getContainersCPUs(plugin, conf);
     int systemProcessors = NodeManagerHardwareUtils.getNodeCPUs(plugin, conf);
     if (systemProcessors != (int) yarnProcessors) {
-      LOG.info("YARN containers restricted to " + yarnProcessors + " cores");
+      LOG.info("YARN containers restricted to {}", yarnProcessors + " cores");
       int[] limits = getOverallLimits(yarnProcessors);
       updateCgroup(CONTROLLER_CPU, "", CPU_PERIOD_US,
           String.valueOf(limits[0]));
@@ -281,7 +281,7 @@ public class CgroupsLCEResourcesHandler implements LCEResourcesHandler {
         Thread.sleep(deleteCgroupDelay);
         deleted = cgf.delete();
         if (!deleted) {
-          LOG.warn("Failed attempt to delete cgroup: " + cgf);
+          LOG.warn("Failed attempt to delete cgroup: {}", cgf);
         }
       } else {
         logLineFromTasksFile(cgf);

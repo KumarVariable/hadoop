@@ -184,7 +184,7 @@ class RedundantEditLogInputStream extends EditLogInputStream {
           if (prevTxId != HdfsServerConstants.INVALID_TXID) {
             LogAction logAction = FAST_FORWARD_LOGGING_HELPER.record();
             if (logAction.shouldLog()) {
-              LOG.info("Fast-forwarding stream '" + streams[curIdx].getName() +
+              LOG.info("Fast-forwarding stream '{}", streams[curIdx].getName() +
                   "' to transaction ID " + (prevTxId + 1) +
                   LogThrottlingHelper.getLogSupressionMessage(logAction));
             }

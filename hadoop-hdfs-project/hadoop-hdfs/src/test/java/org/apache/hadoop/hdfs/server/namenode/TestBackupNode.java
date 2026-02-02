@@ -302,14 +302,14 @@ public class TestBackupNode {
     // to the BN.
     for (int i = 0; i < 10; i++) {
       final String src = "/test_" + testIdx + "_" + i;
-      LOG.info("Creating " + src + " on NN");
+      LOG.info("Creating {}", src + " on NN");
       Path p = new Path(src);
       assertTrue(fs.mkdirs(p));
       
       GenericTestUtils.waitFor(new Supplier<Boolean>() {
         @Override
         public Boolean get() {
-          LOG.info("Checking for " + src + " on BN");
+          LOG.info("Checking for {}", src + " on BN");
           try {
             boolean hasFile = backup.getNamesystem()
                 .getFileInfo(src, false, false, false) != null;
@@ -439,7 +439,7 @@ public class TestBackupNode {
         DFSTestUtil.createFile(bnFS, file3, fileSize, fileSize, blockSize,
             replication, seed);
       } catch (IOException eio) {
-        LOG.info("Write to " + backup.getRole() + " failed as expected: ", eio);
+        LOG.info("Write to {}", backup.getRole() + " failed as expected: ", eio);
         canWrite = false;
       }
       assertFalse(canWrite, "Write to BackupNode must be prohibited.");
@@ -449,7 +449,7 @@ public class TestBackupNode {
       try {
         bnFS.exists(file2);
       } catch (IOException eio) {
-        LOG.info("Read from " + backup.getRole() + " failed: ", eio);
+        LOG.info("Read from {}", backup.getRole() + " failed: ", eio);
         canRead = false;
       }
       assertEquals(canRead, backup.isRole(NamenodeRole.BACKUP),

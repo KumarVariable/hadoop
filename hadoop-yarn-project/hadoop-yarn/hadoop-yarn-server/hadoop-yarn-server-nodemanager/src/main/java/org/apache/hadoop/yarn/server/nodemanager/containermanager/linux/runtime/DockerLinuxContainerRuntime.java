@@ -449,7 +449,7 @@ public class DockerLinuxContainerRuntime extends OCIContainerRuntime {
       String output = privilegedOperationExecutor
           .executePrivilegedOperation(null, privOp, null,
               null, true, false);
-      LOG.info("ContainerId=" + container.getContainerId()
+      LOG.info("ContainerId={}", container.getContainerId()
           + ", docker volume output for " + dockerVolumeCommand + ": "
           + output);
       return output;
@@ -516,7 +516,7 @@ public class DockerLinuxContainerRuntime extends OCIContainerRuntime {
 
     if (network.equalsIgnoreCase("host")) {
       if (name != null && !name.isEmpty()) {
-        LOG.info("setting hostname in container to: " + name);
+        LOG.info("setting hostname in container to: {}", name);
         runCommand.setHostname(name);
       }
     } else {
@@ -530,7 +530,7 @@ public class DockerLinuxContainerRuntime extends OCIContainerRuntime {
         }
         validateHostname(name);
       }
-      LOG.info("setting hostname in container to: " + name);
+      LOG.info("setting hostname in container to: {}", name);
       runCommand.setHostname(name);
     }
   }
@@ -1080,7 +1080,7 @@ public class DockerLinuxContainerRuntime extends OCIContainerRuntime {
         new DockerInspectCommand(containerIdStr).getIpAndHost();
     try {
       String output = executeDockerInspect(containerId, inspectCommand);
-      LOG.info("Docker inspect output for " + containerId + ": " + output);
+      LOG.info("Docker inspect output for {}", containerId + ": " + output);
       // strip off quotes if any
       output = output.replaceAll("['\"]", "");
       int index = output.lastIndexOf(',');

@@ -153,7 +153,7 @@ public class HBaseTimelineWriterImpl extends AbstractService implements
         UserGroupInformation.getLoginUser() :
         UserGroupInformation.getCurrentUser();
     storageMonitor = new HBaseStorageMonitor(conf);
-    LOG.info("Initialized HBaseTimelineWriterImpl UGI to " + ugi);
+    LOG.info("Initialized HBaseTimelineWriterImpl UGI to {}", ugi);
   }
 
   @Override

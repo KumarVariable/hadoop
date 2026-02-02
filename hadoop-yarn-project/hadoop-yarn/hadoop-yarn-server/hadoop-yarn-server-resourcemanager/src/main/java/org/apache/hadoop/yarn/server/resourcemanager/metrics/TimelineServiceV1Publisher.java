@@ -472,19 +472,19 @@ public class TimelineServiceV1Publisher extends AbstractSystemMetricsPublisher {
           }
         }
       } catch (Exception e) {
-        LOG.error("Error when publishing entity batch  [ " + entity.getEntityType() + ","
+        LOG.error("Error when publishing entity batch  [ {}", entity.getEntityType() + ","
             + entity.getEntityId() + " ] ", e);
       }
     } else {
       try {
         if (LOG.isDebugEnabled()) {
-          LOG.debug("Publishing the entity " + entity.getEntityId()
+          LOG.debug("Publishing the entity {}", entity.getEntityId()
               + ", JSON-style content: "
               + TimelineUtils.dumpTimelineRecordtoJSON(entity));
         }
         client.putEntities(entity);
       } catch (Exception e) {
-        LOG.error("Error when publishing entity [ " + entity.getEntityType() + ","
+        LOG.error("Error when publishing entity [ {}", entity.getEntityType() + ","
             + entity.getEntityId() + " ] ", e);
       }
     }

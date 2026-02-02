@@ -163,7 +163,7 @@ public class ZKDelegationTokenSecretManagerImpl extends
         data = zkClient.getData().forPath(
             ZK_DTSM_TOKENS_ROOT + "/" + tokenPath);
       } catch (KeeperException.NoNodeException e) {
-        LOG.debug("No node in path [" + tokenPath + "]");
+        LOG.debug("No node in path [{}", tokenPath + "]");
         continue;
       } catch (Exception ex) {
         throw new IOException(ex);

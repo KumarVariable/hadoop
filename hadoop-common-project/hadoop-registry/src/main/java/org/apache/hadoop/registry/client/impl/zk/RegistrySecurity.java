@@ -247,7 +247,7 @@ public class RegistrySecurity extends AbstractService {
 
       systemACLs.addAll(buildACLs(system, kerberosRealm, ZooDefs.Perms.ALL));
 
-      LOG.info("Registry default system acls: " + System.lineSeparator() +
+      LOG.info("Registry default system acls: {}", System.lineSeparator() +
           systemACLs);
       // user accounts (may be empty, but for digest one user AC must
       // be built up
@@ -263,7 +263,7 @@ public class RegistrySecurity extends AbstractService {
           userACLs.add(self);
         }
       }
-      LOG.info("Registry User ACLs " + System.lineSeparator()+ userACLs);
+      LOG.info("Registry User ACLs {}", System.lineSeparator()+ userACLs);
 
       // here check for UGI having secure on or digest + ID
       switch (access) {

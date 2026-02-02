@@ -255,7 +255,7 @@ public class WritableRpcEngine implements RpcEngine {
       }
       if (LOG.isDebugEnabled()) {
         long callTime = Time.monotonicNow() - startTime;
-        LOG.debug("Call: " + method.getName() + " " + callTime);
+        LOG.debug("Call: {}", method.getName() + " " + callTime);
       }
       return value.get();
     }

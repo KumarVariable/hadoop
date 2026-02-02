@@ -52,7 +52,7 @@ public class ServerSocketUtil {
       }
       try (ServerSocket s = new ServerSocket(tryPort, 50,
           InetAddress.getLoopbackAddress())) {
-        LOG.info("Using port " + tryPort);
+        LOG.info("Using port {}", tryPort);
         return tryPort;
       } catch (IOException e) {
         tries++;

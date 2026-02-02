@@ -156,7 +156,7 @@ public class AuxServices extends AbstractService
    */
   protected final synchronized void addService(String name,
       AuxiliaryService service, AuxServiceRecord serviceRecord) {
-    LOG.info("Adding auxiliary service " + serviceRecord.getName() +
+    LOG.info("Adding auxiliary service {}", serviceRecord.getName() +
         " version " + serviceRecord.getVersion());
     serviceMap.put(name, service);
     serviceRecordMap.put(name, serviceRecord);
@@ -423,7 +423,7 @@ public class AuxServices extends AbstractService
     serviceRecordMap.remove(sName);
     serviceMetaData.remove(sName);
     if (s != null) {
-      LOG.info("Removing aux service " + sName);
+      LOG.info("Removing aux service {}", sName);
       stopAuxService(s);
     }
   }
@@ -474,7 +474,7 @@ public class AuxServices extends AbstractService
       }
       s.init(customConf);
 
-      LOG.info("Initialized auxiliary service " + sName);
+      LOG.info("Initialized auxiliary service {}", sName);
     } catch (RuntimeException e) {
       LOG.error("Failed to initialize " + sName, e);
       throw e;
@@ -539,7 +539,7 @@ public class AuxServices extends AbstractService
         YarnConfiguration.DEFAULT_YARN_ADMIN_ACL));
     if (!yarnAdminAcl.isUserAllowed(
         UserGroupInformation.createRemoteUser(status.getOwner()))) {
-      LOG.error("Manifest must be owned by YARN admin: " + manifest);
+      LOG.error("Manifest must be owned by YARN admin: {}", manifest);
       return false;
     }
 
@@ -559,18 +559,18 @@ public class AuxServices extends AbstractService
       return null;
     }
     if (!manifestFS.exists(manifest)) {
-      LOG.warn("Manifest file " + manifest + " doesn't exist");
+      LOG.warn("Manifest file {}", manifest + " doesn't exist");
       return null;
     }
     FileStatus status;
     try {
       status = manifestFS.getFileStatus(manifest);
     } catch (FileNotFoundException e) {
-      LOG.warn("Manifest file " + manifest + " doesn't exist");
+      LOG.warn("Manifest file {}", manifest + " doesn't exist");
       return null;
     }
     if (!status.isFile()) {
-      LOG.warn("Manifest file " + manifest + " is not a file");
+      LOG.warn("Manifest file {}", manifest + " is not a file");
     }
     if (!checkManifestOwnerAndPermissions(status)) {
       return null;
@@ -579,7 +579,7 @@ public class AuxServices extends AbstractService
       return null;
     }
     manifestModifyTS = status.getModificationTime();
-    LOG.info("Reading auxiliary services manifest " + manifest);
+    LOG.info("Reading auxiliary services manifest {}", manifest);
     try (FSDataInputStream in = manifestFS.open(manifest)) {
       return mapper.readValue((InputStream) in, AuxServiceRecords.class);
     }
@@ -656,7 +656,7 @@ public class AuxServices extends AbstractService
           // add aux service to serviceMap
           addService(service.getName(), s, service);
         } catch (IOException e) {
-          LOG.error("Failed to load auxiliary service " + service.getName());
+          LOG.error("Failed to load auxiliary service {}", service.getName());
         }
       }
     }
@@ -839,17 +839,17 @@ public class AuxServices extends AbstractService
   @Override
   public void stateChanged(Service service) {
     // services changing state is expected on reload
-    LOG.info("Service " + service.getName() + " changed state: " +
+    LOG.info("Service {}", service.getName() + " changed state: " +
         service.getServiceState());
   }
 
   @Override
   public void handle(AuxServicesEvent event) {
-    LOG.info("Got event " + event.getType() + " for appId "
+    LOG.info("Got event {}", event.getType() + " for appId "
         + event.getApplicationID());
     switch (event.getType()) {
       case APPLICATION_INIT:
-        LOG.info("Got APPLICATION_INIT for service " + event.getServiceID());
+        LOG.info("Got APPLICATION_INIT for service {}", event.getServiceID());
         AuxiliaryService service = null;
         try {
           service = serviceMap.get(event.getServiceID());

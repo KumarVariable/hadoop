@@ -134,7 +134,7 @@ public class SysInfoWindows extends SysInfo {
                 + sysInfoSplitCount + ". Got " + sysInfo.length);
           }
         } else {
-          LOG.warn("Wrong output from sysInfo: " + sysInfoStr);
+          LOG.warn("Wrong output from sysInfo: {}", sysInfoStr);
         }
       }
     }

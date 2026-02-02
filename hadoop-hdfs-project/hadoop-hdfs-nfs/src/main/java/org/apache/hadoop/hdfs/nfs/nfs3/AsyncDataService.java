@@ -68,7 +68,7 @@ public class AsyncDataService {
       throw new RuntimeException("AsyncDataService is already shutdown");
     }
     if (LOG.isDebugEnabled()) {
-      LOG.debug("Current active thread number: " + executor.getActiveCount()
+      LOG.debug("Current active thread number: {}", executor.getActiveCount()
           + " queue size: " + executor.getQueue().size()
           + " scheduled task number: " + executor.getTaskCount());
     }

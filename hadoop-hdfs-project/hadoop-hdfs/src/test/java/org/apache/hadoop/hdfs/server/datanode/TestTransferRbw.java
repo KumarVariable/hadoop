@@ -88,7 +88,7 @@ public class TestTransferRbw {
       //create a file, write some data and leave it open. 
       final Path p = new Path("/foo");
       final int size = (1 << 16) + RAN.nextInt(1 << 16);
-      LOG.info("size = " + size);
+      LOG.info("size = {}", size);
       final FSDataOutputStream out = fs.create(p, REPLICATION);
       final byte[] bytes = new byte[1024];
       for(int remaining = size; remaining > 0; ) {
@@ -110,7 +110,7 @@ public class TestTransferRbw {
         // dfs.datanode.data.write.bandwidthPerSec default value is 0.
         assertNull(oldnode.xserver.getWriteThrottler());
         oldrbw = getRbw(oldnode, bpid);
-        LOG.info("oldrbw = " + oldrbw);
+        LOG.info("oldrbw = {}", oldrbw);
         
         //add a datanode
         conf.setLong(DFS_DATANODE_DATA_WRITE_BANDWIDTHPERSEC_KEY,
@@ -145,7 +145,7 @@ public class TestTransferRbw {
 
       //check new rbw
       final ReplicaBeingWritten newrbw = getRbw(newnode, bpid);
-      LOG.info("newrbw = " + newrbw);
+      LOG.info("newrbw = {}", newrbw);
       assertEquals(oldrbw.getBlockId(), newrbw.getBlockId());
       assertEquals(oldrbw.getGenerationStamp(), newrbw.getGenerationStamp());
       assertEquals(oldrbw.getVisibleLength(), newrbw.getVisibleLength());

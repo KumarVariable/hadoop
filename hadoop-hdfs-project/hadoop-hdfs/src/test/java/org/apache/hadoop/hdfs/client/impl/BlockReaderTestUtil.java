@@ -162,7 +162,7 @@ public class BlockReaderTestUtil {
     byte buf[] = new byte[1024];
     int nRead = 0;
     while (nRead < length) {
-      DFSClient.LOG.info("So far read " + nRead + " - going to read more.");
+      DFSClient.LOG.info("So far read {}", nRead + " - going to read more.");
       int n = reader.read(buf, 0, buf.length);
       assertTrue(n > 0);
       nRead += n;

@@ -270,7 +270,7 @@ public class RuncContainerRuntime extends OCIContainerRuntime {
                     .executePrivilegedOperation(null,
                     launchOp, null, null, false, false);
                 if(stdout != null) {
-                  LOG.info("Reap layer mounts thread: " + stdout);
+                  LOG.info("Reap layer mounts thread: {}", stdout);
                 }
               } catch (PrivilegedOperationException e) {
                 LOG.warn("Failed to reap old runc layer mounts", e);
@@ -462,7 +462,7 @@ public class RuncContainerRuntime extends OCIContainerRuntime {
       String cGroupPath = "/" + cGroupsHandler.getRelativePathForCGroup(
           containerIdStr);
 
-      LOG.debug("using cgroup parent: " + cGroupPath);
+      LOG.debug("using cgroup parent: {}", cGroupPath);
 
       return cGroupPath;
     }
@@ -623,7 +623,7 @@ public class RuncContainerRuntime extends OCIContainerRuntime {
     String pluginName =
         conf.get(NM_RUNC_MANIFEST_TO_RESOURCES_PLUGIN,
         DEFAULT_NM_RUNC_MANIFEST_TO_RESOURCES_PLUGIN);
-    LOG.info("pluginName = " + pluginName);
+    LOG.info("pluginName = {}", pluginName);
     RuncManifestToResourcesPlugin runcManifestToResourcesPlugin;
     try {
       Class<?> clazz = Class.forName(pluginName);

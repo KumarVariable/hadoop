@@ -109,7 +109,7 @@ public class SimpleCapacityReplanner implements Planner {
           plan.deleteReservation(reservation.getReservationId());
           excessCap =
               Resources.subtract(excessCap, reservation.getResourcesAtTime(t));
-          LOG.info("Removing reservation " + reservation.getReservationId()
+          LOG.info("Removing reservation {}", reservation.getReservationId()
               + " to repair physical-resource constraints in the plan: "
               + plan.getQueueName());
         }

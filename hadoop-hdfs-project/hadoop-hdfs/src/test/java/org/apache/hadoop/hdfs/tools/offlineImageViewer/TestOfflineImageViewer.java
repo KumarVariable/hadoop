@@ -281,7 +281,7 @@ public class TestOfflineImageViewer {
       Token<?>[] delegationTokens = hdfs
           .addDelegationTokens(TEST_RENEWER, null);
       for (Token<?> t : delegationTokens) {
-        LOG.debug("got token " + t);
+        LOG.debug("got token {}", t);
       }
 
       // Create INodeReference
@@ -379,7 +379,7 @@ public class TestOfflineImageViewer {
       if (originalFsimage == null) {
         throw new RuntimeException("Didn't generate or can't find fsimage");
       }
-      LOG.debug("original FS image file is " + originalFsimage);
+      LOG.debug("original FS image file is {}", originalFsimage);
     } finally {
       if (cluster != null) {
         cluster.shutdown();
@@ -1210,7 +1210,7 @@ public class TestOfflineImageViewer {
     File reverseImageXml = new File(tempDir, "reverseImage.xml");
     File reverseImage =  new File(tempDir, "reverseImage");
     File reverseImage2Xml =  new File(tempDir, "reverseImage2.xml");
-    LOG.info("Creating reverseImage.xml=" + reverseImageXml.getAbsolutePath() +
+    LOG.info("Creating reverseImage.xml={}", reverseImageXml.getAbsolutePath() +
         ", reverseImage=" + reverseImage.getAbsolutePath() +
         ", reverseImage2Xml=" + reverseImage2Xml.getAbsolutePath());
     if (OfflineImageViewerPB.run(new String[] {"-p", "XML",

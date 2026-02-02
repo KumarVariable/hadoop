@@ -240,7 +240,7 @@ public class LeveldbTimelineStore extends AbstractService
     } finally {
       IOUtils.cleanupWithLogger(LOG, localFS);
     }
-    LOG.info("Using leveldb path " + dbPath);
+    LOG.info("Using leveldb path {}", dbPath);
     db = LeveldbUtils.loadOrRepairLevelDb(factory, dbPath, options);
     checkVersion();
     startTimeWriteCache =
@@ -901,11 +901,11 @@ public class LeveldbTimelineStore extends AbstractService
       }
       db.write(writeBatch);
     } catch (DBException de) {
-      LOG.error("Error putting entity " + entity.getEntityId() +
+      LOG.error("Error putting entity {}", entity.getEntityId() +
                 " of type " + entity.getEntityType(), de);
       handleError(entity, response, TimelinePutError.IO_EXCEPTION);
     } catch (IOException e) {
-      LOG.error("Error putting entity " + entity.getEntityId() +
+      LOG.error("Error putting entity {}", entity.getEntityId() +
           " of type " + entity.getEntityType(), e);
       handleError(entity, response, TimelinePutError.IO_EXCEPTION);
     } finally {
@@ -938,12 +938,12 @@ public class LeveldbTimelineStore extends AbstractService
             writeReverseOrderedLong(relatedEntityStartAndInsertTime
                 .insertTime));
       } catch (DBException de) {
-        LOG.error("Error putting related entity " + relatedEntity.getId() +
+        LOG.error("Error putting related entity {}", relatedEntity.getId() +
             " of type " + relatedEntity.getType() + " for entity " +
             entity.getEntityId() + " of type " + entity.getEntityType(), de);
         handleError(entity, response, TimelinePutError.IO_EXCEPTION);
       } catch (IOException e) {
-        LOG.error("Error putting related entity " + relatedEntity.getId() +
+        LOG.error("Error putting related entity {}", relatedEntity.getId() +
             " of type " + relatedEntity.getType() + " for entity " +
             entity.getEntityId() + " of type " + entity.getEntityType(), e);
         handleError(entity, response, TimelinePutError.IO_EXCEPTION);
@@ -1594,12 +1594,12 @@ public class LeveldbTimelineStore extends AbstractService
    */
   private void checkVersion() throws IOException {
     Version loadedVersion = loadVersion();
-    LOG.info("Loaded timeline store version info " + loadedVersion);
+    LOG.info("Loaded timeline store version info {}", loadedVersion);
     if (loadedVersion.equals(getCurrentVersion())) {
       return;
     }
     if (loadedVersion.isCompatibleTo(getCurrentVersion())) {
-      LOG.info("Storing timeline store version info " + getCurrentVersion());
+      LOG.info("Storing timeline store version info {}", getCurrentVersion());
       dbStoreVersion(CURRENT_VERSION_INFO);
     } else {
       String incompatibleMessage = 
@@ -1814,7 +1814,7 @@ public class LeveldbTimelineStore extends AbstractService
           domain.setCreatedTime(readReverseOrderedLong(value, 0));
           domain.setModifiedTime(readReverseOrderedLong(value, 8));
         } else {
-          LOG.error("Unrecognized domain column: " + key[prefix.length]);
+          LOG.error("Unrecognized domain column: {}", key[prefix.length]);
         }
       }
     }

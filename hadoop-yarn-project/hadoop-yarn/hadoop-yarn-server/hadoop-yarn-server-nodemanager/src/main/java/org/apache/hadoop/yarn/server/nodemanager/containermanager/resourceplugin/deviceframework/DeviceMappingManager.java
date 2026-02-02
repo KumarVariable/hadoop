@@ -136,7 +136,7 @@ public class DeviceMappingManager {
       // Sleep for 1 sec to ensure there are some free devices which are
       // getting released.
       try {
-        LOG.info("Container : " + container.getContainerId()
+        LOG.info("Container : {}", container.getContainerId()
             + " is waiting for free " + resourceName + " devices.");
         Thread.sleep(WAIT_MS_PER_LOOP);
         timeWaiting += WAIT_MS_PER_LOOP;

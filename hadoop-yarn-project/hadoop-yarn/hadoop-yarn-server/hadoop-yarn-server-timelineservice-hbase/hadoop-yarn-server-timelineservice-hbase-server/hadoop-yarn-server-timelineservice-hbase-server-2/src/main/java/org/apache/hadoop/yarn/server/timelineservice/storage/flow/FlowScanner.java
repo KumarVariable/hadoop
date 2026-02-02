@@ -237,7 +237,7 @@ class FlowScanner implements RegionScanner, Closeable {
               + " rowKey="
               + FlowRunRowKey.parseRowKey(CellUtil.cloneRow(cells.get(0))));
         } else {
-          LOG.debug("emitted no cells for " + this.action);
+          LOG.debug("emitted no cells for {}", this.action);
         }
       }
     }

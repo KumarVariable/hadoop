@@ -144,48 +144,48 @@ public class TestDataNodeVolumeMetrics {
 
     LOG.info("TotalMetadataOperations : " +
         metrics.getTotalMetadataOperations());
-    LOG.info("TotalDataFileIos : " + metrics.getTotalDataFileIos());
-    LOG.info("TotalFileIoErrors : " + metrics.getTotalFileIoErrors());
+    LOG.info("TotalDataFileIos : {}", metrics.getTotalDataFileIos());
+    LOG.info("TotalFileIoErrors : {}", metrics.getTotalFileIoErrors());
 
     LOG.info("MetadataOperationSampleCount : " +
         metrics.getMetadataOperationSampleCount());
-    LOG.info("MetadataOperationMean : " + metrics.getMetadataOperationMean());
+    LOG.info("MetadataOperationMean : {}", metrics.getMetadataOperationMean());
     LOG.info("MetadataOperationStdDev : " +
         metrics.getMetadataOperationStdDev());
 
-    LOG.info("DataFileIoSampleCount : " + metrics.getDataFileIoSampleCount());
-    LOG.info("DataFileIoMean : " + metrics.getDataFileIoMean());
-    LOG.info("DataFileIoStdDev : " + metrics.getDataFileIoStdDev());
+    LOG.info("DataFileIoSampleCount : {}", metrics.getDataFileIoSampleCount());
+    LOG.info("DataFileIoMean : {}", metrics.getDataFileIoMean());
+    LOG.info("DataFileIoStdDev : {}", metrics.getDataFileIoStdDev());
 
-    LOG.info("flushIoSampleCount : " + metrics.getFlushIoSampleCount());
-    LOG.info("flushIoMean : " + metrics.getFlushIoMean());
-    LOG.info("flushIoStdDev : " + metrics.getFlushIoStdDev());
+    LOG.info("flushIoSampleCount : {}", metrics.getFlushIoSampleCount());
+    LOG.info("flushIoMean : {}", metrics.getFlushIoMean());
+    LOG.info("flushIoStdDev : {}", metrics.getFlushIoStdDev());
 
-    LOG.info("syncIoSampleCount : " + metrics.getSyncIoSampleCount());
-    LOG.info("syncIoMean : " + metrics.getSyncIoMean());
-    LOG.info("syncIoStdDev : " + metrics.getSyncIoStdDev());
+    LOG.info("syncIoSampleCount : {}", metrics.getSyncIoSampleCount());
+    LOG.info("syncIoMean : {}", metrics.getSyncIoMean());
+    LOG.info("syncIoStdDev : {}", metrics.getSyncIoStdDev());
 
-    LOG.info("readIoSampleCount : " + metrics.getReadIoSampleCount());
-    LOG.info("readIoMean : " + metrics.getReadIoMean());
-    LOG.info("readIoStdDev : " + metrics.getReadIoStdDev());
+    LOG.info("readIoSampleCount : {}", metrics.getReadIoSampleCount());
+    LOG.info("readIoMean : {}", metrics.getReadIoMean());
+    LOG.info("readIoStdDev : {}", metrics.getReadIoStdDev());
 
-    LOG.info("writeIoSampleCount : " + metrics.getWriteIoSampleCount());
-    LOG.info("writeIoMean : " + metrics.getWriteIoMean());
-    LOG.info("writeIoStdDev : " + metrics.getWriteIoStdDev());
+    LOG.info("writeIoSampleCount : {}", metrics.getWriteIoSampleCount());
+    LOG.info("writeIoMean : {}", metrics.getWriteIoMean());
+    LOG.info("writeIoStdDev : {}", metrics.getWriteIoStdDev());
 
-    LOG.info("transferIoSampleCount : " + metrics.getTransferIoSampleCount());
-    LOG.info("transferIoMean : " + metrics.getTransferIoMean());
-    LOG.info("transferIoStdDev : " + metrics.getTransferIoStdDev());
+    LOG.info("transferIoSampleCount : {}", metrics.getTransferIoSampleCount());
+    LOG.info("transferIoMean : {}", metrics.getTransferIoMean());
+    LOG.info("transferIoStdDev : {}", metrics.getTransferIoStdDev());
 
     LOG.info("nativeCopyIoSampleCount : " +
         metrics.getNativeCopyIoSampleCount());
-    LOG.info("nativeCopyIoMean : " + metrics.getNativeCopyIoMean());
-    LOG.info("nativeCopyIoStdDev : " + metrics.getNativeCopyIoStdDev());
+    LOG.info("nativeCopyIoMean : {}", metrics.getNativeCopyIoMean());
+    LOG.info("nativeCopyIoStdDev : {}", metrics.getNativeCopyIoStdDev());
 
     LOG.info("fileIoErrorSampleCount : "
         + metrics.getFileIoErrorSampleCount());
-    LOG.info("fileIoErrorMean : " + metrics.getFileIoErrorMean());
-    LOG.info("fileIoErrorStdDev : " + metrics.getFileIoErrorStdDev());
+    LOG.info("fileIoErrorMean : {}", metrics.getFileIoErrorMean());
+    LOG.info("fileIoErrorStdDev : {}", metrics.getFileIoErrorStdDev());
 
     MetricsAsserts.assertTag("VolumeName", metrics.getVolumeName(), rb);
   }

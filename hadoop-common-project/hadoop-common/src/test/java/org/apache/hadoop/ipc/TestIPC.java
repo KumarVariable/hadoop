@@ -277,7 +277,7 @@ public class TestIPC {
             break;
           }
         } catch (Exception e) {
-          LOG.error("Caught: " + StringUtils.stringifyException(e));
+          LOG.error("Caught: {}", StringUtils.stringifyException(e));
           failed = true;
         }
       }

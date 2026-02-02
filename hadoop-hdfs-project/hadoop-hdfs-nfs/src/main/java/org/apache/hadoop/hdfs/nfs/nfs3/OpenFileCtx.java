@@ -1087,7 +1087,7 @@ class OpenFileCtx {
       latestAttr = Nfs3Utils.getFileAttr(client,
           Nfs3Utils.getFileIdPath(latestAttr.getFileId()), iug);
     } catch (IOException e) {
-      LOG.error("Can't get new file attr, fileId: " + latestAttr.getFileId(), e);
+      LOG.error("Can't get new file attr, fileId: {}", latestAttr.getFileId(), e);
       status = Nfs3Status.NFS3ERR_IO;
     }
 

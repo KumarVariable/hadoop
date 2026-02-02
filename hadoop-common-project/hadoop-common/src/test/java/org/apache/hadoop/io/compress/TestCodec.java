@@ -191,7 +191,7 @@ public class TestCodec {
     } catch (ClassNotFoundException cnfe) {
       throw new IOException("Illegal codec!");
     }
-    LOG.info("Created a Codec object of type: " + codecClass);
+    LOG.info("Created a Codec object of type: {}", codecClass);
 
     // Generate data
     DataOutputBuffer data = new DataOutputBuffer();
@@ -204,7 +204,7 @@ public class TestCodec {
       key.write(data);
       value.write(data);
     }
-    LOG.info("Generated " + count + " records");
+    LOG.info("Generated {}", count + " records");
     
     // Compress data
     DataOutputBuffer compressedDataBuffer = new DataOutputBuffer();
@@ -286,7 +286,7 @@ public class TestCodec {
       } while (expected != -1);
     }
 
-    LOG.info("SUCCESS! Completed checking " + count + " records");
+    LOG.info("SUCCESS! Completed checking {}", count + " records");
   }
 
   @Test
@@ -301,7 +301,7 @@ public class TestCodec {
     final Configuration conf = new Configuration();
     final Random rand = new Random();
     final long seed = rand.nextLong();
-    LOG.info("seed: " + seed);
+    LOG.info("seed: {}", seed);
     rand.setSeed(seed);
     SplittableCompressionCodec codec =
       ReflectionUtils.newInstance(codecClass, conf);
@@ -324,7 +324,7 @@ public class TestCodec {
         if (in.getAdjustedStart() >= flen) {
           break;
         }
-        LOG.info("SAMPLE " + in.getAdjustedStart() + "," + in.getAdjustedEnd());
+        LOG.info("SAMPLE {}", in.getAdjustedStart() + "," + in.getAdjustedEnd());
         final LineReader lreader = new LineReader(in);
         lreader.readLine(line); // ignore; likely partial
         if (in.getPos() >= flen) {
@@ -382,7 +382,7 @@ public class TestCodec {
         ++seq;
         infLen -= b64enc.length;
       }
-      LOG.info("Wrote " + seq + " records to " + file);
+      LOG.info("Wrote {}", seq + " records to " + file);
     } finally {
       CodecPool.returnCompressor(cmp);
     }
@@ -649,7 +649,7 @@ public class TestCodec {
     Path path = new Path(GenericTestUtils.getTempPath(
         clazz.getSimpleName() + "-" + type + "-" + records));
 
-    LOG.info("Writing " + path);
+    LOG.info("Writing {}", path);
     createMapFile(conf, fs, path, clazz.newInstance(), type, records);
     MapFile.Reader reader = new MapFile.Reader(path, conf);
     Text key1 = new Text("002");
@@ -704,7 +704,7 @@ public class TestCodec {
     Random r = new Random();
     long seed = r.nextLong();
     r.setSeed(seed);
-    LOG.info("seed: " + seed);
+    LOG.info("seed: {}", seed);
 
     DataOutputBuffer dflbuf = new DataOutputBuffer();
     GZIPOutputStream gzout = new GZIPOutputStream(dflbuf);

@@ -346,7 +346,7 @@ public class TestBalancerWithMultipleNameNodes {
             s.clients[i].getDatanodeStorageReport(DatanodeReportType.LIVE));
       }
     }
-    LOG.info("Tracking " + reports.size()
+    LOG.info("Tracking {}", reports.size()
         + " blockpool(s) for pre/post balancer usage.");
     return reports;
   }
@@ -456,7 +456,7 @@ public class TestBalancerWithMultipleNameNodes {
           for(int d = 0; d < blocksDN.length; d++)
             cluster.injectBlocks(n, d, Arrays.asList(blocksDN[d]));
 
-          LOG.info("UNEVEN 13: n=" + n);
+          LOG.info("UNEVEN 13: n={}", n);
         }
     
         final long totalCapacity = TestBalancer.sum(newCapacities);
@@ -539,7 +539,7 @@ public class TestBalancerWithMultipleNameNodes {
         createFile(s, n, size);
       }
 
-      LOG.info("RUN_TEST 3: " + newRack.length + " new datanodes");
+      LOG.info("RUN_TEST 3: {}", newRack.length + " new datanodes");
       // start up an empty node with the same capacity and on the same rack
       final long[] newCapacity = new long[newRack.length];
       Arrays.fill(newCapacity, CAPACITY);

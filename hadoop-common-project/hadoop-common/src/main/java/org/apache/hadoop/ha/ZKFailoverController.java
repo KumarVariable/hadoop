@@ -403,13 +403,13 @@ public abstract class ZKFailoverController {
   }
   
   private synchronized void fatalError(String err) {
-    LOG.error("Fatal error occurred:" + err);
+    LOG.error("Fatal error occurred:{}", err);
     fatalError = err;
     notifyAll();
   }
   
   private synchronized void becomeActive() throws ServiceFailedException {
-    LOG.info("Trying to make " + localTarget + " active...");
+    LOG.info("Trying to make {}", localTarget + " active...");
     try {
       HAServiceProtocolHelper.transitionToActive(localTarget.getProxy(
           conf, FailoverController.getRpcTimeoutToNewActive(conf)),
@@ -544,7 +544,7 @@ public abstract class ZKFailoverController {
   }
   
   private void doFence(HAServiceTarget target) {
-    LOG.info("Should fence: " + target);
+    LOG.info("Should fence: {}", target);
     boolean gracefulWorked = new FailoverController(conf,
         RequestSource.REQUEST_BY_ZKFC).tryGracefulFence(target);
     if (gracefulWorked) {
@@ -603,7 +603,7 @@ public abstract class ZKFailoverController {
           return;
         }
   
-        LOG.info("Requested by " + UserGroupInformation.getCurrentUser() +
+        LOG.info("Requested by {}", UserGroupInformation.getCurrentUser() +
             " at " + Server.getRemoteAddress() + " to cede active role.");
         boolean needFence = false;
         try {
@@ -733,7 +733,7 @@ public abstract class ZKFailoverController {
     }
 
     if (attempt.succeeded) {
-      LOG.info("Successfully became active. " + attempt.status);
+      LOG.info("Successfully became active. {}", attempt.status);
     } else {
       // Propagate failure
       String msg = "Failed to become active. " + attempt.status;

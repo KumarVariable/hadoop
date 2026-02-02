@@ -73,7 +73,7 @@ public class JniBasedUnixGroupsMapping implements GroupMappingServiceProvider {
    * Log an error message about a group.  Used from JNI.
    */
   static private void logError(int groupId, String error) {
-    LOG.error("error looking up the name of group " + groupId + ": " + error);
+    LOG.error("error looking up the name of group {}", groupId + ": " + error);
   }
 
   @Override
@@ -97,7 +97,7 @@ public class JniBasedUnixGroupsMapping implements GroupMappingServiceProvider {
       if (LOG.isDebugEnabled()) {
         LOG.debug("Error getting groups for " + user, e);
       } else {
-        LOG.info("Error getting groups for " + user + ": " + e.getMessage());
+        LOG.info("Error getting groups for {}", user + ": " + e.getMessage());
       }
     }
     return groups;

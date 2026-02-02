@@ -129,7 +129,7 @@ public class TestOfflineImageViewerForErasureCodingPolicy {
       if (originalFsimage == null) {
         throw new RuntimeException("Didn't generate or can't find fsimage");
       }
-      LOG.debug("original FS image file is " + originalFsimage);
+      LOG.debug("original FS image file is {}", originalFsimage);
     } finally {
       if (cluster != null) {
         cluster.shutdown();

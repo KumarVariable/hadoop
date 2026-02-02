@@ -129,7 +129,7 @@ public class BackupImage extends FSImage {
                 "checkpoint directory does not exist or is not accessible.");
         case NOT_FORMATTED:
           // for backup node all directories may be unformatted initially
-          LOG.info("Storage directory " + sd.getRoot() + " is not formatted.");
+          LOG.info("Storage directory {}", sd.getRoot() + " is not formatted.");
           LOG.info("Formatting ...");
           sd.clearDirectory(); // create empty current
           break;
@@ -296,7 +296,7 @@ public class BackupImage extends FSImage {
         break;
       }
       if (stream == null) {
-        LOG.warn("Unable to find stream starting with " + editLog.getCurSegmentTxId()
+        LOG.warn("Unable to find stream starting with {}", editLog.getCurSegmentTxId()
                  + ". This indicates that there is an error in synchronization in BackupImage");
         return false;
       }
@@ -328,7 +328,7 @@ public class BackupImage extends FSImage {
    */
   private synchronized void setState(BNState newState) {
     if (LOG.isDebugEnabled()) {
-      LOG.debug("State transition " + bnState + " -> " + newState);
+      LOG.debug("State transition {}", bnState + " -> " + newState);
     }
     bnState = newState;
   }

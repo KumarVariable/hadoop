@@ -171,7 +171,7 @@ public class TestDNS {
     InetAddress localhost = getLocalIPAddr();
     try {
       String s = DNS.reverseDns(localhost, null);
-      LOG.info("Local reverse DNS hostname is " + s);
+      LOG.info("Local reverse DNS hostname is {}", s);
     } catch (NameNotFoundException | CommunicationException | ServiceUnavailableException e) {
       if (!localhost.isLinkLocalAddress() || localhost.isLoopbackAddress()) {
         //these addresses probably won't work with rDNS anyway, unless someone
@@ -255,6 +255,6 @@ public class TestDNS {
   public void testLocalhostResolves() throws Exception {
     InetAddress localhost = InetAddress.getByName("localhost");
     assertNotNull(localhost, "localhost is null");
-    LOG.info("Localhost IPAddr is " + localhost.toString());
+    LOG.info("Localhost IPAddr is {}", localhost.toString());
   }
 }

@@ -424,7 +424,7 @@ public class RMServerUtils {
     }
 
     if (!authorizer.isAdmin(user)) {
-      LOG.warn("User " + user.getShortUserName() + " doesn't have permission" +
+      LOG.warn("User {}", user.getShortUserName() + " doesn't have permission" +
           " to call '" + method + "'");
 
       RMAuditLogger.logFailure(user.getShortUserName(), method, "", module,

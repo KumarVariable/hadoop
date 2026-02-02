@@ -83,7 +83,7 @@ public class VolumeManagerImpl extends AbstractService
         conf.getStrings(YarnConfiguration.NM_CSI_ADAPTOR_ADDRESSES);
     if (addresses != null && addresses.length > 0) {
       for (String addr : addresses) {
-        LOG.info("Found csi-driver-adaptor socket address: " + addr);
+        LOG.info("Found csi-driver-adaptor socket address: {}", addr);
         InetSocketAddress address = NetUtils.createSocketAddr(addr);
         YarnRPC rpc = YarnRPC.create(conf);
         UserGroupInformation currentUser =
@@ -95,7 +95,7 @@ public class VolumeManagerImpl extends AbstractService
         // the diver's identity service on the given address.
         // If the call failed, the initialization is also failed
         // in order running into inconsistent state.
-        LOG.info("Retrieving info from csi-driver-adaptor on address " + addr);
+        LOG.info("Retrieving info from csi-driver-adaptor on address {}", addr);
         GetPluginInfoResponse response =
             adaptorClient.getPluginInfo(GetPluginInfoRequest.newInstance());
         if (!Strings.isNullOrEmpty(response.getDriverName())) {

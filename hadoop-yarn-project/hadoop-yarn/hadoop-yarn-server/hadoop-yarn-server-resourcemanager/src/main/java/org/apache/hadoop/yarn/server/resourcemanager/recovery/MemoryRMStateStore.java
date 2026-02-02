@@ -116,7 +116,7 @@ public class MemoryRMStateStore extends RMStateStore {
   public synchronized void updateApplicationStateInternal(
       ApplicationId appId, ApplicationStateData appState) 
       throws Exception {
-    LOG.info("Updating final state " + appState.getState() + " for app: "
+    LOG.info("Updating final state {}", appState.getState() + " for app: "
         + appId);
     if (state.appState.get(appId) != null) {
       // add the earlier attempts back
@@ -148,7 +148,7 @@ public class MemoryRMStateStore extends RMStateStore {
     if (appState == null) {
       throw new YarnRuntimeException("Application doesn't exist");
     }
-    LOG.info("Updating final state " + attemptState.getState()
+    LOG.info("Updating final state {}", attemptState.getState()
         + " for attempt: " + attemptState.getAttemptId());
     appState.attempts.put(attemptState.getAttemptId(), attemptState);
   }
@@ -160,7 +160,7 @@ public class MemoryRMStateStore extends RMStateStore {
         state.getApplicationState().get(appAttemptId.getApplicationId());
     ApplicationAttemptStateData attemptState =
         appState.attempts.remove(appAttemptId);
-    LOG.info("Removing state for attempt: " + appAttemptId);
+    LOG.info("Removing state for attempt: {}", appAttemptId);
     if (attemptState == null) {
       throw new YarnRuntimeException("Application doesn't exist");
     }
@@ -238,14 +238,14 @@ public class MemoryRMStateStore extends RMStateStore {
       throw e;
     }
     state.getRMDTSecretManagerState().getMasterKeyState().add(delegationKey);
-    LOG.info("Store RMDT master key with key id: " + delegationKey.getKeyId()
+    LOG.info("Store RMDT master key with key id: {}", delegationKey.getKeyId()
         + ". Currently rmDTMasterKeyState size: " + rmDTMasterKeyState.size());
   }
 
   @Override
   public synchronized void removeRMDTMasterKeyState(DelegationKey delegationKey)
       throws Exception {
-    LOG.info("Remove RMDT master key with key id: " + delegationKey.getKeyId());
+    LOG.info("Remove RMDT master key with key id: {}", delegationKey.getKeyId());
     Set<DelegationKey> rmDTMasterKeyState =
         state.rmSecretManagerState.getMasterKeyState();
     rmDTMasterKeyState.remove(delegationKey);

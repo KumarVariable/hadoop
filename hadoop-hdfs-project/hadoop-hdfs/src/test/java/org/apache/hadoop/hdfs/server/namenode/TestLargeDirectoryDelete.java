@@ -149,9 +149,9 @@ public class TestLargeDirectoryDelete {
     final long end = Time.now();
     threads[0].endThread();
     threads[1].endThread();
-    LOG.info("Deletion took " + (end - start) + "msecs");
-    LOG.info("createOperations " + createOps);
-    LOG.info("lockOperations " + lockOps);
+    LOG.info("Deletion took {}", (end - start) + "msecs");
+    LOG.info("createOperations {}", createOps);
+    LOG.info("lockOperations {}", lockOps);
     assertTrue(lockOps + createOps > 0);
     threads[0].rethrow();
     threads[1].rethrow();

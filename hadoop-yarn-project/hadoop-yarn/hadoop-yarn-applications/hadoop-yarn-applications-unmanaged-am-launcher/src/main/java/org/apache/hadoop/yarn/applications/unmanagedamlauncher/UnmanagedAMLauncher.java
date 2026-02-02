@@ -279,7 +279,7 @@ public class UnmanagedAMLauncher {
     // wait for the process to finish and check the exit code
     try {
       int exitCode = amProc.waitFor();
-      LOG.info("AM process exited with value: " + exitCode);
+      LOG.info("AM process exited with value: {}", exitCode);
     } catch (InterruptedException e) {
       e.printStackTrace();
     } finally {
@@ -351,7 +351,7 @@ public class UnmanagedAMLauncher {
               YarnApplicationAttemptState.LAUNCHED);
         ApplicationAttemptId attemptId =
             attemptReport.getApplicationAttemptId();
-        LOG.info("Launching AM with application attempt id " + attemptId);
+        LOG.info("Launching AM with application attempt id {}", attemptId);
         // launch AM
         launchAM(attemptId);
         // Monitor the application for end state
@@ -363,7 +363,7 @@ public class UnmanagedAMLauncher {
       YarnApplicationState appState = appReport.getYarnApplicationState();
       FinalApplicationStatus appStatus = appReport.getFinalApplicationStatus();
   
-      LOG.info("App ended with state: " + appReport.getYarnApplicationState()
+      LOG.info("App ended with state: {}", appReport.getYarnApplicationState()
           + " and status: " + appStatus);
       
       boolean success;

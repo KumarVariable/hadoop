@@ -385,7 +385,7 @@ public class DelegationTokenRenewer extends AbstractService {
           tokenWithConf = queue.take();
           final TokenWithConf current = tokenWithConf;
           if (LOG.isDebugEnabled()) {
-            LOG.debug("Cancelling token " + tokenWithConf.token.getService());
+            LOG.debug("Cancelling token {}", tokenWithConf.token.getService());
           }
           // need to use doAs so that http can find the kerberos tgt
           UserGroupInformation.getLoginUser()
@@ -406,7 +406,7 @@ public class DelegationTokenRenewer extends AbstractService {
         } catch (InterruptedException ie) {
           return;
         } catch (Throwable t) {
-          LOG.warn("Got exception " + StringUtils.stringifyException(t) + 
+          LOG.warn("Got exception {}", StringUtils.stringifyException(t) + 
                    ". Exiting..");
           System.exit(-1);
         }
@@ -643,7 +643,7 @@ public class DelegationTokenRenewer extends AbstractService {
     // calculate timer time
     long expiresIn = token.expirationDate - System.currentTimeMillis();
     if (expiresIn <= 0) {
-      LOG.info("Will not renew token " + token);
+      LOG.info("Will not renew token {}", token);
       return;
     }
     long renewIn = token.expirationDate - expiresIn/10; // little bit before the expiration
@@ -674,7 +674,7 @@ public class DelegationTokenRenewer extends AbstractService {
     } catch (InterruptedException e) {
       throw new IOException(e);
     }
-    LOG.info("Renewed delegation-token= [" + dttr + "]");
+    LOG.info("Renewed delegation-token= [{}", dttr + "]");
   }
 
   // Request new hdfs token if the token is about to expire, and remove the old
@@ -706,12 +706,12 @@ public class DelegationTokenRenewer extends AbstractService {
               iter.remove();
               allTokens.remove(t.token);
               t.cancelTimer();
-              LOG.info("Removed expiring token " + t);
+              LOG.info("Removed expiring token {}", t);
             }
           }
         }
       }
-      LOG.info("Token= (" + dttr + ") is expiring, request new token.");
+      LOG.info("Token= ({}", dttr + ") is expiring, request new token.");
       requestNewHdfsDelegationTokenAsProxyUser(applicationIds, dttr.user,
           dttr.shouldCancelAtEnd);
     }
@@ -745,7 +745,7 @@ public class DelegationTokenRenewer extends AbstractService {
           for (ApplicationId applicationId : referringAppIds) {
             appTokens.get(applicationId).add(tokenToRenew);
           }
-          LOG.info("Received new token " + token);
+          LOG.info("Received new token {}", token);
           incrTokenSequenceNo = true;
         }
       }

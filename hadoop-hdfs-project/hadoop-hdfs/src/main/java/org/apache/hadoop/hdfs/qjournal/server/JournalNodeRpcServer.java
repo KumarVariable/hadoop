@@ -85,7 +85,7 @@ public class JournalNodeRpcServer implements QJournalProtocol,
     if (bindHost == null) {
       bindHost = addr.getHostName();
     }
-    LOG.info("RPC server is binding to " + bindHost + ":" + addr.getPort());
+    LOG.info("RPC server is binding to {}", bindHost + ":" + addr.getPort());
 
     RPC.setProtocolEngine(confCopy, QJournalProtocolPB.class,
         ProtobufRpcEngine2.class);

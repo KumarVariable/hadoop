@@ -102,8 +102,8 @@ public class FSSchedulerConfigurationStore extends YarnConfigurationStore {
     this.maxVersion = conf.getInt(
         YarnConfiguration.SCHEDULER_CONFIGURATION_FS_MAX_VERSION,
         YarnConfiguration.DEFAULT_SCHEDULER_CONFIGURATION_FS_MAX_VERSION);
-    LOG.info("schedulerConfDir=" + schedulerConfPathStr);
-    LOG.info("capacity scheduler file max version = " + maxVersion);
+    LOG.info("schedulerConfDir={}", schedulerConfPathStr);
+    LOG.info("capacity scheduler file max version = {}", maxVersion);
 
     if (!fileSystem.exists(schedulerConfDir)) {
       if (!fileSystem.mkdirs(schedulerConfDir)) {
@@ -188,7 +188,7 @@ public class FSSchedulerConfigurationStore extends YarnConfigurationStore {
     }
     for (int i = 0; i < fileStatuses.length; i++) {
       fileSystem.delete(fileStatuses[i].getPath(), false);
-      LOG.info("delete config file " + fileStatuses[i].getPath());
+      LOG.info("delete config file {}", fileStatuses[i].getPath());
     }
   }
 
@@ -207,7 +207,7 @@ public class FSSchedulerConfigurationStore extends YarnConfigurationStore {
   private void removeTmpConfigFile() throws IOException {
     // call confirmMutation() make sure tempConfigPath is not null
     fileSystem.delete(tempConfigPath, true);
-    LOG.info("delete temp configuration file: " + tempConfigPath);
+    LOG.info("delete temp configuration file: {}", tempConfigPath);
   }
 
   private Configuration getConfigurationFromFileSystem() throws IOException {
@@ -321,7 +321,7 @@ public class FSSchedulerConfigurationStore extends YarnConfigurationStore {
     if (fileStatuses.length > this.maxVersion) {
       for (int i = 0; i < configFileNum - this.maxVersion; i++) {
         fileSystem.delete(fileStatuses[i].getPath(), false);
-        LOG.info("delete config file " + fileStatuses[i].getPath());
+        LOG.info("delete config file {}", fileStatuses[i].getPath());
       }
     }
   }

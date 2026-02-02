@@ -147,7 +147,7 @@ public abstract class AbstractLivelinessMonitor<O> extends AbstractService {
             if (currentTime > entry.getValue() + interval) {
               iterator.remove();
               expire(key);
-              LOG.info("Expired:" + entry.getKey().toString()
+              LOG.info("Expired:{}", entry.getKey().toString()
                   + " Timed out after " + interval / 1000 + " secs");
             }
           }

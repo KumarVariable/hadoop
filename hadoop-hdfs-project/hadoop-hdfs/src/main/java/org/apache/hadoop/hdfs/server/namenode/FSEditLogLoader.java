@@ -177,7 +177,7 @@ public class FSEditLogLoader {
       long startTime = timer.monotonicNow();
       LogAction preLogAction = LOAD_EDITS_LOG_HELPER.record("pre", startTime);
       if (preLogAction.shouldLog()) {
-        FSImage.LOG.info("Start loading edits file " + edits.getName()
+        FSImage.LOG.info("Start loading edits file {}", edits.getName()
             + " maxTxnsToRead = " + maxTxnsToRead +
             LogThrottlingHelper.getLogSupressionMessage(preLogAction));
       }
@@ -1294,7 +1294,7 @@ public class FSEditLogLoader {
             + " while determining its valid length. Position was "
             + lastPos, t);
         in.resync();
-        FSImage.LOG.warn("After resync, position is " + in.getPosition());
+        FSImage.LOG.warn("After resync, position is {}", in.getPosition());
         if (in.getPosition() <= lastPos) {
           FSImage.LOG.warn("After resync, the position, {} is not greater " +
               "than the previous position {}. Skipping remainder of this log.",

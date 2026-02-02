@@ -220,7 +220,7 @@ public class NMClientAsyncImpl extends NMClientAsync {
       try {
         eventDispatcherThread.join();
       } catch (InterruptedException e) {
-        LOG.error("The thread of " + eventDispatcherThread.getName() +
+        LOG.error("The thread of {}", eventDispatcherThread.getName() +
                   " didn't finish normally.", e);
       }
     }
@@ -810,7 +810,7 @@ public class NMClientAsyncImpl extends NMClientAsync {
             }
             break;
           default:
-            LOG.warn("Event of type [" + containerEvent.getType() + "] not" +
+            LOG.warn("Event of type [{}", containerEvent.getType() + "] not" +
                 " expected here..");
             break;
           }

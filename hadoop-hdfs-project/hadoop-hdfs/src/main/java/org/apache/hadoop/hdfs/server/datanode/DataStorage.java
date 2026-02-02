@@ -1000,7 +1000,7 @@ public class DataStorage extends Storage {
           } catch(IOException ex) {
             LOG.error("Finalize upgrade for " + dataDirPath + " failed", ex);
           }
-          LOG.info("Finalize upgrade for " + dataDirPath + " is complete");
+          LOG.info("Finalize upgrade for {}", dataDirPath + " is complete");
         }
         @Override
         public String toString() { return "Finalize " + dataDirPath; }

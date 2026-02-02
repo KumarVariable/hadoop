@@ -184,12 +184,12 @@ class RollingLevelDB {
 
   protected void setNextRollingTimeMillis(final long timestamp) {
     this.nextRollingCheckMillis = timestamp;
-    LOG.info("Next rolling time for " + getName() + " is "
+    LOG.info("Next rolling time for {}", getName() + " is "
         + fdf.format(nextRollingCheckMillis));
   }
 
   public void init(final Configuration config) throws Exception {
-    LOG.info("Initializing RollingLevelDB for " + getName());
+    LOG.info("Initializing RollingLevelDB for {}", getName());
     this.conf = config;
     this.ttl = conf.getLong(YarnConfiguration.TIMELINE_SERVICE_TTL_MS,
         YarnConfiguration.DEFAULT_TIMELINE_SERVICE_TTL_MS);
@@ -264,7 +264,7 @@ class RollingLevelDB {
           new File(rollingInstanceDBPath.toUri().getPath()), options);
       rollingdbs.put(dbStartTime, db);
       String dbName = fdf.format(dbStartTime);
-      LOG.info("Added rolling leveldb instance " + dbName + " to " + getName());
+      LOG.info("Added rolling leveldb instance {}", dbName + " to " + getName());
     } catch (IOException ioe) {
       LOG.warn("Failed to open rolling leveldb instance :"
           + new File(rollingInstanceDBPath.toUri().getPath()), ioe);
@@ -309,7 +309,7 @@ class RollingLevelDB {
   }
 
   private void roll(long startTime) {
-    LOG.info("Rolling new DB instance for " + getName());
+    LOG.info("Rolling new DB instance for {}", getName());
     long currentStartTime = computeCurrentCheckMillis(startTime);
     setNextRollingTimeMillis(computeNextCheckMillis(currentStartTime));
     String currentRollingDBInstance = fdf.format(currentStartTime);
@@ -326,14 +326,14 @@ class RollingLevelDB {
     long evictionThreshold = computeCurrentCheckMillis(currentTimeMillis()
         - getTimeToLive());
 
-    LOG.info("Scheduling " + getName() + " DBs older than "
+    LOG.info("Scheduling {}", getName() + " DBs older than "
         + fdf.format(evictionThreshold) + " for eviction");
     Iterator<Entry<Long, DB>> iterator = rollingdbs.entrySet().iterator();
     while (iterator.hasNext()) {
       Entry<Long, DB> entry = iterator.next();
       // parse this in gmt time
       if (entry.getKey() < evictionThreshold) {
-        LOG.info("Scheduling " + getName() + " eviction for "
+        LOG.info("Scheduling {}", getName() + " eviction for "
             + fdf.format(entry.getKey()));
         iterator.remove();
         rollingdbsToEvict.put(entry.getKey(), entry.getValue());
@@ -342,7 +342,7 @@ class RollingLevelDB {
   }
 
   public synchronized void evictOldDBs() {
-    LOG.info("Evicting " + getName() + " DBs scheduled for eviction");
+    LOG.info("Evicting {}", getName() + " DBs scheduled for eviction");
     Iterator<Entry<Long, DB>> iterator = rollingdbsToEvict.entrySet()
         .iterator();
     while (iterator.hasNext()) {
@@ -351,7 +351,7 @@ class RollingLevelDB {
       String dbName = fdf.format(entry.getKey());
       Path path = new Path(rollingDBPath, getName() + "." + dbName);
       try {
-        LOG.info("Removing old db directory contents in " + path);
+        LOG.info("Removing old db directory contents in {}", path);
         lfs.delete(path, true);
       } catch (IOException ioe) {
         LOG.warn("Failed to evict old db " + path, ioe);

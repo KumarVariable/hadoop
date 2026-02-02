@@ -162,7 +162,7 @@ public class LeveldbRMStateStore extends RMStateStore {
     Path storeRoot = createStorageDir();
     Options options = new Options();
     options.createIfMissing(false);
-    LOG.info("Using state database at " + storeRoot + " for recovery");
+    LOG.info("Using state database at {}", storeRoot + " for recovery");
     File dbfile = new File(storeRoot.toString());
     db = dbManager.initDatabase(dbfile, options, (database) ->
         storeVersion(CURRENT_VERSION_INFO));
@@ -251,7 +251,7 @@ public class LeveldbRMStateStore extends RMStateStore {
             key.substring(RM_RESERVATION_KEY_PREFIX.length());
         String[] parts = planReservationString.split(SEPARATOR);
         if (parts.length != 2) {
-          LOG.warn("Incorrect reservation state key " + key);
+          LOG.warn("Incorrect reservation state key {}", key);
           continue;
         }
         String planName = parts[0];
@@ -271,14 +271,14 @@ public class LeveldbRMStateStore extends RMStateStore {
     } catch (DBException e) {
       throw new IOException(e);
     }
-    LOG.info("Recovered " + numReservations + " reservations");
+    LOG.info("Recovered {}", numReservations + " reservations");
   }
 
   private void loadRMDTSecretManagerState(RMState state) throws IOException {
     int numKeys = loadRMDTSecretManagerKeys(state);
-    LOG.info("Recovered " + numKeys + " RM delegation token master keys");
+    LOG.info("Recovered {}", numKeys + " RM delegation token master keys");
     int numTokens = loadRMDTSecretManagerTokens(state);
-    LOG.info("Recovered " + numTokens + " RM delegation tokens");
+    LOG.info("Recovered {}", numTokens + " RM delegation tokens");
     loadRMDTSecretManagerTokenSequenceNumber(state);
   }
 
@@ -386,7 +386,7 @@ public class LeveldbRMStateStore extends RMStateStore {
 
         String appIdStr = key.substring(RM_APP_ROOT.length() + 1);
         if (appIdStr.contains(SEPARATOR)) {
-          LOG.warn("Skipping extraneous data " + key);
+          LOG.warn("Skipping extraneous data {}", key);
           continue;
         }
 
@@ -420,7 +420,7 @@ public class LeveldbRMStateStore extends RMStateStore {
             createAttemptState(attemptId, entry.getValue());
         appState.attempts.put(attemptState.getAttemptId(), attemptState);
       } else {
-        LOG.warn("Ignoring unknown application key: " + key);
+        LOG.warn("Ignoring unknown application key: {}", key);
       }
       iter.next();
     }
@@ -755,7 +755,7 @@ public class LeveldbRMStateStore extends RMStateStore {
   @Override
   public void deleteStore() throws IOException {
     Path root = getStorageDir();
-    LOG.info("Deleting state database at " + root);
+    LOG.info("Deleting state database at {}", root);
     db.close();
     db = null;
     FileSystem fs = FileSystem.getLocal(getConfig());
@@ -766,7 +766,7 @@ public class LeveldbRMStateStore extends RMStateStore {
   public synchronized void removeApplication(ApplicationId removeAppId)
       throws IOException {
     String appKey = getApplicationNodeKey(removeAppId);
-    LOG.info("Removing state for app " + removeAppId);
+    LOG.info("Removing state for app {}", removeAppId);
     try {
       db.delete(bytes(appKey));
     } catch (DBException e) {
@@ -781,7 +781,7 @@ public class LeveldbRMStateStore extends RMStateStore {
       iter.seekToFirst();
       while (iter.hasNext()) {
         Entry<byte[], byte[]> entry = iter.next();
-        LOG.info("entry: " + asString(entry.getKey()));
+        LOG.info("entry: {}", asString(entry.getKey()));
         ++numEntries;
       }
     } catch (DBException e) {

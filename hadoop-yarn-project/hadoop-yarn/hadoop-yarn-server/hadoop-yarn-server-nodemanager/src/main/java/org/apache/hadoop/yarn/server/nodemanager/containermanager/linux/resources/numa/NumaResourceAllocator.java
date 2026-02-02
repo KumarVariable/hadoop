@@ -139,7 +139,7 @@ public class NumaResourceAllocator {
       throw new YarnException("There are no available NUMA nodes"
           + " for making containers NUMA aware.");
     }
-    LOG.info("Available numa nodes with capacities : " + numaNodesList.size());
+    LOG.info("Available numa nodes with capacities : {}", numaNodesList.size());
   }
 
   @VisibleForTesting
@@ -237,7 +237,7 @@ public class NumaResourceAllocator {
           .get((currentAssignNode + index) % numaNodesList.size());
       if (numaNode.isResourcesAvailable(resource)) {
         numaNode.assignResources(resource, containerId);
-        LOG.info("Assigning NUMA node " + numaNode.getNodeId() + " for memory, "
+        LOG.info("Assigning NUMA node {}", numaNode.getNodeId() + " for memory, "
             + numaNode.getNodeId() + " for cpus for the " + containerId);
         currentAssignNode = (currentAssignNode + index + 1)
             % numaNodesList.size();
@@ -262,7 +262,7 @@ public class NumaResourceAllocator {
       }
     }
     if (memoryRequirement != 0) {
-      LOG.info("There is no available memory:" + resource.getMemorySize()
+      LOG.info("There is no available memory:{}", resource.getMemorySize()
           + " in numa nodes for " + containerId);
       releaseNumaResource(containerId);
       return null;
@@ -286,7 +286,7 @@ public class NumaResourceAllocator {
     }
 
     if (cpusRequirement != 0) {
-      LOG.info("There are no available cpus:" + resource.getVirtualCores()
+      LOG.info("There are no available cpus:{}", resource.getVirtualCores()
           + " in numa nodes for " + containerId);
       releaseNumaResource(containerId);
       return null;
@@ -310,7 +310,7 @@ public class NumaResourceAllocator {
    */
   public synchronized void releaseNumaResource(ContainerId containerId)
       throws ResourceHandlerException {
-    LOG.info("Releasing the assigned NUMA resources for " + containerId);
+    LOG.info("Releasing the assigned NUMA resources for {}", containerId);
     for (NumaNodeResource numaNode : numaNodesList) {
       numaNode.releaseResources(containerId);
     }
@@ -346,7 +346,7 @@ public class NumaResourceAllocator {
             nodeAndCpus.getValue());
       }
     } else {
-      LOG.error("Unexpected number:" + assignedResources.size()
+      LOG.error("Unexpected number:{}", assignedResources.size()
           + " of assigned numa resources for " + containerId
           + " while recovering.");
     }

@@ -107,7 +107,7 @@ public class ClientAMService extends AbstractService
     bindAddress = NetUtils.createSocketAddrForHost(nodeHostString,
         server.getListenerAddress().getPort());
 
-    LOG.info("Instantiated ClientAMService at " + bindAddress);
+    LOG.info("Instantiated ClientAMService at {}", bindAddress);
     super.serviceStart();
   }
 

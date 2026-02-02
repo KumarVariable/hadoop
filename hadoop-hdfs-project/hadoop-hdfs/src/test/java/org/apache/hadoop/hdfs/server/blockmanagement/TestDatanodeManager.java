@@ -213,7 +213,7 @@ public class TestDatanodeManager {
     Random rng = new Random();
     int seed = rng.nextInt();
     rng = new Random(seed);
-    LOG.info("Using seed " + seed + " for testing");
+    LOG.info("Using seed {}", seed + " for testing");
 
     //A map of the Storage IDs to the DN registration it was registered with
     HashMap <String, DatanodeRegistration> sIdToDnReg =
@@ -232,7 +232,7 @@ public class TestDatanodeManager {
           it.next();
         }
         DatanodeRegistration toRemove = it.next().getValue();
-        LOG.info("Removing node " + toRemove.getDatanodeUuid() + " ip " +
+        LOG.info("Removing node {}", toRemove.getDatanodeUuid() + " ip " +
         toRemove.getXferAddr() + " version : " + toRemove.getSoftwareVersion());
 
         //Remove that random node
@@ -268,7 +268,7 @@ public class TestDatanodeManager {
         Mockito.when(dr.getSoftwareVersion()).thenReturn(
           "version" + rng.nextInt(5));
 
-        LOG.info("Registering node storageID: " + dr.getDatanodeUuid() +
+        LOG.info("Registering node storageID: {}", dr.getDatanodeUuid() +
             ", version: " + dr.getSoftwareVersion() + ", IP address: "
             + dr.getXferAddr() + ", hostname: " + dr.getHostName());
 
@@ -294,7 +294,7 @@ public class TestDatanodeManager {
         }
       }
       for(Entry <String, Integer> entry: mapToCheck.entrySet()) {
-        LOG.info("Still in map: " + entry.getKey() + " has "
+        LOG.info("Still in map: {}", entry.getKey() + " has "
           + entry.getValue());
       }
       assertEquals(0, mapToCheck.size(),

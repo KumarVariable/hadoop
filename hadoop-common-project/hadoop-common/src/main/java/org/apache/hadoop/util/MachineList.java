@@ -113,7 +113,7 @@ public class MachineList {
               subnet.setInclusiveHostCount(true);
               cidrs.add(subnet.getInfo());
             } catch (IllegalArgumentException e) {
-              LOG.warn("Invalid CIDR syntax : " + hostEntry);
+              LOG.warn("Invalid CIDR syntax : {}", hostEntry);
               throw e;
             }
           } else {

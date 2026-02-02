@@ -59,8 +59,8 @@ public class TestDefaultStringifier {
 
       String str = stringifier.toString(text);
       Text claimedText = stringifier.fromString(str);
-      LOG.info("Object: " + text);
-      LOG.info("String representation of the object: " + str);
+      LOG.info("Object: {}", text);
+      LOG.info("String representation of the object: {}", str);
       assertEquals(text, claimedText);
     }
   }
@@ -77,7 +77,7 @@ public class TestDefaultStringifier {
 
     String str = stringifier.toString(testInt);
     Integer claimedInt = stringifier.fromString(str);
-    LOG.info("String representation of the object: " + str);
+    LOG.info("String representation of the object: {}", str);
 
     assertEquals(testInt, claimedInt);
   }

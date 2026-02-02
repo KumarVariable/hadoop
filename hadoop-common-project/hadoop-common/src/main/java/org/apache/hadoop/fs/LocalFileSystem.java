@@ -134,7 +134,7 @@ public class LocalFileSystem extends ChecksumFileSystem {
       }
       String suffix = "." + rand.nextInt();
       File badFile = new File(badDir, f.getName()+suffix);
-      LOG.warn("Moving bad file " + f + " to " + badFile);
+      LOG.warn("Moving bad file {}", f + " to " + badFile);
       in.close();                               // close it first
       boolean b = f.renameTo(badFile);                      // rename it
       if (!b) {

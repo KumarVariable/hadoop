@@ -473,7 +473,7 @@ public abstract class ApplicationMasterServiceTestBase {
       RegisterApplicationMasterResponse resp = am1.registerAppAttempt();
       EnumSet<YarnServiceProtos.SchedulerResourceTypes> types =
               resp.getSchedulerResourceTypes();
-      LOG.info("types = " + types.toString());
+      LOG.info("types = {}", types.toString());
       assertEquals(expectedValue, types);
       rm.stop();
     }

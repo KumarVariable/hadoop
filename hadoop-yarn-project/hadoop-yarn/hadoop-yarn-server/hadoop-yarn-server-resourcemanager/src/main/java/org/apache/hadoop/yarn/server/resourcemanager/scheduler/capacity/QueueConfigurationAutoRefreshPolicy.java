@@ -137,7 +137,7 @@ public class QueueConfigurationAutoRefreshPolicy
           LOG.info("Queue auto refresh completed successfully");
           lastReloadAttempt = clock.getTime();
         } catch (IOException | YarnException e) {
-          LOG.error("Can't refresh queue: " + e);
+          LOG.error("Can't refresh queue: {}", e);
           if (!lastReloadAttemptFailed) {
             LOG.error("Failed to reload capacity scheduler config file - " +
                 "will use existing conf. Message: {}", e.getMessage());
@@ -156,11 +156,11 @@ public class QueueConfigurationAutoRefreshPolicy
       }
 
     } catch (IOException e) {
-      LOG.error("Can't get file status for refresh : " + e);
+      LOG.error("Can't get file status for refresh : {}", e);
     }
 
     if (LOG.isDebugEnabled()) {
-      LOG.debug("Total time used=" + (clock.getTime() - startTs) + " ms.");
+      LOG.debug("Total time used={}", (clock.getTime() - startTs) + " ms.");
     }
   }
 

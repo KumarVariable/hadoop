@@ -161,7 +161,7 @@ public class TestRMAppTransitions {
         try {
           rmApp.getRMAppAttempt(event.getApplicationAttemptId()).handle(event);
         } catch (Throwable t) {
-          LOG.error("Error in handling event type " + event.getType()
+          LOG.error("Error in handling event type {}", event.getType()
               + " for application " + appId, t);
         }    
       }
@@ -185,7 +185,7 @@ public class TestRMAppTransitions {
         try {
           rmApp.handle(event);
         } catch (Throwable t) {
-          LOG.error("Error in handling event type " + event.getType()
+          LOG.error("Error in handling event type {}", event.getType()
               + " for application " + appID, t);
         }
       }
@@ -199,7 +199,7 @@ public class TestRMAppTransitions {
     List<RMAppManagerEvent> events = Lists.newArrayList();
     @Override
     public void handle(RMAppManagerEvent event) {
-      LOG.info("Handling app manager event: " + event);
+      LOG.info("Handling app manager event: {}", event);
       events.add(event);
     }
   }

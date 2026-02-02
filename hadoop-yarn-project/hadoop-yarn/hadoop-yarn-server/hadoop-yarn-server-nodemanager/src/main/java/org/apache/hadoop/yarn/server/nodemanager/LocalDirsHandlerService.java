@@ -511,7 +511,7 @@ public class LocalDirsHandlerService extends AbstractService
                       logDirs.toArray(new String[logDirs.size()]));
     if (!areDisksHealthy()) {
       // Just log.
-      LOG.error("Most of the disks failed. " + getDisksHealthReport(false));
+      LOG.error("Most of the disks failed. {}", getDisksHealthReport(false));
     }
   }
 

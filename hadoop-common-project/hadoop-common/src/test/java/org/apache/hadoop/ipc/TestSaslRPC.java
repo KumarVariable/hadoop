@@ -276,7 +276,7 @@ public class TestSaslRPC extends TestRpcBase {
     } catch (ServiceException e) {
       assertTrue(e.getCause() instanceof RemoteException);
       RemoteException re = (RemoteException) e.getCause();
-      LOG.info("LOGGING MESSAGE: " + re.getLocalizedMessage());
+      LOG.info("LOGGING MESSAGE: {}", re.getLocalizedMessage());
       assertEquals(ERROR_MESSAGE, re.getLocalizedMessage());
       assertTrue(re.unwrapRemoteException() instanceof InvalidToken);
       succeeded = true;

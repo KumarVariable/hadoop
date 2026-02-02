@@ -173,7 +173,7 @@ public class ClusterNodeTracker<N extends SchedulerNode> {
     try {
       N node = nodes.remove(nodeId);
       if (node == null) {
-        LOG.warn("Attempting to remove a non-existent node " + nodeId);
+        LOG.warn("Attempting to remove a non-existent node {}", nodeId);
         return null;
       }
       nodeNameToNodeMap.remove(node.getNodeName());
@@ -182,7 +182,7 @@ public class ClusterNodeTracker<N extends SchedulerNode> {
       String rackName = node.getRackName();
       List<N> nodesList = nodesPerRack.get(rackName);
       if (nodesList == null) {
-        LOG.error("Attempting to remove node from an empty rack " + rackName);
+        LOG.error("Attempting to remove node from an empty rack {}", rackName);
       } else {
         nodesList.remove(node);
         if (nodesList.isEmpty()) {

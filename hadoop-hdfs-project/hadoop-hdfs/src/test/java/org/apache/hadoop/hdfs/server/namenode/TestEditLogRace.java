@@ -254,7 +254,7 @@ public class TestEditLogRace {
           Thread.sleep(20);
         } catch (InterruptedException e) {}
 
-        LOG.info("Starting roll " + i + ".");
+        LOG.info("Starting roll {}", i + ".");
         CheckpointSignature sig = nn.rollEditLog();
         
         long nextLog = sig.curSegmentTxId;
@@ -293,12 +293,12 @@ public class TestEditLogRace {
 
       File editFile = new File(sd.getCurrentDir(), logFileName);
         
-      LOG.info("Verifying file: " + editFile);
+      LOG.info("Verifying file: {}", editFile);
       FSEditLogLoader loader = new FSEditLogLoader(namesystem, startTxId);
       long numEditsThisLog = loader.loadFSEdits(
           new EditLogFileInputStream(editFile), startTxId);
       
-      LOG.info("Number of edits: " + numEditsThisLog);
+      LOG.info("Number of edits: {}", numEditsThisLog);
       assertTrue(numEdits == -1 || numEditsThisLog == numEdits);
       numEdits = numEditsThisLog;
     }
@@ -335,7 +335,7 @@ public class TestEditLogRace {
         } catch (InterruptedException ignored) {}
 
 
-        LOG.info("Save " + i + ": entering safe mode");
+        LOG.info("Save {}", i + ": entering safe mode");
         namesystem.enterSafeMode(false);
 
         // Verify edit logs before the save
@@ -346,9 +346,9 @@ public class TestEditLogRace {
             logStartTxId);
 
 
-        LOG.info("Save " + i + ": saving namespace");
+        LOG.info("Save {}", i + ": saving namespace");
         namesystem.saveNamespace(0, 0);
-        LOG.info("Save " + i + ": leaving safemode");
+        LOG.info("Save {}", i + ": leaving safemode");
 
         long savedImageTxId = fsimage.getStorage().getMostRecentCheckpointTxId();
         
@@ -363,7 +363,7 @@ public class TestEditLogRace {
             editLog.getLastWrittenTxId() - 1);
 
         namesystem.leaveSafeMode(false);
-        LOG.info("Save " + i + ": complete");
+        LOG.info("Save {}", i + ": complete");
       }
     } finally {
       stopTransactionWorkers();
@@ -451,7 +451,7 @@ public class TestEditLogRace {
             LOG.info("edit thread: Telling main thread we made it to flush section...");
             // Signal to main thread that the edit thread is in the racy section
             waitToEnterFlush.countDown();
-            LOG.info("edit thread: sleeping for " + BLOCK_TIME + "secs");
+            LOG.info("edit thread: sleeping for {}", BLOCK_TIME + "secs");
             Thread.sleep(BLOCK_TIME*1000);
             LOG.info("Going through to flush. This will allow the main thread to continue.");
           }
@@ -531,7 +531,7 @@ public class TestEditLogRace {
               namesystem.writeUnlock(RwLockMode.FS, "testSaveRightBeforeSync");
             }
             sleepingBeforeSync.countDown();
-            LOG.info("edit thread: sleeping for " + BLOCK_TIME + "secs");
+            LOG.info("edit thread: sleeping for {}", BLOCK_TIME + "secs");
             Thread.sleep(BLOCK_TIME*1000);
             editLog.logSync();
             LOG.info("edit thread: logSync complete");
@@ -590,7 +590,7 @@ public class TestEditLogRace {
       if(o instanceof FSEditLogOp.SetOwnerOp) {
         FSEditLogOp.SetOwnerOp op = (FSEditLogOp.SetOwnerOp)o;
         if("b".equals(op.groupname)) {
-          LOG.info("Blocking op: " + op);
+          LOG.info("Blocking op: {}", op);
           return true;
         }
       }
@@ -635,7 +635,7 @@ public class TestEditLogRace {
               // do not logSync here because we need to congest the queue.
               editLog.logEdit(getSetOwnerOp(cache, "g"));
               if (i % 2048 == 0) {
-                LOG.info("thread[" + ii +"] edits=" + i);
+                LOG.info("thread[{}", ii +"] edits=" + i);
               }
             }
                 assertTrue(done.get(), "too many edits");

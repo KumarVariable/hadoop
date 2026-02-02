@@ -58,7 +58,7 @@ public class HadoopScheduledThreadPoolExecutor extends
   @Override
   protected void beforeExecute(Thread t, Runnable r) {
     if (LOG.isDebugEnabled()) {
-      LOG.debug("beforeExecute in thread: " + Thread.currentThread()
+      LOG.debug("beforeExecute in thread: {}", Thread.currentThread()
           .getName() + ", runnable type: " + r.getClass().getName());
     }
   }

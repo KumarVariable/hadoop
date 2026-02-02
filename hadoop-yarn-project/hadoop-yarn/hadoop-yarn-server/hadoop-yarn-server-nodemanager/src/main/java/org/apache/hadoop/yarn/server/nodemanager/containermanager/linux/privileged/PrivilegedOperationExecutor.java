@@ -288,14 +288,14 @@ public class PrivilegedOperationExecutor {
     for (PrivilegedOperation op : ops) {
       if (!op.getOperationType()
           .equals(PrivilegedOperation.OperationType.ADD_PID_TO_CGROUP)) {
-        LOG.warn("Unsupported operation type: " + op.getOperationType());
+        LOG.warn("Unsupported operation type: {}", op.getOperationType());
         throw new PrivilegedOperationException("Unsupported operation type:"
             + op.getOperationType());
       }
 
       List<String> args = op.getArguments();
       if (args.size() != 1) {
-        LOG.warn("Invalid number of args: " + args.size());
+        LOG.warn("Invalid number of args: {}", args.size());
         throw new PrivilegedOperationException("Invalid number of args: "
             + args.size());
       }
@@ -304,7 +304,7 @@ public class PrivilegedOperationExecutor {
       String tasksFile = StringUtils.substringAfter(arg,
           PrivilegedOperation.CGROUP_ARG_PREFIX);
       if (tasksFile == null || tasksFile.isEmpty()) {
-        LOG.warn("Invalid argument: " + arg);
+        LOG.warn("Invalid argument: {}", arg);
         throw new PrivilegedOperationException("Invalid argument: " + arg);
       }
 

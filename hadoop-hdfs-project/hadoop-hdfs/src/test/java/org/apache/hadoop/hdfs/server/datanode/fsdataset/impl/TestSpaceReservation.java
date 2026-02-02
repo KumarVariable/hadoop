@@ -670,7 +670,7 @@ public class TestSpaceReservation {
         GenericTestUtils.waitFor(new Supplier<Boolean>() {
           @Override
           public Boolean get() {
-            LOG.info("dn " + dn.getDisplayName() + " space : "
+            LOG.info("dn {}", dn.getDisplayName() + " space : "
                 + volume.getReservedForReplicas());
             return (volume.getReservedForReplicas() == 0);
           }

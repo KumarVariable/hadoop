@@ -242,7 +242,7 @@ public class TestMaintenanceWithStriped {
       }
       assertTrue(nodeExists, "Datanode: " + dn + " is not LIVE");
       maintenanceNodes.put(dn.getName(), maintenanceExpirationInMS);
-      LOG.info("Maintenance node: " + dn.getName());
+      LOG.info("Maintenance node: {}", dn.getName());
     }
     // write node names into the json host file.
     hostsFileWriter.initOutOfServiceHosts(null, maintenanceNodes);
@@ -256,7 +256,7 @@ public class TestMaintenanceWithStriped {
       GenericTestUtils.waitFor(
           () -> ret.getAdminState() == waitForState,
               100, 60000);
-      LOG.info("node " + ret + " reached the state " + waitForState);
+      LOG.info("node {}", ret + " reached the state " + waitForState);
     }
   }
 

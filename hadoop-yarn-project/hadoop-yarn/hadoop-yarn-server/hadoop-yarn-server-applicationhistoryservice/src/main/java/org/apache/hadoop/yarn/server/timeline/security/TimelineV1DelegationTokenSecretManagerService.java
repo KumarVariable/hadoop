@@ -145,7 +145,7 @@ public class TimelineV1DelegationTokenSecretManagerService extends
           stateStore.storeTokenMasterKey(key);
         }
       } catch (IOException e) {
-        LOG.error("Unable to store master key " + key.getKeyId(), e);
+        LOG.error("Unable to store master key {}", key.getKeyId(), e);
       }
     }
 
@@ -157,7 +157,7 @@ public class TimelineV1DelegationTokenSecretManagerService extends
           stateStore.removeTokenMasterKey(key);
         }
       } catch (IOException e) {
-        LOG.error("Unable to remove master key " + key.getKeyId(), e);
+        LOG.error("Unable to remove master key {}", key.getKeyId(), e);
       }
     }
 
@@ -170,7 +170,7 @@ public class TimelineV1DelegationTokenSecretManagerService extends
           stateStore.storeToken(tokenId, renewDate);
         }
       } catch (IOException e) {
-        LOG.error("Unable to store token " + tokenId.getSequenceNumber(), e);
+        LOG.error("Unable to store token {}", tokenId.getSequenceNumber(), e);
       }
     }
 
@@ -183,7 +183,7 @@ public class TimelineV1DelegationTokenSecretManagerService extends
           stateStore.removeToken(tokenId);
         }
       } catch (IOException e) {
-        LOG.error("Unable to remove token " + tokenId.getSequenceNumber(), e);
+        LOG.error("Unable to remove token {}", tokenId.getSequenceNumber(), e);
       }
     }
 
@@ -196,12 +196,12 @@ public class TimelineV1DelegationTokenSecretManagerService extends
           stateStore.updateToken(tokenId, renewDate);
         }
       } catch (IOException e) {
-        LOG.error("Unable to update token " + tokenId.getSequenceNumber(), e);
+        LOG.error("Unable to update token {}", tokenId.getSequenceNumber(), e);
       }
     }
 
     public void recover(TimelineServiceState state) throws IOException {
-      LOG.info("Recovering " + getClass().getSimpleName());
+      LOG.info("Recovering {}", getClass().getSimpleName());
       for (DelegationKey key : state.getTokenMasterKeyState()) {
         addKey(key);
       }

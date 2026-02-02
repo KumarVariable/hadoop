@@ -144,7 +144,7 @@ public class NetworkPacketTaggingHandlerImpl
   @Override
   public List<PrivilegedOperation> postComplete(ContainerId containerId)
       throws ResourceHandlerException {
-    LOG.info("postComplete for container: " + containerId.toString());
+    LOG.info("postComplete for container: {}", containerId.toString());
     cGroupsHandler.deleteCGroup(CGroupsHandler.CGroupController.NET_CLS,
         containerId.toString());
     return null;

@@ -651,7 +651,7 @@ public class FairScheduler extends
     SchedulerApplication<FSAppAttempt> application = applications.remove(
         applicationId);
     if (application == null) {
-      LOG.warn("Couldn't find application " + applicationId);
+      LOG.warn("Couldn't find application {}", applicationId);
     } else{
       application.stop(finalState);
     }
@@ -685,7 +685,7 @@ public class FairScheduler extends
             RMContainerState.RUNNING)) {
           // do not kill the running container in the case of work-preserving AM
           // restart.
-          LOG.info("Skip killing " + rmContainer.getContainerId());
+          LOG.info("Skip killing {}", rmContainer.getContainerId());
           continue;
         }
         super.completedContainer(rmContainer, SchedulerUtils
@@ -764,7 +764,7 @@ public class FairScheduler extends
       }
 
       if (LOG.isDebugEnabled()) {
-        LOG.debug("Application attempt " + application.getApplicationAttemptId()
+        LOG.debug("Application attempt {}", application.getApplicationAttemptId()
             + " released container " + container.getId() + " on node: " +
             (node == null ? nodeID : node) + " with event: " + event);
       }
@@ -786,7 +786,7 @@ public class FairScheduler extends
       Resource clusterResource = getClusterResource();
       queueMgr.getRootQueue().setSteadyFairShare(clusterResource);
       queueMgr.getRootQueue().recomputeSteadyShares();
-      LOG.info("Added node " + node.getNodeAddress() + " cluster capacity: "
+      LOG.info("Added node {}", node.getNodeAddress() + " cluster capacity: "
           + clusterResource);
 
       recoverContainersOnNode(containerReports, node);
@@ -802,7 +802,7 @@ public class FairScheduler extends
       NodeId nodeId = rmNode.getNodeID();
       FSSchedulerNode node = nodeTracker.getNode(nodeId);
       if (node == null) {
-        LOG.error("Attempting to remove non-existent node " + nodeId);
+        LOG.error("Attempting to remove non-existent node {}", nodeId);
         return;
       }
 
@@ -831,7 +831,7 @@ public class FairScheduler extends
       updateRootQueueMetrics();
       triggerUpdate();
 
-      LOG.info("Removed node " + rmNode.getNodeAddress() + " cluster capacity: "
+      LOG.info("Removed node {}", rmNode.getNodeAddress() + " cluster capacity: "
           + clusterResource);
     } finally {
       writeLock.unlock();
@@ -874,7 +874,7 @@ public class FairScheduler extends
     ContainerStatus status = SchedulerUtils.createKilledContainerStatus(
         container.getContainerId(),
         "Killed by RM to simulate an AM container failure");
-    LOG.info("Killing container " + container);
+    LOG.info("Killing container {}", container);
     completedContainer(container, status, RMContainerEventType.KILL);
   }
 
@@ -968,7 +968,7 @@ public class FairScheduler extends
               + " #ask=" + ask.size() + " reservation= " + application
               .getCurrentReservation());
 
-      LOG.debug("Preempting " + preemptionContainerIds.size()
+      LOG.debug("Preempting {}", preemptionContainerIds.size()
           + " container(s)");
     }
 
@@ -1789,7 +1789,7 @@ public class FairScheduler extends
         // Check if the attempt is already stopped: don't move stopped app
         // attempt. The attempt has already been removed from all queues.
         if (attempt.isStopped()) {
-          LOG.info("Application " + appId + " is stopped and can't be moved!");
+          LOG.info("Application {}", appId + " is stopped and can't be moved!");
           throw new YarnException("Application " + appId
               + " is stopped and can't be moved!");
         }

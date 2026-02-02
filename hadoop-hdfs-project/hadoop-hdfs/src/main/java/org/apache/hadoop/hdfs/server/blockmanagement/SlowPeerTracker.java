@@ -218,7 +218,7 @@ public class SlowPeerTracker {
       return WRITER.writeValueAsString(validReports);
     } catch (JsonProcessingException e) {
       // Failed to serialize. Don't log the exception call stack.
-      LOG.debug("Failed to serialize statistics" + e);
+      LOG.debug("Failed to serialize statistics{}", e);
       return null;
     }
   }
@@ -235,7 +235,7 @@ public class SlowPeerTracker {
       slowNodes.add(jsonReport.getSlowNode());
     }
     if (!slowNodes.isEmpty()) {
-      LOG.warn("Slow nodes list: " + slowNodes);
+      LOG.warn("Slow nodes list: {}", slowNodes);
     }
     return slowNodes;
   }

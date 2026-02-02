@@ -90,13 +90,13 @@ public class FlowRunTableRW extends BaseTableRW<FlowRunTable> {
         YarnConfiguration.DEFAULT_HDFS_LOCATION_FLOW_RUN_COPROCESSOR_JAR);
 
     Path coprocessorJarPath = new Path(coprocessorJarPathStr);
-    LOG.info("CoprocessorJarPath=" + coprocessorJarPath.toString());
+    LOG.info("CoprocessorJarPath={}", coprocessorJarPath.toString());
     flowRunTableDescp.addCoprocessor(
         "org.apache.hadoop.yarn.server.timelineservice.storage." +
             "flow.FlowRunCoprocessor", coprocessorJarPath,
         Coprocessor.PRIORITY_USER, null);
     admin.createTable(flowRunTableDescp);
-    LOG.info("Status of table creation for " + table.getNameAsString() + "="
+    LOG.info("Status of table creation for {}", table.getNameAsString() + "="
         + admin.tableExists(table));
   }
 }

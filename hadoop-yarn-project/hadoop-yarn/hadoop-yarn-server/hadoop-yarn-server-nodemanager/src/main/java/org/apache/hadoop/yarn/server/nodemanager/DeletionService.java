@@ -160,7 +160,7 @@ public class DeletionService extends AbstractService {
       stateStore.storeDeletionTask(task.getTaskId(),
           task.convertDeletionTaskToProto());
     } catch (IOException e) {
-      LOG.error("Unable to store deletion task " + task.getTaskId(), e);
+      LOG.error("Unable to store deletion task {}", task.getTaskId(), e);
     }
   }
 

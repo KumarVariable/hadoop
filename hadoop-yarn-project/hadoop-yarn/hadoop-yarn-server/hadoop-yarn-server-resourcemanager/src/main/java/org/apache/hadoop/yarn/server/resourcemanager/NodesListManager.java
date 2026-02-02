@@ -168,7 +168,7 @@ public class NodesListManager extends CompositeService implements
                 RMNode result = rmContext.getInactiveRMNodes().remove(nodeId);
                 if (result != null) {
                   decrInactiveNMMetrics(rmNode);
-                  LOG.info("Removed " +result.getState().toString() + " node "
+                  LOG.info("Removed {}", result.getState().toString() + " node "
                       + result.getHostName() + " from inactive nodes list");
                 }
               }
@@ -225,10 +225,10 @@ public class NodesListManager extends CompositeService implements
       hostDetails = hostsReader.getHostDetails();
     }
     for (String include : hostDetails.getIncludedHosts()) {
-      LOG.debug("include: " + include);
+      LOG.debug("include: {}", include);
     }
     for (String exclude : hostDetails.getExcludedHosts()) {
-      LOG.debug("exclude: " + exclude);
+      LOG.debug("exclude: {}", exclude);
     }
   }
 
@@ -263,7 +263,7 @@ public class NodesListManager extends CompositeService implements
     excludesFile =
         yarnConf.get(YarnConfiguration.RM_NODES_EXCLUDE_FILE_PATH,
             YarnConfiguration.DEFAULT_RM_NODES_EXCLUDE_FILE_PATH);
-    LOG.info("refreshNodes excludesFile " + excludesFile);
+    LOG.info("refreshNodes excludesFile {}", excludesFile);
 
     if (graceful) {
       // update hosts, but don't make it visible just yet
@@ -328,7 +328,7 @@ public class NodesListManager extends CompositeService implements
       if (!isExcluded) {
         // Note that no action is needed for DECOMMISSIONED node.
         if (s == NodeState.DECOMMISSIONING) {
-          LOG.info("Recommission " + nodeStr);
+          LOG.info("Recommission {}", nodeStr);
           nodesToRecom.add(n);
         }
         // Otherwise no-action needed.
@@ -340,21 +340,21 @@ public class NodesListManager extends CompositeService implements
               excludes.get(n.getHostName()) : timeout;
           if (s != NodeState.DECOMMISSIONED &&
               s != NodeState.DECOMMISSIONING) {
-            LOG.info("Gracefully decommission " + nodeStr);
+            LOG.info("Gracefully decommission {}", nodeStr);
             nodesToDecom.add(n);
             gracefulDecommissionableNodes.add(n);
           } else if (s == NodeState.DECOMMISSIONING &&
                      !Objects.equals(n.getDecommissioningTimeout(),
                          timeoutToUse)) {
-            LOG.info("Update " + nodeStr + " timeout to be " + timeoutToUse);
+            LOG.info("Update {}", nodeStr + " timeout to be " + timeoutToUse);
             nodesToDecom.add(n);
             gracefulDecommissionableNodes.add(n);
           } else {
-            LOG.info("No action for " + nodeStr);
+            LOG.info("No action for {}", nodeStr);
           }
         } else {
           if (s != NodeState.DECOMMISSIONED) {
-            LOG.info("Forcefully decommission " + nodeStr);
+            LOG.info("Forcefully decommission {}", nodeStr);
             nodesToDecom.add(n);
           }
         }
@@ -609,7 +609,7 @@ public class NodesListManager extends CompositeService implements
                   CachedResolver.this.expiryIntervalMs) {
             iterator.remove();
             if (LOG.isDebugEnabled()) {
-              LOG.debug("[" + entry.getKey() + ":" + entry.getValue().ip +
+              LOG.debug("[{}", entry.getKey() + ":" + entry.getValue().ip +
                   "] Expired after " +
                   CachedResolver.this.expiryIntervalMs / 1000 + " secs");
             }
@@ -668,7 +668,7 @@ public class NodesListManager extends CompositeService implements
       break;
 
     default:
-      LOG.error("Ignoring invalid eventtype " + event.getType());
+      LOG.error("Ignoring invalid eventtype {}", event.getType());
     }
     // remove the cache of normalized hostname if enabled
     if (resolver instanceof CachedResolver) {
@@ -805,7 +805,7 @@ public class NodesListManager extends CompositeService implements
             + defaultDecTimeoutSecs);
       }
     } catch (Exception e) {
-      LOG.warn("Error readDecommissioningTimeout " + e.getMessage());
+      LOG.warn("Error readDecommissioningTimeout {}", e.getMessage());
     }
     return defaultDecTimeoutSecs;
   }

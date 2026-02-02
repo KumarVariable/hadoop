@@ -240,7 +240,7 @@ public class Resources {
         ResourceInformation lhsValue = lhs.getResourceInformation(i);
         lhs.setResourceValue(i, lhsValue.getValue() + rhsValue.getValue());
       } catch (ResourceNotFoundException ye) {
-        LOG.warn("Resource is missing:" + ye.getMessage());
+        LOG.warn("Resource is missing:{}", ye.getMessage());
         continue;
       }
     }
@@ -259,7 +259,7 @@ public class Resources {
         ResourceInformation lhsValue = lhs.getResourceInformation(i);
         lhs.setResourceValue(i, lhsValue.getValue() - rhsValue.getValue());
       } catch (ResourceNotFoundException ye) {
-        LOG.warn("Resource is missing:" + ye.getMessage());
+        LOG.warn("Resource is missing:{}", ye.getMessage());
         continue;
       }
     }
@@ -333,7 +333,7 @@ public class Resources {
         long convertedRhs = (long) (rhsValue.getValue() * by);
         lhs.setResourceValue(i, lhsValue.getValue() + convertedRhs);
       } catch (ResourceNotFoundException ye) {
-        LOG.warn("Resource is missing:" + ye.getMessage());
+        LOG.warn("Resource is missing:{}", ye.getMessage());
       }
     }
     return lhs;
@@ -399,7 +399,7 @@ public class Resources {
         }
         lhs.setResourceValue(i, value);
       } catch (ResourceNotFoundException ye) {
-        LOG.warn("Resource is missing:" + ye.getMessage());
+        LOG.warn("Resource is missing:{}", ye.getMessage());
       }
     }
     return lhs;
@@ -503,7 +503,7 @@ public class Resources {
           return false;
         }
       } catch (ResourceNotFoundException ye) {
-        LOG.warn("Resource is missing:" + ye.getMessage());
+        LOG.warn("Resource is missing:{}", ye.getMessage());
         continue;
       }
     }
@@ -527,7 +527,7 @@ public class Resources {
             : rhsValue;
         ret.setResourceInformation(i, outInfo);
       } catch (ResourceNotFoundException ye) {
-        LOG.warn("Resource is missing:" + ye.getMessage());
+        LOG.warn("Resource is missing:{}", ye.getMessage());
         continue;
       }
     }
@@ -546,7 +546,7 @@ public class Resources {
             : rhsValue;
         ret.setResourceInformation(i, outInfo);
       } catch (ResourceNotFoundException ye) {
-        LOG.warn("Resource is missing:" + ye.getMessage());
+        LOG.warn("Resource is missing:{}", ye.getMessage());
         continue;
       }
     }

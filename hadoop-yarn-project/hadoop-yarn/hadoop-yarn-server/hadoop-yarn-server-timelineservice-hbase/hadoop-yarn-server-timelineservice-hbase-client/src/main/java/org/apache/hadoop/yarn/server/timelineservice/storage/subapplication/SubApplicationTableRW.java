@@ -121,7 +121,7 @@ public class SubApplicationTableRW extends BaseTableRW<SubApplicationTable> {
         TimelineHBaseSchemaConstants.USERNAME_SPLIT_KEY_PREFIX_LENGTH);
     admin.createTable(subAppTableDescp,
         TimelineHBaseSchemaConstants.getUsernameSplits());
-    LOG.info("Status of table creation for " + table.getNameAsString() + "="
+    LOG.info("Status of table creation for {}", table.getNameAsString() + "="
         + admin.tableExists(table));
   }
 

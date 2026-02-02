@@ -152,7 +152,7 @@ public class AggregatedLogDeletionService extends AbstractService {
           } else if (shouldDeleteLogDir(appDir, cutoffMillis, fs)) {
             // Application is no longer running
             try {
-              LOG.info("Deleting aggregated logs in " + appDir.getPath());
+              LOG.info("Deleting aggregated logs in {}", appDir.getPath());
               fs.delete(appDir.getPath(), true);
             } catch (IOException e) {
               logException("Could not delete " + appDir.getPath(), e);

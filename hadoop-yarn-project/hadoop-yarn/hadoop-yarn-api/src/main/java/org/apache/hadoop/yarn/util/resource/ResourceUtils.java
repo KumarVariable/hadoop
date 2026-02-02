@@ -575,7 +575,7 @@ public class ResourceUtils {
   private static void addResourceTypeInformation(String prop, String value,
       Map<String, ResourceInformation> nodeResources) {
     if (prop.startsWith(YarnConfiguration.NM_RESOURCES_PREFIX)) {
-      LOG.info("Found resource entry " + prop);
+      LOG.info("Found resource entry {}", prop);
       String resourceType = prop.substring(
           YarnConfiguration.NM_RESOURCES_PREFIX.length());
       if (!nodeResources.containsKey(resourceType)) {

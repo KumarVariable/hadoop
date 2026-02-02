@@ -225,7 +225,7 @@ public class DFSZKFailoverController extends ZKFailoverController {
     UserGroupInformation zkfcUgi = UserGroupInformation.getLoginUser();
     if (adminAcl.isUserAllowed(ugi) ||
         ugi.getShortUserName().equals(zkfcUgi.getShortUserName())) {
-      LOG.info("Allowed RPC access from " + ugi + " at " + Server.getRemoteAddress());
+      LOG.info("Allowed RPC access from {}", ugi + " at " + Server.getRemoteAddress());
       return;
     }
     String msg = "Disallowed RPC access from " + ugi + " at " +
@@ -265,7 +265,7 @@ public class DFSZKFailoverController extends ZKFailoverController {
       LOG.info("{}", localNNThreadDumpContent.toString());
       isThreadDumpCaptured = true;
     } catch (IOException e) {
-      LOG.warn("Can't get local NN thread dump due to " + e.getMessage());
+      LOG.warn("Can't get local NN thread dump due to {}", e.getMessage());
     }
   }
 

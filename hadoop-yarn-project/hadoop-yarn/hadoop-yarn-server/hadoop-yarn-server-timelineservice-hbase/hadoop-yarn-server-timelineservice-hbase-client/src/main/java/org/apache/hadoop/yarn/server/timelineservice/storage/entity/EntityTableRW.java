@@ -120,7 +120,7 @@ public class EntityTableRW extends BaseTableRW<EntityTable> {
         TimelineHBaseSchemaConstants.USERNAME_SPLIT_KEY_PREFIX_LENGTH);
     admin.createTable(entityTableDescp,
         TimelineHBaseSchemaConstants.getUsernameSplits());
-    LOG.info("Status of table creation for " + table.getNameAsString() + "="
+    LOG.info("Status of table creation for {}", table.getNameAsString() + "="
         + admin.tableExists(table));
   }
 

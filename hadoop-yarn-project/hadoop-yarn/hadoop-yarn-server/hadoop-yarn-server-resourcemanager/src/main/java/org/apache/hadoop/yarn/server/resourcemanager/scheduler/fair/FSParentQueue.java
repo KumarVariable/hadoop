@@ -143,7 +143,7 @@ public class FSParentQueue extends FSQueue {
         Resource toAdd = childQueue.getDemand();
         demand = Resources.add(demand, toAdd);
         if (LOG.isDebugEnabled()) {
-          LOG.debug("Counting resource from " + childQueue.getName() + " " +
+          LOG.debug("Counting resource from {}", childQueue.getName() + " " +
               toAdd + "; Total resource demand for " + getName() +
               " now " + demand);
         }
@@ -154,7 +154,7 @@ public class FSParentQueue extends FSQueue {
       writeLock.unlock();
     }
     if (LOG.isDebugEnabled()) {
-      LOG.debug("The updated demand for " + getName() + " is " + demand +
+      LOG.debug("The updated demand for {}", getName() + " is " + demand +
           "; the max is " + getMaxShare());
     }    
   }
@@ -196,7 +196,7 @@ public class FSParentQueue extends FSQueue {
     // If this queue is over its limit, reject
     if (!assignContainerPreCheck(node)) {
       if (LOG.isDebugEnabled()) {
-        LOG.debug("Assign container precheck for queue " + getName() +
+        LOG.debug("Assign container precheck for queue {}", getName() +
             " on node " + node.getNodeName() + " failed");
       }
       return assigned;
@@ -214,7 +214,7 @@ public class FSParentQueue extends FSQueue {
     readLock.lock();
     try {
       if (LOG.isDebugEnabled()) {
-        LOG.debug("Node " + node.getNodeName() + " offered to parent queue: " +
+        LOG.debug("Node {}", node.getNodeName() + " offered to parent queue: " +
             getName() + " visiting " + childQueues.size() + " children");
       }
       sortedChildQueues.addAll(childQueues);

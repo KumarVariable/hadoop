@@ -214,7 +214,7 @@ public class TestWriteReadStripedFile {
 
     if (withDataNodeFailure) {
       int dnIndex = 1; // TODO: StripedFileTestUtil.random.nextInt(dataBlocks);
-      LOG.info("stop DataNode " + dnIndex);
+      LOG.info("stop DataNode {}", dnIndex);
       stopDataNode(srcPath, dnIndex);
     }
 

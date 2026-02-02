@@ -681,7 +681,7 @@ public class ProcfsBasedProcessTree extends ResourceCalculatorProcessTree {
         BigInteger sum = this.stime.add(BigInteger.valueOf(this.utime));
         if (sum.compareTo(MAX_LONG) > 0) {
           this.dtime = 0L;
-          LOG.warn("Sum of stime (" + this.stime + ") and utime (" + this.utime
+          LOG.warn("Sum of stime ({}", this.stime + ") and utime (" + this.utime
               + ") is greater than " + Long.MAX_VALUE);
         } else {
           this.dtime = sum.longValue();
@@ -931,7 +931,7 @@ public class ProcfsBasedProcessTree extends ResourceCalculatorProcessTree {
       try {
         val = Integer.parseInt(value.trim());
       } catch (NumberFormatException ne) {
-        LOG.error("Error in parsing : " + info + " : value" + value.trim());
+        LOG.error("Error in parsing : {}", info + " : value" + value.trim());
         return;
       }
       if (info == null) {

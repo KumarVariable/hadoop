@@ -831,7 +831,7 @@ public class TestCheckpoint {
 
       LOG.info("===> Locking a dir, starting second 2NN");
       // Lock one of its dirs, make sure it fails to start
-      LOG.info("Trying to lock" + savedSd);
+      LOG.info("Trying to lock{}", savedSd);
       savedSd.lock();
       try {
         secondary = startSecondaryNameNode(conf);
@@ -979,7 +979,7 @@ public class TestCheckpoint {
     LOG.info("Removing NN storage contents");
     for(URI uri : nameDirs) {
       File dir = new File(uri.getPath());
-      LOG.info("Cleaning " + dir);
+      LOG.info("Cleaning {}", dir);
       removeAndRecreateDir(dir);
     }
     

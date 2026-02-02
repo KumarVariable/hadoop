@@ -112,7 +112,7 @@ public class TestWriteRead {
     long rdBeginPos = 0;
     // need to run long enough to fail: takes 25 to 35 seec on Mac
     int stat = testWriteAndRead(fname, WR_NTIMES, WR_CHUNK_SIZE, rdBeginPos);
-    LOG.info("Summary status from test1: status= " + stat);
+    LOG.info("Summary status from test1: status= {}", stat);
     Assertions.assertEquals(0, stat);
   }
 
@@ -442,12 +442,12 @@ public class TestWriteRead {
   }
 
   private void dumpOptions() {
-    LOG.info("  Option setting: filenameOption = " + filenameOption);
-    LOG.info("  Option setting: chunkSizeOption = " + chunkSizeOption);
-    LOG.info("  Option setting: loopOption = " + loopOption);
-    LOG.info("  Option setting: posReadOption = " + positionReadOption);
-    LOG.info("  Option setting: truncateOption = " + truncateOption);
-    LOG.info("  Option setting: verboseOption = " + verboseOption);
+    LOG.info("  Option setting: filenameOption = {}", filenameOption);
+    LOG.info("  Option setting: chunkSizeOption = {}", chunkSizeOption);
+    LOG.info("  Option setting: loopOption = {}", loopOption);
+    LOG.info("  Option setting: posReadOption = {}", positionReadOption);
+    LOG.info("  Option setting: truncateOption = {}", truncateOption);
+    LOG.info("  Option setting: verboseOption = {}", verboseOption);
   }
 
   private void getCmdLineOption(String[] args) {

@@ -50,7 +50,7 @@ public class AppendTestUtil {
   static {
     final long seed = RANDOM_NUMBER_GENERATOR_SEED == null?
         SEED.nextLong(): RANDOM_NUMBER_GENERATOR_SEED;
-    LOG.info("seed=" + seed);
+    LOG.info("seed={}", seed);
     SEED.setSeed(seed);
   }
 
@@ -96,7 +96,7 @@ public class AppendTestUtil {
       }
     }
     
-    LOG.info("partition=" + Arrays.toString(p));
+    LOG.info("partition={}", Arrays.toString(p));
     assertTrue(p[0] > 0 && p[0] < n, "i=0");
     for(int i = 1; i < p.length; i++) {
       assertTrue(p[i] > p[i - 1] && p[i] < n, "i=" + i);

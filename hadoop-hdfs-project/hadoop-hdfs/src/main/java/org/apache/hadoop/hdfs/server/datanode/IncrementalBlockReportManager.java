@@ -204,7 +204,7 @@ class IncrementalBlockReportManager {
 
     // Send incremental block reports to the Namenode outside the lock
     if (LOG.isDebugEnabled()) {
-      LOG.debug("call blockReceivedAndDeleted: " + Arrays.toString(reports));
+      LOG.debug("call blockReceivedAndDeleted: {}", Arrays.toString(reports));
     }
     boolean success = false;
     final long startTime = monotonicNow();

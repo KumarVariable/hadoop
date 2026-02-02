@@ -497,7 +497,7 @@ public class ContainerLocalizer {
           UserGroupInformation.getCurrentUser().getShortUserName();
       if (!user.equals(uid)) {
         // TODO: fail localization
-        LOG.warn("Localization running as " + uid + " not " + user);
+        LOG.warn("Localization running as {}", uid + " not " + user);
       }
 
       ContainerLocalizer localizer = new ContainerLocalizer(

@@ -267,7 +267,7 @@ public class TestFSDirectory {
     final Random rand = new Random(0xFEEDA);
     int numExpectedXAttrs = 0;
     while (numExpectedXAttrs < numGeneratedXAttrs) {
-      LOG.info("Currently have " + numExpectedXAttrs + " xattrs");
+      LOG.info("Currently have {}", numExpectedXAttrs + " xattrs");
       final int numToAdd = rand.nextInt(5)+1;
 
       List<XAttr> toAdd = Lists.newArrayListWithCapacity(numToAdd);
@@ -278,9 +278,9 @@ public class TestFSDirectory {
         toAdd.add(generatedXAttrs.get(numExpectedXAttrs));
         numExpectedXAttrs++;
       }
-      LOG.info("Attempting to add " + toAdd.size() + " XAttrs");
+      LOG.info("Attempting to add {}", toAdd.size() + " XAttrs");
       for (int i = 0; i < toAdd.size(); i++) {
-        LOG.info("Will add XAttr " + toAdd.get(i));
+        LOG.info("Will add XAttr {}", toAdd.get(i));
       }
       List<XAttr> newXAttrs = FSDirXAttrOp.setINodeXAttrs(fsdir, existingXAttrs,
                                                           toAdd, EnumSet.of(
@@ -291,7 +291,7 @@ public class TestFSDirectory {
 
     // Keep removing a random number of xattrs and verifying until all gone
     while (numExpectedXAttrs > 0) {
-      LOG.info("Currently have " + numExpectedXAttrs + " xattrs");
+      LOG.info("Currently have {}", numExpectedXAttrs + " xattrs");
       final int numToRemove = rand.nextInt(5)+1;
       List<XAttr> toRemove = Lists.newArrayListWithCapacity(numToRemove);
       for (int i = 0; i < numToRemove; i++) {
@@ -302,7 +302,7 @@ public class TestFSDirectory {
         numExpectedXAttrs--;
       }
       final int expectedNumToRemove = toRemove.size();
-      LOG.info("Attempting to remove " + expectedNumToRemove + " XAttrs");
+      LOG.info("Attempting to remove {}", expectedNumToRemove + " XAttrs");
       List<XAttr> removedXAttrs = Lists.newArrayList();
       List<XAttr> newXAttrs = FSDirXAttrOp.filterINodeXAttrs(existingXAttrs,
                                                              toRemove,

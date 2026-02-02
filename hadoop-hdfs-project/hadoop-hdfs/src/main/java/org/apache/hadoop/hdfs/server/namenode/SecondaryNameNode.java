@@ -259,9 +259,9 @@ public class SecondaryNameNode implements Runnable,
     legacyOivImageDir = conf.get(
         DFSConfigKeys.DFS_NAMENODE_LEGACY_OIV_IMAGE_DIR_KEY);
 
-    LOG.info("Checkpoint Period   :" + checkpointConf.getPeriod() + " secs "
+    LOG.info("Checkpoint Period   :{}", checkpointConf.getPeriod() + " secs "
         + "(" + checkpointConf.getPeriod() / 60 + " min)");
-    LOG.info("Log Size Trigger    :" + checkpointConf.getTxnCount() + " txns");
+    LOG.info("Log Size Trigger    :{}", checkpointConf.getTxnCount() + " txns");
   }
 
   /**
@@ -460,7 +460,7 @@ public class SecondaryNameNode implements Runnable,
     final String scheme = DFSUtil.getHttpClientScheme(conf);
     URI address = DFSUtil.getInfoServerWithDefaultHost(fsName.getHost(), conf,
         scheme);
-    LOG.debug("Will connect to NameNode at " + address);
+    LOG.debug("Will connect to NameNode at {}", address);
     return address.toURL();
   }
 
@@ -990,7 +990,7 @@ public class SecondaryNameNode implements Runnable,
         
         if (format) {
           // Don't confirm, since this is just the secondary namenode.
-          LOG.info("Formatting storage directory " + sd);
+          LOG.info("Formatting storage directory {}", sd);
           sd.clearDirectory();
         }
         

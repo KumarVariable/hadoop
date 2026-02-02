@@ -758,7 +758,7 @@ public class TestSnapshotDiffReport {
           snapshotRootDescendantDir,
           new Snapshot(0, "s0", snapshotRootDescendantDir),
           new Snapshot(0, "s1", snapshotRootDescendantDir));
-      LOG.info("SnapshotDiffInfo: " + sdi.getFrom() + " - " + sdi.getTo());
+      LOG.info("SnapshotDiffInfo: {}", sdi.getFrom() + " - " + sdi.getTo());
     } catch (IllegalArgumentException iae){
       fail("Unexpected exception when constructing SnapshotDiffInfo: " + iae);
     }
@@ -769,7 +769,7 @@ public class TestSnapshotDiffReport {
           snapshotRootNonDescendantDir,
           new Snapshot(0, "s0", snapshotRootNonDescendantDir),
           new Snapshot(0, "s1", snapshotRootNonDescendantDir));
-      LOG.info("SnapshotDiffInfo: " + sdi.getFrom() + " - " + sdi.getTo());
+      LOG.info("SnapshotDiffInfo: {}", sdi.getFrom() + " - " + sdi.getTo());
       fail("SnapshotDiffInfo construction should fail for non snapshot root " +
           "or non snapshot root descendant directories!");
     } catch (IllegalArgumentException iae) {

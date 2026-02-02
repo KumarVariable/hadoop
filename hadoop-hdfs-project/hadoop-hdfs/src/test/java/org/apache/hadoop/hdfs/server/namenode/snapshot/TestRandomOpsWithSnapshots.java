@@ -208,7 +208,7 @@ public class TestRandomOpsWithSnapshots {
           throws IOException, InterruptedException, TimeoutException {
     // Set
     long seed = System.currentTimeMillis();
-    LOG.info("testRandomOperationsWithSnapshots, seed to be used: " + seed);
+    LOG.info("testRandomOperationsWithSnapshots, seed to be used: {}", seed);
     generator = new Random(seed);
 
     int fileLen = generator.nextInt(MAX_NUM_FILE_LENGTH);
@@ -227,7 +227,7 @@ public class TestRandomOpsWithSnapshots {
     }
 
     int numberOfIterations = generator.nextInt(MAX_NUM_ITERATIONS);
-    LOG.info("Number of iterations: " + numberOfIterations);
+    LOG.info("Number of iterations: {}", numberOfIterations);
 
     int numberFileSystemOperations = generator.nextInt(
         MAX_NUM_FILESYSTEM_OPERATIONS-MIN_NUM_OPERATIONS+1)+MIN_NUM_OPERATIONS;
@@ -235,7 +235,7 @@ public class TestRandomOpsWithSnapshots {
 
     int numberSnapshotOperations = generator.nextInt(
         MAX_NUM_SNAPSHOT_OPERATIONS-MIN_NUM_OPERATIONS)+MIN_NUM_OPERATIONS;
-    LOG.info("Number of Snapshot operations: " + numberSnapshotOperations);
+    LOG.info("Number of Snapshot operations: {}", numberSnapshotOperations);
 
     // Act && Verify
     randomOperationsWithSnapshots(numberOfIterations,
@@ -258,7 +258,7 @@ public class TestRandomOpsWithSnapshots {
       for (int j = 0; j < numberFileSystemOperations; j++) {
         Operations fsOperation =
             Operations.getRandomOperation(OperationType.FileSystem);
-        LOG.info("fsOperation: " + fsOperation);
+        LOG.info("fsOperation: {}", fsOperation);
         switch (fsOperation) {
         case FileSystem_CreateDir:
           createTestDir();
@@ -294,7 +294,7 @@ public class TestRandomOpsWithSnapshots {
       for (int k = 0; k < numberSnapshotOperations; k++) {
         Operations snapshotOperation =
             Operations.getRandomOperation(OperationType.Snapshot);
-        LOG.info("snapshotOperation: " + snapshotOperation);
+        LOG.info("snapshotOperation: {}", snapshotOperation);
 
         switch (snapshotOperation) {
         case Snapshot_CreateSnapshot:
@@ -334,7 +334,7 @@ public class TestRandomOpsWithSnapshots {
         }
         hdfs.mkdirs(newDir);
         assertTrue(hdfs.exists(newDir), "Directory exists");
-        LOG.info("Directory created: " + newDir);
+        LOG.info("Directory created: {}", newDir);
         numberDirectoryCreated++;
       }
     }
@@ -359,7 +359,7 @@ public class TestRandomOpsWithSnapshots {
           if (!isWitnessDir) {
             snapshottableDirectories.remove(deleteDir);
           }
-          LOG.info("Directory removed: " + deleteDir);
+          LOG.info("Directory removed: {}", deleteDir);
           numberDirectoryDeleted++;
         }
       }
@@ -391,7 +391,7 @@ public class TestRandomOpsWithSnapshots {
             snapshottableDirectories.remove(oldDir);
             snapshottableDirectories.add(newDir);
           }
-          LOG.info("Renamed directory:" + oldDir + " to directory: " + newDir);
+          LOG.info("Renamed directory:{}", oldDir + " to directory: " + newDir);
           numberDirectoryRenamed++;
         }
       }
@@ -486,7 +486,7 @@ public class TestRandomOpsWithSnapshots {
         }
         hdfs.createNewFile(newFile);
         assertTrue(hdfs.exists(newFile), "File exists");
-        LOG.info("createTestFile, file created: " + newFile);
+        LOG.info("createTestFile, file created: {}", newFile);
         numberFileCreated++;
       }
     }
@@ -510,7 +510,7 @@ public class TestRandomOpsWithSnapshots {
             hdfs.delete(deleteFile, false);
             assertFalse(hdfs.exists(deleteFile),
                 "File does not exists");
-            LOG.info("deleteTestFile, file deleted: " + deleteFile);
+            LOG.info("deleteTestFile, file deleted: {}", deleteFile);
             numberFileDeleted++;
           }
           break;
@@ -541,7 +541,7 @@ public class TestRandomOpsWithSnapshots {
             hdfs.rename(oldFile, newFile, Options.Rename.OVERWRITE);
             assertTrue(hdfs.exists(newFile), "Target file exists");
             assertFalse(hdfs.exists(oldFile), "Source file does not exist");
-            LOG.info("Renamed file: " + oldFile + " to file: " + newFile);
+            LOG.info("Renamed file: {}", oldFile + " to file: " + newFile);
             numberFileRenamed++;
           }
           break;
@@ -644,14 +644,14 @@ public class TestRandomOpsWithSnapshots {
       createFile(filename, fileLength, true);
       assertTrue(hdfs.exists(new Path(filename)),
           "Test file created");
-      LOG.info("createFiles, file: " + filename + "was created");
+      LOG.info("createFiles, file: {}", filename + "was created");
 
       String witnessFile =
           filename.replaceAll(TESTDIRSTRING, WITNESSDIRSTRING);
       createFile(witnessFile, fileLength, false);
       assertTrue(hdfs.exists(new Path(witnessFile)),
           "Witness file exists");
-      LOG.info("createFiles, file: " + witnessFile + "was created");
+      LOG.info("createFiles, file: {}", witnessFile + "was created");
     }
   }
 
@@ -660,25 +660,25 @@ public class TestRandomOpsWithSnapshots {
   private String getNewPathString(String originalString, String targetString,
                                   String replacementString) {
     String str =  originalString.replaceAll(targetString, replacementString);
-    LOG.info("Original string: " + originalString);
-    LOG.info("New string: " + str);
+    LOG.info("Original string: {}", originalString);
+    LOG.info("New string: {}", str);
     return str;
   }
 
   private void printOperationStats() {
     LOG.info("Operation statistics for this iteration: ");
 
-    LOG.info("Number of files created: " + numberFileCreated);
-    LOG.info("Number of files deleted: " + numberFileDeleted);
-    LOG.info("Number of files renamed: " + numberFileRenamed);
+    LOG.info("Number of files created: {}", numberFileCreated);
+    LOG.info("Number of files deleted: {}", numberFileDeleted);
+    LOG.info("Number of files renamed: {}", numberFileRenamed);
 
-    LOG.info("Number of directories created: " + numberDirectoryCreated);
-    LOG.info("Number of directories deleted: " + numberDirectoryDeleted);
-    LOG.info("Number of directories renamed: " + numberDirectoryRenamed);
+    LOG.info("Number of directories created: {}", numberDirectoryCreated);
+    LOG.info("Number of directories deleted: {}", numberDirectoryDeleted);
+    LOG.info("Number of directories renamed: {}", numberDirectoryRenamed);
 
-    LOG.info("Number of snapshots created: " + numberSnapshotCreated);
-    LOG.info("Number of snapshots deleted: " + numberSnapshotDeleted);
-    LOG.info("Number of snapshots renamed: " + numberSnapshotRenamed);
+    LOG.info("Number of snapshots created: {}", numberSnapshotCreated);
+    LOG.info("Number of snapshots deleted: {}", numberSnapshotDeleted);
+    LOG.info("Number of snapshots renamed: {}", numberSnapshotRenamed);
 
     numberFileCreated = 0;
     numberFileDeleted = 0;

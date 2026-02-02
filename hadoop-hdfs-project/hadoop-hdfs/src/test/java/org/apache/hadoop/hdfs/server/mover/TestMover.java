@@ -1160,7 +1160,7 @@ public class TestMover {
         }
         done = (state == node.getAdminState());
       }
-      LOG.info("node " + node + " reached the state " + state);
+      LOG.info("node {}", node + " reached the state " + state);
     }
   }
 

@@ -79,7 +79,7 @@ public class TestValueQueue {
     GenericTestUtils.waitFor(() -> {
       int size = valueQueue.getSize(queueName);
       if (size != queueSize) {
-        LOG.info("Current ValueQueue size is " + size);
+        LOG.info("Current ValueQueue size is {}", size);
         return false;
       }
       return true;

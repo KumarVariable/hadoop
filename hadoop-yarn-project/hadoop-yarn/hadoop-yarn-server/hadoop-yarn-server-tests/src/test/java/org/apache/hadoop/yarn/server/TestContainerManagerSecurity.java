@@ -150,7 +150,7 @@ public class TestContainerManagerSecurity extends KerberosSecurityTestcase {
   }
 
   public void initTestContainerManagerSecurity(String name, Configuration conf) {
-    LOG.info("RUNNING TEST " + name);
+    LOG.info("RUNNING TEST {}", name);
     UserGroupInformation.setConfiguration(conf);
     yarnCluster =
         new MiniYARNCluster(TestContainerManagerSecurity.class.getName(), 1, 1,
@@ -436,7 +436,7 @@ public class TestContainerManagerSecurity extends KerberosSecurityTestcase {
     // explicitly acked by RM. Now, manually remove it for testing.
     yarnCluster.getNodeManager(0).getNodeStatusUpdater()
         .addCompletedContainer(containerId);
-    LOG.info("Removing container from NMContext, containerID = " + containerId);
+    LOG.info("Removing container from NMContext, containerID = {}", containerId);
     nmContext.getContainers().remove(containerId);
   }
 

@@ -97,7 +97,7 @@ public class HAServiceProtocolServerSideTranslatorPB implements
       src = RequestSource.REQUEST_BY_ZKFC;
       break;
     default:
-      LOG.warn("Unknown request source: " + proto.getReqSource());
+      LOG.warn("Unknown request source: {}", proto.getReqSource());
       src = null;
     }
     

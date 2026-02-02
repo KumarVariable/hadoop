@@ -96,14 +96,14 @@ public class TestDataNodeMultipleRegistrations {
       assertTrue(volInfos.size() > 0, "No volumes in the fsdataset");
       int i = 0;
       for (Map.Entry<String, Object> e : volInfos.entrySet()) {
-        LOG.info("vol " + i++ + ") " + e.getKey() + ": " + e.getValue());
+        LOG.info("vol {}", i++ + ") " + e.getKey() + ": " + e.getValue());
       }
       // number of volumes should be 2 - [data1, data2]
       assertEquals(cluster.getFsDatasetTestUtils(0).getDefaultNumOfDataDirs(), volInfos.size(),
           "number of volumes is wrong");
 
       for (BPOfferService bpos : dn.getAllBpOs()) {
-        LOG.info("BP: " + bpos);
+        LOG.info("BP: {}", bpos);
       }
 
       BPOfferService bpos1 = dn.getAllBpOs().get(0);
@@ -160,7 +160,7 @@ public class TestDataNodeMultipleRegistrations {
       assertTrue(volInfos.size() > 0, "No volumes in the fsdataset");
       int i = 0;
       for (Map.Entry<String, Object> e : volInfos.entrySet()) {
-        LOG.info("vol " + i++ + ") " + e.getKey() + ": " + e.getValue());
+        LOG.info("vol {}", i++ + ") " + e.getKey() + ": " + e.getValue());
       }
       // number of volumes should be 2 - [data1, data2]
       assertEquals(cluster.getFsDatasetTestUtils(0).getDefaultNumOfDataDirs(), volInfos.size(),

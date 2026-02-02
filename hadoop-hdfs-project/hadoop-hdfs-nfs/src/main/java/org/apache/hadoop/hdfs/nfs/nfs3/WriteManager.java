@@ -89,7 +89,7 @@ public class WriteManager {
     this.aixCompatMode = aixCompatMode;
     streamTimeout = config.getLong(NfsConfigKeys.DFS_NFS_STREAM_TIMEOUT_KEY,
         NfsConfigKeys.DFS_NFS_STREAM_TIMEOUT_DEFAULT);
-    LOG.info("Stream timeout is " + streamTimeout + "ms.");
+    LOG.info("Stream timeout is {}", streamTimeout + "ms.");
     if (streamTimeout < NfsConfigKeys.DFS_NFS_STREAM_TIMEOUT_MIN_DEFAULT) {
       LOG.info("Reset stream timeout to minimum value "
           + NfsConfigKeys.DFS_NFS_STREAM_TIMEOUT_MIN_DEFAULT + "ms.");
@@ -132,7 +132,7 @@ public class WriteManager {
 
     FileHandle handle = request.getHandle();
     if (LOG.isDebugEnabled()) {
-      LOG.debug("handleWrite " + request);
+      LOG.debug("handleWrite {}", request);
     }
 
     // Check if there is a stream to write
@@ -223,7 +223,7 @@ public class WriteManager {
 
     if (openFileCtx == null) {
       if (LOG.isDebugEnabled()) {
-        LOG.debug("No opened stream for fileId: " + fileHandle.dumpFileHandle()
+        LOG.debug("No opened stream for fileId: {}", fileHandle.dumpFileHandle()
             + " commitOffset=" + commitOffset
             + ". Return success in this case.");
       }
@@ -257,7 +257,7 @@ public class WriteManager {
         status = Nfs3Status.NFS3_OK;
         break;
       default:
-        LOG.error("Should not get commit return code: " + ret.name());
+        LOG.error("Should not get commit return code: {}", ret.name());
         throw new RuntimeException("Should not get commit return code: "
             + ret.name());
       }
@@ -273,7 +273,7 @@ public class WriteManager {
     OpenFileCtx openFileCtx = fileContextCache.get(fileHandle);
 
     if (openFileCtx == null) {
-      LOG.info("No opened stream for fileId: " + fileHandle.dumpFileHandle()
+      LOG.info("No opened stream for fileId: {}", fileHandle.dumpFileHandle()
           + " commitOffset=" + commitOffset + ". Return success in this case.");
       status = Nfs3Status.NFS3_OK;
       
@@ -299,7 +299,7 @@ public class WriteManager {
         status = Nfs3Status.NFS3_OK;
         break;
       default:
-        LOG.error("Should not get commit return code: " + ret.name());
+        LOG.error("Should not get commit return code: {}", ret.name());
         throw new RuntimeException("Should not get commit return code: "
             + ret.name());
       }
@@ -312,7 +312,7 @@ public class WriteManager {
           getFileAttr(dfsClient, new FileHandle(preOpAttr.getFileId(),
               namenodeId), iug);
     } catch (IOException e1) {
-      LOG.info("Can't get postOpAttr for fileId: " + preOpAttr.getFileId(), e1);
+      LOG.info("Can't get postOpAttr for fileId: {}", preOpAttr.getFileId(), e1);
     }
     WccData fileWcc = new WccData(Nfs3Utils.getWccAttr(preOpAttr), postOpAttr);
     COMMIT3Response response = new COMMIT3Response(status, fileWcc,

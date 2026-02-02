@@ -185,7 +185,7 @@ class MetricsConfig extends SubsetConfiguration {
     Object value = super.getPropertyInternal(key);
     if (value == null) {
       if (LOG.isDebugEnabled()) {
-        LOG.debug("poking parent '" + getParent().getClass().getSimpleName() +
+        LOG.debug("poking parent '{}", getParent().getClass().getSimpleName() +
                   "' for key: " + key);
       }
       return getParent().getProperty(key.startsWith(PREFIX_DEFAULT) ? key

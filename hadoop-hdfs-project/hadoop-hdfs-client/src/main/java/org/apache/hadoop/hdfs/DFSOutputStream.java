@@ -1018,7 +1018,7 @@ public class DFSOutputStream extends FSOutputSummer
           Thread.sleep(sleeptime);
           sleeptime = calculateDelayForNextRetry(sleeptime, maxSleepTime);
           if (Time.monotonicNow() - localstart > 5000) {
-            DFSClient.LOG.info("Could not complete " + src + " retrying...");
+            DFSClient.LOG.info("Could not complete {}", src + " retrying...");
           }
         } catch (InterruptedException ie) {
           DFSClient.LOG.warn("Caught exception ", ie);
@@ -1166,7 +1166,7 @@ public class DFSOutputStream extends FSOutputSummer
             LOG.info("Exception while adding a block", e);
             long elapsed = Time.monotonicNow() - localstart;
             if (elapsed > 5000) {
-              LOG.info("Waiting for replication for " + (elapsed / 1000)
+              LOG.info("Waiting for replication for {}", (elapsed / 1000)
                   + " seconds");
             }
             try {

@@ -172,7 +172,7 @@ public class TestStaticMapping extends Assertions {
     assertSingleSwitch(staticMapping);
     CachedDNSToSwitchMapping cachedMap =
         new CachedDNSToSwitchMapping(staticMapping);
-    LOG.info("Mapping: " + cachedMap + "\n" + cachedMap.dumpTopology());
+    LOG.info("Mapping: {}", cachedMap + "\n" + cachedMap.dumpTopology());
     assertSingleSwitch(cachedMap);
   }
 
@@ -186,7 +186,7 @@ public class TestStaticMapping extends Assertions {
     assertMultiSwitch(staticMapping);
     CachedDNSToSwitchMapping cachedMap =
         new CachedDNSToSwitchMapping(staticMapping);
-    LOG.info("Mapping: " + cachedMap + "\n" + cachedMap.dumpTopology());
+    LOG.info("Mapping: {}", cachedMap + "\n" + cachedMap.dumpTopology());
     assertMultiSwitch(cachedMap);
   }
 

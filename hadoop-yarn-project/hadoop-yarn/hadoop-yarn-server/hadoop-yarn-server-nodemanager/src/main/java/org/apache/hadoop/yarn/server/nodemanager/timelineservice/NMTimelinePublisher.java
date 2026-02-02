@@ -109,7 +109,7 @@ public class NMTimelinePublisher extends CompositeService {
     this.nmLoginUGI =  UserGroupInformation.isSecurityEnabled() ?
         UserGroupInformation.getLoginUser() :
         UserGroupInformation.getCurrentUser();
-    LOG.info("Initialized NMTimelinePublisher UGI to " + nmLoginUGI);
+    LOG.info("Initialized NMTimelinePublisher UGI to {}", nmLoginUGI);
 
     String webAppURLWithoutScheme =
         WebAppUtils.getNMWebAppURLWithoutScheme(conf);
@@ -159,7 +159,7 @@ public class NMTimelinePublisher extends CompositeService {
       removeAndStopTimelineClient(event.getApplicationId());
       break;
     default:
-      LOG.error("Unknown NMTimelineEvent type: " + event.getType());
+      LOG.error("Unknown NMTimelineEvent type: {}", event.getType());
     }
   }
 
@@ -426,7 +426,7 @@ public class NMTimelinePublisher extends CompositeService {
             + "could be published for " + entity);
       }
     } catch (IOException e) {
-      LOG.error("Error when publishing entity " + entity);
+      LOG.error("Error when publishing entity {}", entity);
       LOG.debug("Error when publishing entity {}", entity, e);
     } catch (YarnException e) {
       LOG.error("Error when publishing entity " + entity, e.getMessage());

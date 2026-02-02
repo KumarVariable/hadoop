@@ -223,13 +223,13 @@ public class Journal implements Closeable {
       return null;
     }
     
-    LOG.info("Scanning storage " + fjm);
+    LOG.info("Scanning storage {}", fjm);
     List<EditLogFile> files = fjm.getLogFiles(0);
     
     while (!files.isEmpty()) {
       EditLogFile latestLog = files.remove(files.size() - 1);
       latestLog.scanLog(Long.MAX_VALUE, false);
-      LOG.info("Latest log is " + latestLog + " ; journal id: " + journalId);
+      LOG.info("Latest log is {}", latestLog + " ; journal id: " + journalId);
       if (latestLog.getLastTxId() == HdfsServerConstants.INVALID_TXID) {
         // the log contains no transactions
         LOG.warn("Latest log " + latestLog + " has no transactions. " +
@@ -241,7 +241,7 @@ public class Journal implements Closeable {
       }
     }
     
-    LOG.info("No files in " + fjm);
+    LOG.info("No files in {}", fjm);
     return null;
   }
 
@@ -365,7 +365,7 @@ public class Journal implements Closeable {
   }
 
   private void updateLastPromisedEpoch(long newEpoch) throws IOException {
-    LOG.info("Updating lastPromisedEpoch from " + lastPromisedEpoch.get() +
+    LOG.info("Updating lastPromisedEpoch from {}", lastPromisedEpoch.get() +
         " to " + newEpoch + " for client " + Server.getRemoteIp() +
         " ; journal id: " + journalId);
     lastPromisedEpoch.set(newEpoch);
@@ -659,7 +659,7 @@ public class Journal implements Closeable {
 
     if (elf.isInProgress()) {
       if (needsValidation) {
-        LOG.info("Validating log segment " + elf.getFile() + " about to be " +
+        LOG.info("Validating log segment {}", elf.getFile() + " about to be " +
             "finalized ; journal id: " + journalId);
         elf.scanLog(Long.MAX_VALUE, false);
   
@@ -816,7 +816,7 @@ public class Journal implements Closeable {
         .setEndTxId(elf.getLastTxId())
         .setIsInProgress(elf.isInProgress())
         .build();
-    LOG.info("getSegmentInfo(" + segmentTxId + "): " + elf + " -> " +
+    LOG.info("getSegmentInfo({}", segmentTxId + "): " + elf + " -> " +
         TextFormat.shortDebugString(ret) + " ; journal id: " + journalId);
     return ret;
   }
@@ -907,14 +907,14 @@ public class Journal implements Closeable {
     if (currentSegment == null ||
         currentSegment.getEndTxId() != segment.getEndTxId()) {
       if (currentSegment == null) {
-        LOG.info("Synchronizing log " + TextFormat.shortDebugString(segment) +
+        LOG.info("Synchronizing log {}", TextFormat.shortDebugString(segment) +
             ": no current segment in place ; journal id: " + journalId);
         
         // Update the highest txid for lag metrics
         updateHighestWrittenTxId(Math.max(segment.getEndTxId(),
             highestWrittenTxId));
       } else {
-        LOG.info("Synchronizing log " + TextFormat.shortDebugString(segment) +
+        LOG.info("Synchronizing log {}", TextFormat.shortDebugString(segment) +
             ": old segment " + TextFormat.shortDebugString(currentSegment) +
             " is not the right length ; journal id: " + journalId);
         
@@ -1023,7 +1023,7 @@ public class Journal implements Closeable {
             } finally {
               if (!success) {
                 if (!tmpFile.delete()) {
-                  LOG.warn("Failed to delete temporary file " + tmpFile);
+                  LOG.warn("Failed to delete temporary file {}", tmpFile);
                 }
               }
             }
@@ -1134,7 +1134,7 @@ public class Journal implements Closeable {
     storage.cTime = sInfo.cTime;
     int oldLV = storage.getLayoutVersion();
     storage.layoutVersion = sInfo.layoutVersion;
-    LOG.info("Starting upgrade of edits directory: " + storage.getRoot()
+    LOG.info("Starting upgrade of edits directory: {}", storage.getRoot()
         + ".\n   old LV = " + oldLV
         + "; old CTime = " + oldCTime
         + ".\n   new LV = " + storage.getLayoutVersion()

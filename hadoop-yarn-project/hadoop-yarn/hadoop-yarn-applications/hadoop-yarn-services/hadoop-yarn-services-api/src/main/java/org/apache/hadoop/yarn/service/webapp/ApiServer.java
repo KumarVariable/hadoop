@@ -710,7 +710,7 @@ public class ApiServer {
             }
           }
         });
-    LOG.info("Successfully started service " + appName);
+    LOG.info("Successfully started service {}", appName);
     ServiceStatus status = new ServiceStatus();
     status.setDiagnostics(
         "Service " + appName + " is successfully started with ApplicationId: "

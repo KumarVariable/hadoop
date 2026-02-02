@@ -752,7 +752,7 @@ public class NodeAttributesManagerImpl extends NodeAttributesManager {
 
     // Notify RM
     if (rmContext != null && rmContext.getDispatcher() != null) {
-      LOG.info("Updated NodeAttribute event to RM:" + newNodeToAttributesMap);
+      LOG.info("Updated NodeAttribute event to RM:{}", newNodeToAttributesMap);
       rmContext.getDispatcher().getEventHandler().handle(
           new NodeAttributesUpdateSchedulerEvent(newNodeToAttributesMap));
     }

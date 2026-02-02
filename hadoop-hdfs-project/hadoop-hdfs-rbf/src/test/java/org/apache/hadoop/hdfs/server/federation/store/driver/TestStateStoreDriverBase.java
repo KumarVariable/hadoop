@@ -593,7 +593,7 @@ public class TestStateStoreDriverBase {
           String key = new String(c);
           getters.put(key, type);
         } catch (Exception e) {
-          LOG.error("Cannot execute getter " + m.getName()
+          LOG.error("Cannot execute getter {}", m.getName()
               + " on object " + record);
         }
       }
@@ -654,7 +654,7 @@ public class TestStateStoreDriverBase {
       try {
         result = m.invoke(record);
       } catch (Exception e) {
-        LOG.error("Cannot get field " + fieldName + " on object " + record);
+        LOG.error("Cannot get field {}", fieldName + " on object " + record);
       }
     }
     return result;

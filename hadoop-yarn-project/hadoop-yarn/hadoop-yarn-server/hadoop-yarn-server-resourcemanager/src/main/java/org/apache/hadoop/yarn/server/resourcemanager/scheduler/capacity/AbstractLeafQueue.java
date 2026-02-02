@@ -865,7 +865,7 @@ public class AbstractLeafQueue extends AbstractCSQueue {
             usageTracker.getQueueUsage().getAMUsed(partitionName));
 
         if (LOG.isDebugEnabled()) {
-          LOG.debug("application " + application.getId() + " AMResource "
+          LOG.debug("application {}", application.getId() + " AMResource "
               + application.getAMResource(partitionName)
               + " maxAMResourcePerQueuePercent " + maxAMResourcePerQueuePercent
               + " amLimit " + amLimit + " lastClusterResource "
@@ -1165,7 +1165,7 @@ public class AbstractLeafQueue extends AbstractCSQueue {
     FiCaSchedulerNode node = CandidateNodeSetUtils.getSingleNode(candidates);
 
     if (LOG.isDebugEnabled()) {
-      LOG.debug("assignContainers: partition=" + candidates.getPartition()
+      LOG.debug("assignContainers: partition={}", candidates.getPartition()
           + " #applications=" + orderingPolicy.getNumSchedulableEntities());
     }
 
@@ -1192,7 +1192,7 @@ public class AbstractLeafQueue extends AbstractCSQueue {
     if (!hasPendingResourceRequest(candidates.getPartition(), clusterResource,
         schedulingMode)) {
       if (LOG.isDebugEnabled()) {
-        LOG.debug("Skip this queue=" + getQueuePath()
+        LOG.debug("Skip this queue={}", getQueuePath()
             + ", because it doesn't need more resource, schedulingMode="
             + schedulingMode.name() + " node-partition=" + candidates
             .getPartition());
@@ -1692,7 +1692,7 @@ public class AbstractLeafQueue extends AbstractCSQueue {
                   application.getCurrentReservation()), limit)) {
 
             if (LOG.isDebugEnabled()) {
-              LOG.debug("User " + userName + " in queue " + getQueuePath()
+              LOG.debug("User {}", userName + " in queue " + getQueuePath()
                   + " will exceed limit based on reservations - "
                   + " consumed: " + user.getUsed() + " reserved: " + application
                   .getCurrentReservation() + " limit: " + limit);
@@ -1707,7 +1707,7 @@ public class AbstractLeafQueue extends AbstractCSQueue {
           }
         }
         if (LOG.isDebugEnabled()) {
-          LOG.debug("User " + userName + " in queue " + getQueuePath()
+          LOG.debug("User {}", userName + " in queue " + getQueuePath()
               + " will exceed limit - " + " consumed: " + user
               .getUsed(nodePartition) + " limit: " + limit);
         }
@@ -2278,7 +2278,7 @@ public class AbstractLeafQueue extends AbstractCSQueue {
           queueContext.getNode(rmContainer.getContainer().getNodeId());
       allocateResource(clusterResource, application, rmContainer.getContainer()
           .getResource(), node.getPartition(), rmContainer);
-      LOG.info("movedContainer" + " container=" + rmContainer.getContainer()
+      LOG.info("movedContainer{}", " container=" + rmContainer.getContainer()
           + " containerState="+ rmContainer.getState()
           + " resource=" + rmContainer.getContainer().getResource()
           + " queueMoveIn=" + this + " usedCapacity=" + getUsedCapacity()
@@ -2298,7 +2298,7 @@ public class AbstractLeafQueue extends AbstractCSQueue {
           queueContext.getNode(rmContainer.getContainer().getNodeId());
       releaseResource(clusterResource, application, rmContainer.getContainer()
           .getResource(), node.getPartition(), rmContainer);
-      LOG.info("movedContainer" + " container=" + rmContainer.getContainer()
+      LOG.info("movedContainer{}", " container=" + rmContainer.getContainer()
           + " containerState="+ rmContainer.getState()
           + " resource=" + rmContainer.getContainer().getResource()
           + " queueMoveOut=" + this + " usedCapacity=" + getUsedCapacity()
@@ -2484,7 +2484,7 @@ public class AbstractLeafQueue extends AbstractCSQueue {
 
     updateMaxAppsPerUser();
 
-    LOG.info("LeafQueue: " + getQueuePath() +
+    LOG.info("LeafQueue: {}", getQueuePath() +
         " update max app related, maxApplications="
         + maxAppsForQueue + ", maxApplicationsPerUser="
         + maxApplicationsPerUser + ", Abs Cap:" + queueCapacities

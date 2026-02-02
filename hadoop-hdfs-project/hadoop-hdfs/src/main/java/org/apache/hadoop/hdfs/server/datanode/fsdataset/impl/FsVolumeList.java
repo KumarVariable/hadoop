@@ -120,7 +120,7 @@ class FsVolumeList {
       try {
         return volume.obtainReference();
       } catch (ClosedChannelException e) {
-        FsDatasetImpl.LOG.warn("Chosen a closed volume: " + volume);
+        FsDatasetImpl.LOG.warn("Chosen a closed volume: {}", volume);
         // blockChooser.chooseVolume returns DiskOutOfSpaceException when the list
         // is empty, indicating that all volumes are closed.
         list.remove(volume);
@@ -422,7 +422,7 @@ class FsVolumeList {
       }
       target.shutdown();
       volumesBeingRemoved.add(target);
-      FsDatasetImpl.LOG.info("Removed volume: " + target);
+      FsDatasetImpl.LOG.info("Removed volume: {}", target);
     } else {
       if (FsDatasetImpl.LOG.isDebugEnabled()) {
         FsDatasetImpl.LOG.debug("Volume " + target +

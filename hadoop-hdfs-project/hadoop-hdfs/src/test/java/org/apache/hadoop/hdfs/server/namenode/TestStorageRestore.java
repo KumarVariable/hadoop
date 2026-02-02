@@ -114,7 +114,7 @@ public class TestStorageRestore {
     while(it.hasNext()) {
       StorageDirectory sd = it.next();
       if(filesToInvalidate.contains(sd.getRoot())) {
-        LOG.info("causing IO error on " + sd.getRoot());
+        LOG.info("causing IO error on {}", sd.getRoot());
         al.add(sd);
       }
     }
@@ -268,7 +268,7 @@ public class TestStorageRestore {
 
       // it is started with dfs.namenode.name.dir.restore set to true (in SetUp())
       boolean restore = fsi.getStorage().getRestoreFailedStorage();
-      LOG.info("Restore is " + restore);
+      LOG.info("Restore is {}", restore);
       assertEquals(restore, true);
 
       // now run DFSAdmnin command

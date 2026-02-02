@@ -190,7 +190,7 @@ public class TestDelegationTokenRenewer {
       cancelled = true;
       if (t instanceof MyToken) {
         MyToken token = (MyToken) t;
-        LOG.info("Cancel token " + token);
+        LOG.info("Cancel token {}", token);
         token.cancelToken();
       }
    }
@@ -214,7 +214,7 @@ public class TestDelegationTokenRenewer {
     System.out.println("scheme is : " + uri.getScheme());
     conf.setClass("fs." + uri.getScheme() + ".impl", MyFS.class, DistributedFileSystem.class);
     FileSystem.setDefaultUri(conf, uri);
-    LOG.info("filesystem uri = " + FileSystem.getDefaultUri(conf).toString());
+    LOG.info("filesystem uri = {}", FileSystem.getDefaultUri(conf).toString());
   }
   
 
@@ -254,7 +254,7 @@ public class TestDelegationTokenRenewer {
     try {
       dispatcher.close();
     } catch (IOException e) {
-      LOG.debug("Unable to close the dispatcher. " + e);
+      LOG.debug("Unable to close the dispatcher. {}", e);
     }
     delegationTokenRenewer.stop();
 
@@ -359,7 +359,7 @@ public class TestDelegationTokenRenewer {
     @Override 
     public MyToken getDelegationToken(String renewer) throws IOException {
       MyToken result = createTokens(new Text(renewer));
-      LOG.info("Called MYDFS.getdelegationtoken " + result);
+      LOG.info("Called MYDFS.getdelegationtoken {}", result);
       return result;
     }
 
@@ -445,7 +445,7 @@ public class TestDelegationTokenRenewer {
   @Timeout(value = 60)
   public void testDTRenewal () throws Exception {
     MyFS dfs = (MyFS)FileSystem.get(conf);
-    LOG.info("dfs="+(Object)dfs.hashCode() + ";conf="+conf.hashCode());
+    LOG.info("dfs={}", (Object)dfs.hashCode() + ";conf="+conf.hashCode());
     // Test 1. - add three tokens - make sure exactly one get's renewed
     
     // get the delegation tokens
@@ -491,7 +491,7 @@ public class TestDelegationTokenRenewer {
         break;
     }
     
-    LOG.info("dfs=" + dfs.hashCode() + 
+    LOG.info("dfs={}", dfs.hashCode() + 
         ";Counter = " + Renewer.counter + ";t="+  Renewer.lastRenewed);
     assertEquals(numberOfExpectedRenewals, Renewer.counter,
         "renew wasn't called as many times as expected(4):");
@@ -523,7 +523,7 @@ public class TestDelegationTokenRenewer {
     try {
       Thread.sleep(6*1000); // sleep 6 seconds, so it has time to renew
     } catch (InterruptedException e) {}
-    LOG.info("Counter = " + Renewer.counter + ";t="+ Renewer.lastRenewed);
+    LOG.info("Counter = {}", Renewer.counter + ";t="+ Renewer.lastRenewed);
     
     // counter and the token should stil be the old ones
     assertEquals(numberOfExpectedRenewals, Renewer.counter,
@@ -542,7 +542,7 @@ public class TestDelegationTokenRenewer {
   @Timeout(value = 60)
   public void testAppRejectionWithCancelledDelegationToken() throws Exception {
     MyFS dfs = (MyFS)FileSystem.get(conf);
-    LOG.info("dfs="+(Object)dfs.hashCode() + ";conf="+conf.hashCode());
+    LOG.info("dfs={}", (Object)dfs.hashCode() + ";conf="+conf.hashCode());
 
     MyToken token = dfs.getDelegationToken("user1");
     token.cancelToken();
@@ -576,7 +576,7 @@ public class TestDelegationTokenRenewer {
   @Timeout(value = 60)
   public void testAppTokenWithNonRenewer() throws Exception {
     MyFS dfs = (MyFS)FileSystem.get(conf);
-    LOG.info("dfs="+(Object)dfs.hashCode() + ";conf="+conf.hashCode());
+    LOG.info("dfs={}", (Object)dfs.hashCode() + ";conf="+conf.hashCode());
 
     // Test would fail if using non-empty renewer string here
     MyToken token = dfs.getDelegationToken("");
@@ -604,7 +604,7 @@ public class TestDelegationTokenRenewer {
   @Timeout(value = 60)
   public void testDTRenewalWithNoCancel () throws Exception {
     MyFS dfs = (MyFS)FileSystem.get(conf);
-    LOG.info("dfs="+(Object)dfs.hashCode() + ";conf="+conf.hashCode());
+    LOG.info("dfs={}", (Object)dfs.hashCode() + ";conf="+conf.hashCode());
 
     Credentials ts = new Credentials();
     MyToken token1 = dfs.getDelegationToken("user1");
@@ -627,7 +627,7 @@ public class TestDelegationTokenRenewer {
     try {
       Thread.sleep(6*1000); // sleep 6 seconds, so it has time to renew
     } catch (InterruptedException e) {}
-    LOG.info("Counter = " + Renewer.counter + ";t="+ Renewer.lastRenewed);
+    LOG.info("Counter = {}", Renewer.counter + ";t="+ Renewer.lastRenewed);
     
     // counter and the token should still be the old ones
     assertEquals(numberOfExpectedRenewals, Renewer.counter,
@@ -673,7 +673,7 @@ public class TestDelegationTokenRenewer {
     localDtr.start();
 
     MyFS dfs = (MyFS)FileSystem.get(lconf);
-    LOG.info("dfs="+(Object)dfs.hashCode() + ";conf="+lconf.hashCode());
+    LOG.info("dfs={}", (Object)dfs.hashCode() + ";conf="+lconf.hashCode());
 
     Credentials ts = new Credentials();
     MyToken token1 = dfs.getDelegationToken("user1");
@@ -696,7 +696,7 @@ public class TestDelegationTokenRenewer {
     try {
       Thread.sleep(6*1000); // sleep 6 seconds, so it has time to renew
     } catch (InterruptedException e) {}
-    LOG.info("Counter = " + Renewer.counter + ";t="+ Renewer.lastRenewed);
+    LOG.info("Counter = {}", Renewer.counter + ";t="+ Renewer.lastRenewed);
 
     // counter and the token should still be the old ones
     assertEquals(numberOfExpectedRenewals, Renewer.counter,
@@ -749,7 +749,7 @@ public class TestDelegationTokenRenewer {
     localDtr.start();
     
     MyFS dfs = (MyFS)FileSystem.get(lconf);
-    LOG.info("dfs="+(Object)dfs.hashCode() + ";conf="+lconf.hashCode());
+    LOG.info("dfs={}", (Object)dfs.hashCode() + ";conf="+lconf.hashCode());
     
     Credentials ts = new Credentials();
     // get the delegation tokens
@@ -830,7 +830,7 @@ public class TestDelegationTokenRenewer {
     localDtr.start();
     
     MyFS dfs = (MyFS)FileSystem.get(lconf);
-    LOG.info("dfs="+(Object)dfs.hashCode() + ";conf="+lconf.hashCode());
+    LOG.info("dfs={}", (Object)dfs.hashCode() + ";conf="+lconf.hashCode());
 
     Credentials ts = new Credentials();
     // get the delegation tokens

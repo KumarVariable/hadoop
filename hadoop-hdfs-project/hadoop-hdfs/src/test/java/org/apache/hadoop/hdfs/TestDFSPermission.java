@@ -91,8 +91,8 @@ public class TestDFSPermission {
       // Initiate the random number generator and logging the seed
       long seed = Time.now();
       r = new Random(seed);
-      LOG.info("Random number generator uses seed " + seed);
-      LOG.info("NUM_TEST_PERMISSIONS=" + NUM_TEST_PERMISSIONS);
+      LOG.info("Random number generator uses seed {}", seed);
+      LOG.info("NUM_TEST_PERMISSIONS={}", NUM_TEST_PERMISSIONS);
       
       // explicitly turn on permission checking
       conf.setBoolean(DFSConfigKeys.DFS_PERMISSIONS_ENABLED_KEY, true);
@@ -806,10 +806,10 @@ public class TestDFSPermission {
           + Integer.toOctalString(ancestorPermission));
       LOG.info("required parent permission:"
           + Integer.toOctalString(requiredParentPermission));
-      LOG.info("parent permission: " + Integer.toOctalString(parentPermission));
+      LOG.info("parent permission: {}", Integer.toOctalString(parentPermission));
       LOG.info("required permission:"
           + Integer.toOctalString(requiredPermission));
-      LOG.info("permission: " + Integer.toOctalString(permission));
+      LOG.info("permission: {}", Integer.toOctalString(permission));
     }
 
     /* Return true if an AccessControlException is expected */
