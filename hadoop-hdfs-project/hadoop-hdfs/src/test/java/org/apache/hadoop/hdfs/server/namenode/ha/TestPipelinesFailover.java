@@ -254,7 +254,7 @@ public class TestPipelinesFailover {
       AppendTestUtil.write(stm, BLOCK_AND_A_HALF, BLOCK_AND_A_HALF);
       stm.hflush();
 
-      LOG.info("Failing back from NN " + nextActive + " to NN 0");
+      LOG.info("Failing back from NN {}", nextActive + " to NN 0");
       cluster.transitionToStandby(nextActive);
       cluster.transitionToActive(0);
       
@@ -454,7 +454,7 @@ public class TestPipelinesFailover {
       try {
         ShellCommandExecutor sce = new ShellCommandExecutor(scmd);
         sce.execute();
-        LOG.info("'" + scmd_str + "' output:\n" + sce.getOutput());
+        LOG.info("'{}", scmd_str + "' output:\n" + sce.getOutput());
       } catch (IOException e) {
         LOG.warn("Error when running '" + scmd_str + "'", e);
       }
@@ -531,7 +531,7 @@ public class TestPipelinesFailover {
     if (nextActive == activeIndex) {
       nextActive = (nextActive + 1) % NN_COUNT;
     }
-    LOG.info("Failing over to a standby NN:" + nextActive + " from NN " + activeIndex);
+    LOG.info("Failing over to a standby NN:{}", nextActive + " from NN " + activeIndex);
     scenario.run(cluster, activeIndex, nextActive);
     return nextActive;
   }

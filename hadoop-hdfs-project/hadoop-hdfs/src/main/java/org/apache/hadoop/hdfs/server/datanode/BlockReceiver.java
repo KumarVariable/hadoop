@@ -641,7 +641,7 @@ class BlockReceiver implements Closeable {
     
     if (lastPacketInBlock || len == 0) {
       if(LOG.isDebugEnabled()) {
-        LOG.debug("Receiving an empty packet or the end of the block " + block);
+        LOG.debug("Receiving an empty packet or the end of the block {}", block);
       }
       // sync block if requested
       if (syncBlock) {
@@ -1046,7 +1046,7 @@ class BlockReceiver implements Closeable {
       if (datanode.isRestarting()) {
         // Do not throw if shutting down for restart. Otherwise, it will cause
         // premature termination of responder.
-        LOG.info("Shutting down for restart (" + block + ").");
+        LOG.info("Shutting down for restart ({}", block + ").");
       } else {
         LOG.info("Exception for " + block, ioe);
         throw ioe;
@@ -1219,7 +1219,7 @@ class BlockReceiver implements Closeable {
         diskChecksum.getChecksumType(), diskChecksum.getBytesPerChecksum());
     partialCrc.update(buf, 0, sizePartialChunk);
     if (LOG.isDebugEnabled()) {
-      LOG.debug("Read in partial CRC chunk from disk for " + block);
+      LOG.debug("Read in partial CRC chunk from disk for {}", block);
     }
 
     // paranoia! verify that the pre-computed crc matches what we
@@ -1343,7 +1343,7 @@ class BlockReceiver implements Closeable {
         sending = true;
       }
 
-      LOG.info("Sending an out of band ack of type " + ackStatus);
+      LOG.info("Sending an out of band ack of type {}", ackStatus);
       try {
         sendAckUpstreamUnprotected(null, PipelineAck.UNKOWN_SEQNO, 0L, 0L,
             PipelineAck.combineHeader(datanode.getECN(), ackStatus,
@@ -1426,7 +1426,7 @@ class BlockReceiver implements Closeable {
               // Process an OOB ACK.
               Status oobStatus = ack.getOOBStatus();
               if (oobStatus != null) {
-                LOG.info("Relaying an out of band ack of type " + oobStatus);
+                LOG.info("Relaying an out of band ack of type {}", oobStatus);
                 sendAckUpstream(ack, PipelineAck.UNKOWN_SEQNO, 0L, 0L,
                     PipelineAck.combineHeader(datanode.getECN(),
                       Status.SUCCESS,
@@ -1579,7 +1579,7 @@ class BlockReceiver implements Closeable {
             "HDFS_WRITE", clientname, offset, dnR.getDatanodeUuid(),
             block, endTime - startTime));
       } else {
-        LOG.info("Received " + block + " on volume "  + replicaInfo.getVolume()
+        LOG.info("Received {}", block + " on volume "  + replicaInfo.getVolume()
             + " size " + block.getNumBytes() + " from " + inAddr);
       }
     }

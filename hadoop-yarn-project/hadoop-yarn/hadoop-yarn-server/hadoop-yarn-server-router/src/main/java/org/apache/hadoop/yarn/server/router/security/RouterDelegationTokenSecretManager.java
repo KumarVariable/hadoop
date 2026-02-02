@@ -345,7 +345,7 @@ public class RouterDelegationTokenSecretManager
         byte[] tokenBytes = Base64.getUrlDecoder().decode(tokenStr);
         tokenInfo = RouterDelegationTokenSupport.decodeDelegationTokenInformation(tokenBytes);
       } catch (Exception e) {
-        LOG.error("Error retrieving tokenInfo [" + ident.getSequenceNumber()
+        LOG.error("Error retrieving tokenInfo [{}", ident.getSequenceNumber()
             + "] from StateStore.", e);
         throw new YarnRuntimeException(e);
       }

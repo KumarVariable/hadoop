@@ -662,7 +662,7 @@ public abstract class LogAggregationFileController {
               }
             });
           } catch (Exception e) {
-            LOG.error("Failed to delete " + remove.getPath(), e);
+            LOG.error("Failed to delete {}", remove.getPath(), e);
           }
         }
       }

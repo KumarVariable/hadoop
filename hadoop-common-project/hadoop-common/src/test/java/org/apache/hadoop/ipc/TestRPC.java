@@ -574,7 +574,7 @@ public class TestRPC extends TestRpcBase {
         proxy.error(null, newEmptyRequest());
       } catch (ServiceException e) {
         if(LOG.isDebugEnabled()) {
-          LOG.debug("Caught " + e);
+          LOG.debug("Caught {}", e);
         }
         caught = true;
       }
@@ -805,7 +805,7 @@ public class TestRPC extends TestRpcBase {
     } catch (ServiceException e) {
       assertTrue(e.getCause() instanceof RemoteException);
       RemoteException re = (RemoteException) e.getCause();
-      LOG.info("LOGGING MESSAGE: " + re.getLocalizedMessage());
+      LOG.info("LOGGING MESSAGE: {}", re.getLocalizedMessage());
       assertEquals(RpcErrorCodeProto.FATAL_UNAUTHORIZED, re.getErrorCode(),
           "RPC error code should be UNAUTHORIZED");
       assertTrue(re.unwrapRemoteException() instanceof AccessControlException);
@@ -827,7 +827,7 @@ public class TestRPC extends TestRpcBase {
       proxy.echo(null, newEchoRequest(""));
     } catch (ServiceException e) {
       RemoteException re = (RemoteException) e.getCause();
-      LOG.info("LOGGING MESSAGE: " + re.getLocalizedMessage());
+      LOG.info("LOGGING MESSAGE: {}", re.getLocalizedMessage());
       assertEquals(RpcErrorCodeProto.FATAL_UNAUTHORIZED, re.getErrorCode(),
           "RPC error code should be UNAUTHORIZED");
       assertTrue(re.unwrapRemoteException() instanceof AccessControlException);

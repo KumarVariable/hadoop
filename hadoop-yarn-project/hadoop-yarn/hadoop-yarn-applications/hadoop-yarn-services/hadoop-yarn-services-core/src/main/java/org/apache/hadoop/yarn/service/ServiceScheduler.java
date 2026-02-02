@@ -217,7 +217,7 @@ public class ServiceScheduler extends CompositeService {
       // for acl validations.
       String username = new HadoopKerberosName(context.principal.trim())
           .getServiceName();
-      LOG.info("Set registry user accounts: sasl:" + username);
+      LOG.info("Set registry user accounts: sasl:{}", username);
       conf.set(KEY_REGISTRY_USER_ACCOUNTS, "sasl:" + username);
       registryClient = RegistryOperationsFactory
           .createKerberosInstance(conf,

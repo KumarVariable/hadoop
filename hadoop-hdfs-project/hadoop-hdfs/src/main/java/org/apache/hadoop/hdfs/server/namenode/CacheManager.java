@@ -734,7 +734,7 @@ public class CacheManager {
       LOG.warn("removeDirective of " + id + " failed: ", e);
       throw e;
     }
-    LOG.info("removeDirective of " + id + " successful.");
+    LOG.info("removeDirective of {}", id + " successful.");
   }
 
   public BatchedListEntries<CacheDirectiveEntry> 
@@ -937,7 +937,7 @@ public class CacheManager {
       LOG.info("removeCachePool of " + poolName + " failed: ", e);
       throw e;
     }
-    LOG.info("removeCachePool of " + poolName + " successful.");
+    LOG.info("removeCachePool of {}", poolName + " successful.");
   }
 
   public BatchedListEntries<CachePoolEntry>

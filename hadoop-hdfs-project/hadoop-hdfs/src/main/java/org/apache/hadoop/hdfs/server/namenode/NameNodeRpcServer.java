@@ -450,12 +450,12 @@ public class NameNodeRpcServer implements NamenodeProtocols {
     if (bindHost == null) {
       bindHost = rpcAddr.getHostName();
     }
-    LOG.info("RPC server is binding to " + bindHost + ":" + rpcAddr.getPort());
+    LOG.info("RPC server is binding to {}", bindHost + ":" + rpcAddr.getPort());
 
     boolean enableStateContext = conf.getBoolean(
         DFS_NAMENODE_STATE_CONTEXT_ENABLED_KEY,
         DFS_NAMENODE_STATE_CONTEXT_ENABLED_DEFAULT);
-    LOG.info("Enable NameNode state context:" + enableStateContext);
+    LOG.info("Enable NameNode state context:{}", enableStateContext);
 
     GlobalStateIdContext stateIdContext = null;
     if (enableStateContext) {
@@ -685,7 +685,7 @@ public class NameNodeRpcServer implements NamenodeProtocols {
     namesystem.checkOperation(OperationCategory.UNCHECKED);
     namesystem.checkSuperuserPrivilege(operationName);
     verifyRequest(registration);
-    LOG.info("Error report from " + registration + ": " + msg);
+    LOG.info("Error report from {}", registration + ": " + msg);
     if (errorCode == FATAL) {
       namesystem.releaseBackupNode(registration);
     }
@@ -1420,7 +1420,7 @@ public class NameNodeRpcServer implements NamenodeProtocols {
   @Override // ClientProtocol
   public RollingUpgradeInfo rollingUpgrade(RollingUpgradeAction action) throws IOException {
     checkNNStartup();
-    LOG.info("rollingUpgrade " + action);
+    LOG.info("rollingUpgrade {}", action);
     switch(action) {
     case QUERY:
       return namesystem.queryRollingUpgrade();
@@ -1733,18 +1733,18 @@ public class NameNodeRpcServer implements NamenodeProtocols {
        (nodeReg == null) ? "Unknown DataNode" : nodeReg.toString();
 
     if (errorCode == DatanodeProtocol.NOTIFY) {
-      LOG.info("Error report from " + dnName + ": " + msg);
+      LOG.info("Error report from {}", dnName + ": " + msg);
       return;
     }
     verifyRequest(nodeReg);
 
     if (errorCode == DatanodeProtocol.DISK_ERROR) {
-      LOG.warn("Disk error on " + dnName + ": " + msg);
+      LOG.warn("Disk error on {}", dnName + ": " + msg);
     } else if (errorCode == DatanodeProtocol.FATAL_DISK_ERROR) {
-      LOG.warn("Fatal disk error on " + dnName + ": " + msg);
+      LOG.warn("Fatal disk error on {}", dnName + ": " + msg);
       namesystem.getBlockManager().getDatanodeManager().removeDatanode(nodeReg);            
     } else {
-      LOG.info("Error report from " + dnName + ": " + msg);
+      LOG.info("Error report from {}", dnName + ": " + msg);
     }
   }
     

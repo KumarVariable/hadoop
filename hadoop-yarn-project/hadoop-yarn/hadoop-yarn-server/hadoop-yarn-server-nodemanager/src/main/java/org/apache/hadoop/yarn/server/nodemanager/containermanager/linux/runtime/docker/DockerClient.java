@@ -124,7 +124,7 @@ public final class DockerClient {
         return dockerCommandFile.toString();
       }
     } catch (IOException e) {
-      LOG.warn("Unable to write docker command to " + cmdDir);
+      LOG.warn("Unable to write docker command to {}", cmdDir);
       throw new ContainerExecutionException(e);
     }
   }

@@ -225,7 +225,7 @@ public class NodeManager implements ContainerManagementProtocol {
   }
 
   synchronized public void checkResourceUsage() {
-    LOG.info("Checking resource usage for " + containerManagerAddress);
+    LOG.info("Checking resource usage for {}", containerManagerAddress);
     assertEquals(available.getMemorySize(),
         resourceManager.getResourceScheduler().getNodeReport(
             this.nodeId).getAvailableResource().getMemorySize());

@@ -678,7 +678,7 @@ public class WebAppProxyServlet extends HttpServlet {
           + "has been resolved, you will likely need to delete the "
           + "misbehaving application, " + id);
       String redirect = StringHelper.pjoin(failurePageUrlBase, id);
-      LOG.error("REDIRECT: sending redirect to " + redirect);
+      LOG.error("REDIRECT: sending redirect to {}", redirect);
       ProxyUtils.sendRedirect(req, resp, redirect);
     }
 

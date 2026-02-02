@@ -54,7 +54,7 @@ public class FakeCsiDriver {
         .addService(new FakeCsiIdentityService())
         .build();
     server.start();
-    LOG.info("Server started, listening on " + socketAddress);
+    LOG.info("Server started, listening on {}", socketAddress);
   }
 
   public void stop() {

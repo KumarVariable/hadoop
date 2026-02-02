@@ -237,7 +237,7 @@ public class GpuDiscoverer extends Configured {
         }
       }
     }
-    LOG.info("Allowed GPU devices:" + gpuDevices);
+    LOG.info("Allowed GPU devices:{}", gpuDevices);
 
     return gpuDevices;
   }
@@ -260,7 +260,7 @@ public class GpuDiscoverer extends Configured {
       try {
         LOG.info("Trying to discover GPU information ...");
         GpuDeviceInformation info = getGpuDeviceInformation();
-        LOG.info("Discovered GPU information: " + info.toString());
+        LOG.info("Discovered GPU information: {}", info.toString());
       } catch (YarnException e) {
         String msg =
                 "Failed to discover GPU information from system, exception message:"

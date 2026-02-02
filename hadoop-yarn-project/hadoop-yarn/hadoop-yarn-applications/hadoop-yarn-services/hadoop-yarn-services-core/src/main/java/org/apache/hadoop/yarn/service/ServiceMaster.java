@@ -119,7 +119,7 @@ public class ServiceMaster extends CompositeService {
     ContainerId amContainerId = getAMContainerId();
 
     ApplicationAttemptId attemptId = amContainerId.getApplicationAttemptId();
-    LOG.info("Service AppAttemptId: " + attemptId);
+    LOG.info("Service AppAttemptId: {}", attemptId);
     context.attemptId = attemptId;
 
     // configure AM to wait forever for RM
@@ -180,7 +180,7 @@ public class ServiceMaster extends CompositeService {
     // read the localized keytab specified by user
     File keytab = new File(String.format(KEYTAB_LOCATION, getServiceName()));
     if (!keytab.exists()) {
-      LOG.info("No keytab localized at " + keytab);
+      LOG.info("No keytab localized at {}", keytab);
       // Check if there exists a pre-installed keytab at host
       String preInstalledKeytab = context.service == null ? this.serviceKeytab
           : context.service.getKerberosPrincipal().getKeytab();
@@ -194,7 +194,7 @@ public class ServiceMaster extends CompositeService {
       }
     }
     if (!keytab.exists()) {
-      LOG.info("No keytab exists: " + keytab);
+      LOG.info("No keytab exists: {}", keytab);
       return;
     }
     String principal = context.service == null ? this.servicePrincipalName

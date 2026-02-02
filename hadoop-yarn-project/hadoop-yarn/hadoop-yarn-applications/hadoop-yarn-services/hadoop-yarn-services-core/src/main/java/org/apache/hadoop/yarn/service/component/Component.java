@@ -352,7 +352,7 @@ public class Component implements EventHandler<ComponentEvent> {
       }
       if (component.getState() == INIT) {
         // This happens on init
-        LOG.info("[INIT COMPONENT " + component.getName() + "]: " + event
+        LOG.info("[INIT COMPONENT {}", component.getName() + "]: " + event
             .getDesired() + " instances.");
         component.requestContainers(component.pendingInstances.size());
         return checkIfStable(component);
@@ -362,7 +362,7 @@ public class Component implements EventHandler<ComponentEvent> {
       component.getComponentSpec().setNumberOfContainers(event.getDesired());
       if (delta > 0) {
         // Scale up
-        LOG.info("[FLEX UP COMPONENT " + component.getName() + "]: scaling up from "
+        LOG.info("[FLEX UP COMPONENT {}", component.getName() + "]: scaling up from "
                 + before + " to " + event.getDesired());
         component.requestContainers(delta);
         component.createNumCompInstances(delta);
@@ -373,7 +373,7 @@ public class Component implements EventHandler<ComponentEvent> {
       } else if (delta < 0) {
         delta = 0 - delta;
         // scale down
-        LOG.info("[FLEX DOWN COMPONENT " + component.getName()
+        LOG.info("[FLEX DOWN COMPONENT {}", component.getName()
             + "]: scaling down from " + before + " to " + event.getDesired());
         List<ComponentInstance> list =
             new ArrayList<>(component.getAllComponentInstances());
@@ -394,7 +394,7 @@ public class Component implements EventHandler<ComponentEvent> {
             == org.apache.hadoop.yarn.service.api.records.ComponentState.STABLE
                 ? STABLE : FLEXING;
       } else {
-        LOG.info("[FLEX COMPONENT " + component.getName() + "]: already has " +
+        LOG.info("[FLEX COMPONENT {}", component.getName() + "]: already has " +
             event.getDesired() + " instances, ignoring");
         return STABLE;
       }

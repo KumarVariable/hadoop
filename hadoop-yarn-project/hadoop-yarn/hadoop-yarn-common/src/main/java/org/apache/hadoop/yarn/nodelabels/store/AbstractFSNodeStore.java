@@ -93,7 +93,7 @@ public abstract class AbstractFSNodeStore<M> {
         }
       }
     }
-    LOG.info("Created store directory :" + fsWorkingPath);
+    LOG.info("Created store directory :{}", fsWorkingPath);
   }
 
   /**
@@ -208,8 +208,8 @@ public abstract class AbstractFSNodeStore<M> {
     editlogOs = fs.create(editLogPath, true);
     editlogOs.close();
     checkAvailability(editLogPath);
-    LOG.info("Finished write mirror at:" + mirrorPath.toString());
-    LOG.info("Finished create editlog file at:" + editLogPath.toString());
+    LOG.info("Finished write mirror at:{}", mirrorPath.toString());
+    LOG.info("Finished create editlog file at:{}", editLogPath.toString());
   }
 
   /**

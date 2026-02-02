@@ -453,7 +453,7 @@ public class DFSStripedOutputStream extends DFSOutputStream
     for (short i = 0; i < numAllBlocks; i++) {
       final StripedDataStreamer oldStreamer = getStripedDataStreamer(i);
       if (!oldStreamer.isHealthy()) {
-        LOG.info("replacing previously failed streamer " + oldStreamer);
+        LOG.info("replacing previously failed streamer {}", oldStreamer);
         StripedDataStreamer streamer = new StripedDataStreamer(oldStreamer.stat,
             dfsClient, src, oldStreamer.progress,
             oldStreamer.checksum4WriteBlock, cachingStrategy, byteArrayManager,
@@ -792,7 +792,7 @@ public class DFSStripedOutputStream extends DFSOutputStream
       for (StripedDataStreamer streamer : healthyStreamers) {
         if (!coordinator.updateStreamerMap.containsKey(streamer)) {
           // close the streamer if it is too slow to create new connection
-          LOG.info("close the slow stream " + streamer);
+          LOG.info("close the slow stream {}", streamer);
           streamer.setStreamerAsClosed();
           failed.add(streamer);
         }

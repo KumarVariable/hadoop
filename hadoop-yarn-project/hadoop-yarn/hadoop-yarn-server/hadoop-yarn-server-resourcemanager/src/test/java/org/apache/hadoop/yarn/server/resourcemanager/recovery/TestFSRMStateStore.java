@@ -300,7 +300,7 @@ public class TestFSRMStateStore extends RMStateStoreTestBase {
       FileStatus stat = fs.getFileStatus(p);
       if (!stat.isDirectory()) {
         try {
-          LOG.warn("\n\n ##Testing path [" + p + "]\n\n");
+          LOG.warn("\n\n ##Testing path [{}", p + "]\n\n");
           fs.open(p);
           fail("Super user should not be able to read ["+
               UserGroupInformation.getCurrentUser() + "] [" + p.getName() + "]");

@@ -580,7 +580,7 @@ public class SchedulerApplicationAttempt implements SchedulableEntity {
     reservedContainers.put(node.getNodeID(), rmContainer);
 
     if (LOG.isDebugEnabled()) {
-      LOG.debug("Application attempt " + getApplicationAttemptId()
+      LOG.debug("Application attempt {}", getApplicationAttemptId()
           + " reserved container " + rmContainer + " on node " + node
           + ". This attempt currently has " + reservedContainers.size()
           + " reserved containers at priority " + schedulerKey.getPriority()
@@ -682,7 +682,7 @@ public class SchedulerApplicationAttempt implements SchedulableEntity {
           AppPlacementAllocator ap = getAppPlacementAllocator(schedulerKey);
           if (ap != null &&
               ap.getOutstandingAsksCount(ResourceRequest.ANY) > 0) {
-            LOG.debug("showRequests:" + " application=" + getApplicationId()
+            LOG.debug("showRequests:{}", " application=" + getApplicationId()
                 + " headRoom=" + getHeadroom() + " currentConsumption="
                 + attemptResourceUsage.getUsed().getMemorySize());
             ap.showRequests();
@@ -1248,7 +1248,7 @@ public class SchedulerApplicationAttempt implements SchedulableEntity {
       if (rmContainer.getState().equals(RMContainerState.COMPLETED)) {
         return false;
       }
-      LOG.info("SchedulerAttempt " + getApplicationAttemptId()
+      LOG.info("SchedulerAttempt {}", getApplicationAttemptId()
           + " is recovering container " + rmContainer.getContainerId());
       addRMContainer(rmContainer.getContainerId(), rmContainer);
       if (rmContainer.getExecutionType() == ExecutionType.GUARANTEED) {

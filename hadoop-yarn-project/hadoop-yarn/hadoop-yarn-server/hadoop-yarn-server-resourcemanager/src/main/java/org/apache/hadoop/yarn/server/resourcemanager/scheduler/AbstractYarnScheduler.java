@@ -395,7 +395,7 @@ public abstract class AbstractYarnScheduler
       SchedulerApplicationAttempt application =
           getCurrentAttemptForContainer(containerId);
       if (application == null) {
-        LOG.info("Unknown application " + containerId.getApplicationAttemptId()
+        LOG.info("Unknown application {}", containerId.getApplicationAttemptId()
             .getApplicationId() + " launched container " + containerId
             + " on node: " + node);
         this.rmContext.getDispatcher().getEventHandler().handle(
@@ -419,7 +419,7 @@ public abstract class AbstractYarnScheduler
     SchedulerApplicationAttempt application = getCurrentAttemptForContainer(
         containerId);
     if (application == null) {
-      LOG.info("Unknown application " + containerId.getApplicationAttemptId()
+      LOG.info("Unknown application {}", containerId.getApplicationAttemptId()
           .getApplicationId() + " increased container " + containerId
           + " on node: " + node);
       this.rmContext.getDispatcher().getEventHandler().handle(
@@ -556,7 +556,7 @@ public abstract class AbstractYarnScheduler
           continue;
         }
 
-        LOG.info("Recovering container " + container);
+        LOG.info("Recovering container {}", container);
         SchedulerApplicationAttempt schedulerAttempt =
             schedulerApp.getCurrentAppAttempt();
 
@@ -829,7 +829,7 @@ public abstract class AbstractYarnScheduler
       ContainerStatus containerStatus, RMContainerEventType event) {
 
     if (rmContainer == null) {
-      LOG.info("Container " + containerStatus.getContainerId()
+      LOG.info("Container {}", containerStatus.getContainerId()
           + " completed with event " + event
           + ", but corresponding RMContainer doesn't exist.");
       return;
@@ -980,7 +980,7 @@ public abstract class AbstractYarnScheduler
     try {
       SchedulerNode node = getSchedulerNode(nm.getNodeID());
       if (node == null) {
-        LOG.info("Node: " + nm.getNodeID() + " has already been taken out of " +
+        LOG.info("Node: {}", nm.getNodeID() + " has already been taken out of " +
             "scheduling. Skip updating its resource");
         return;
       }
@@ -1006,7 +1006,7 @@ public abstract class AbstractYarnScheduler
         nodeTracker.addNode((N) node);
       } else{
         // Log resource change
-        LOG.warn("Update resource on node: " + node.getNodeName()
+        LOG.warn("Update resource on node: {}", node.getNodeName()
             + " with the same resource: " + newResource);
       }
     } finally {
@@ -1228,7 +1228,7 @@ public abstract class AbstractYarnScheduler
             gson.fromJson(strExposedPorts,
             new TypeToken<Map<String, List<Map<String, String>>>>()
                 {}.getType());
-        LOG.info("update exist container " + containerId.getContainerId()
+        LOG.info("update exist container {}", containerId.getContainerId()
             + ", strExposedPorts = " + strExposedPorts);
         rmContainer.setExposedPorts(exposedPorts);
       }
@@ -1468,7 +1468,7 @@ public abstract class AbstractYarnScheduler
     List<UpdateContainerRequest> promotionRequests =
         updates.getPromotionRequests();
     if (promotionRequests != null && !promotionRequests.isEmpty()) {
-      LOG.info("Promotion Update requests : " + promotionRequests);
+      LOG.info("Promotion Update requests : {}", promotionRequests);
       // Promotion is technically an increase request from
       // 0 resources to target resources.
       handleIncreaseRequests(appAttempt, promotionRequests);
@@ -1476,13 +1476,13 @@ public abstract class AbstractYarnScheduler
     List<UpdateContainerRequest> increaseRequests =
         updates.getIncreaseRequests();
     if (increaseRequests != null && !increaseRequests.isEmpty()) {
-      LOG.info("Resource increase requests : " + increaseRequests);
+      LOG.info("Resource increase requests : {}", increaseRequests);
       handleIncreaseRequests(appAttempt, increaseRequests);
     }
     List<UpdateContainerRequest> demotionRequests =
         updates.getDemotionRequests();
     if (demotionRequests != null && !demotionRequests.isEmpty()) {
-      LOG.info("Demotion Update requests : " + demotionRequests);
+      LOG.info("Demotion Update requests : {}", demotionRequests);
       // Demotion is technically a decrease request from initial
       // to 0 resources
       handleDecreaseRequests(appAttempt, demotionRequests);
@@ -1490,7 +1490,7 @@ public abstract class AbstractYarnScheduler
     List<UpdateContainerRequest> decreaseRequests =
         updates.getDecreaseRequests();
     if (decreaseRequests != null && !decreaseRequests.isEmpty()) {
-      LOG.info("Resource decrease requests : " + decreaseRequests);
+      LOG.info("Resource decrease requests : {}", decreaseRequests);
       handleDecreaseRequests(appAttempt, decreaseRequests);
     }
   }
@@ -1631,7 +1631,7 @@ public abstract class AbstractYarnScheduler
 
     if (Resources.fitsIn(rmContainer.getLastConfirmedResource(),
         rmContainer.getContainer().getResource())) {
-      LOG.info("Roll back resource for container " + containerId);
+      LOG.info("Roll back resource for container {}", containerId);
       handleDecreaseRequests(app, Arrays.asList(
           UpdateContainerRequest.newInstance(
               rmContainer.getContainer().getVersion(),
@@ -1663,7 +1663,7 @@ public abstract class AbstractYarnScheduler
    */
   public Resource getMinimumAllocation() {
     Resource ret = ResourceUtils.getResourceTypesMinimumAllocation();
-    LOG.info("Minimum allocation = " + ret);
+    LOG.info("Minimum allocation = {}", ret);
     return ret;
   }
 
@@ -1675,7 +1675,7 @@ public abstract class AbstractYarnScheduler
 
   public Resource getMaximumAllocation() {
     Resource ret = ResourceUtils.getResourceTypesMaximumAllocation();
-    LOG.info("Maximum allocation = " + ret);
+    LOG.info("Maximum allocation = {}", ret);
     return ret;
   }
 

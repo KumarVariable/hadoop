@@ -443,7 +443,7 @@ public class TestStandbyInProgressTail {
       File editDir = new File(editDirRoot, "current");
       GenericTestUtils.assertExists(editDir);
       if (files.length == 0) {
-        LOG.info("Checking no edit files exist in " + editDir);
+        LOG.info("Checking no edit files exist in {}", editDir);
       } else {
         LOG.info("Checking for following edit files in " + editDir
                 + ": " + Joiner.on(",").join(files));

@@ -168,7 +168,7 @@ public class TestFsck {
     GenericTestUtils.setLogLevel(
         FSPermissionChecker.LOG, org.slf4j.event.Level.TRACE);
     int errCode = ToolRunner.run(new DFSck(conf, out), path);
-    LOG.info("OUTPUT = " + bStream.toString());
+    LOG.info("OUTPUT = {}", bStream.toString());
     if (checkErrorCode) {
       assertEquals(expectedErrCode, errCode);
     }
@@ -418,7 +418,7 @@ public class TestFsck {
 
     // Copy the non-corrupt blocks of corruptFileName to lost+found.
     outStr = runFsck(conf, 1, false, "/", "-move");
-    LOG.info("WATERMELON: outStr = " + outStr);
+    LOG.info("WATERMELON: outStr = {}", outStr);
     assertTrue(outStr.contains(NamenodeFsck.CORRUPT_STATUS));
 
     // Make sure that we properly copied the block files from the DataNodes
@@ -501,7 +501,7 @@ public class TestFsck {
                 new FileOutputStream(blockFile, false);
             blockFileStream.write("corrupt".getBytes());
             blockFileStream.close();
-            LOG.info("Corrupted block file " + blockFile);
+            LOG.info("Corrupted block file {}", blockFile);
           }
         }
       }
@@ -978,7 +978,7 @@ public class TestFsck {
             return true;
           }
         } catch (Exception e) {
-          LOG.warn("Unexpected exception: " + e);
+          LOG.warn("Unexpected exception: {}", e);
           return false;
         }
         return false;
@@ -1033,7 +1033,7 @@ public class TestFsck {
             return true;
           }
         } catch (Exception e) {
-          LOG.warn("Unexpected exception: " + e);
+          LOG.warn("Unexpected exception: {}", e);
           return false;
         }
         return false;
@@ -1624,7 +1624,7 @@ public class TestFsck {
             return true;
           }
         } catch (Exception e) {
-          LOG.warn("Unexpected exception: " + e);
+          LOG.warn("Unexpected exception: {}", e);
           return false;
         }
         return false;
@@ -1650,7 +1650,7 @@ public class TestFsck {
             return true;
           }
         } catch (Exception e) {
-          LOG.warn("Unexpected exception: " + e);
+          LOG.warn("Unexpected exception: {}", e);
           return false;
         }
         return false;
@@ -1734,7 +1734,7 @@ public class TestFsck {
               return true;
             }
           } catch (Exception e) {
-            LOG.warn("Unexpected exception: " + e);
+            LOG.warn("Unexpected exception: {}", e);
             return false;
           }
           return false;
@@ -2066,7 +2066,7 @@ public class TestFsck {
             return true;
           }
         } catch (Exception e) {
-          LOG.warn("Unexpected exception: " + e);
+          LOG.warn("Unexpected exception: {}", e);
           return false;
         }
         return false;
@@ -2091,7 +2091,7 @@ public class TestFsck {
             return true;
           }
         } catch (Exception e) {
-          LOG.warn("Unexpected exception: " + e);
+          LOG.warn("Unexpected exception: {}", e);
           return false;
         }
         return false;
@@ -2290,7 +2290,7 @@ public class TestFsck {
         .setNumFiles(1).build();
     util.createFiles(dfs, srcDir, (short) replication);
     final String[] fileNames = util.getFileNames(srcDir);
-    LOG.info("Created files: " + Arrays.toString(fileNames));
+    LOG.info("Created files: {}", Arrays.toString(fileNames));
 
     // Run fsck here. The output is automatically logged for easier debugging
     String outStr = runFsck(conf, 0, true, "/", "-files", "-blocks");
@@ -2344,7 +2344,7 @@ public class TestFsck {
     while (iter.hasNext()) {
       retVal.add(iter.next());
     }
-    LOG.info("Items in lost+found: " + retVal);
+    LOG.info("Items in lost+found: {}", retVal);
 
     // Expect all good blocks moved, only corrupted block skipped.
     long totalLength = 0;

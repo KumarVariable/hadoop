@@ -171,7 +171,7 @@ public class SnapshotTestHelper {
     }
 
     void deleteSnapshot(String snapshotName) throws Exception {
-      LOG.info("Before delete snapshot " + snapshotName);
+      LOG.info("Before delete snapshot {}", snapshotName);
       hdfs.deleteSnapshot(snapshotDir, snapshotName);
     }
 
@@ -332,7 +332,7 @@ public class SnapshotTestHelper {
    */
   public static Path createSnapshot(DistributedFileSystem hdfs,
       Path snapshotRoot, String snapshotName) throws Exception {
-    LOG.info("createSnapshot " + snapshotName + " for " + snapshotRoot);
+    LOG.info("createSnapshot {}", snapshotName + " for " + snapshotRoot);
     assertTrue(hdfs.exists(snapshotRoot));
     hdfs.allowSnapshot(snapshotRoot);
     hdfs.createSnapshot(snapshotRoot, snapshotName);

@@ -1151,7 +1151,7 @@ public final class HttpServer2 implements FilterContainer {
     for (int i = 0; i < servletMappings.length; i++) {
       if (servletMappings[i].containsPathSpec(pathSpec)) {
         if (LOG.isDebugEnabled()) {
-          LOG.debug("Found existing " + servletMappings[i].getServletName() +
+          LOG.debug("Found existing {}", servletMappings[i].getServletName() +
               " servlet at path " + pathSpec + "; will replace mapping" +
               " with " + holder.getName() + " servlet");
         }
@@ -1190,7 +1190,7 @@ public final class HttpServer2 implements FilterContainer {
     for (int i = 0; i < servletMappings.length; i++) {
       if (servletMappings[i].containsPathSpec(pathSpec)) {
         if (LOG.isDebugEnabled()) {
-          LOG.debug("Found existing " + servletMappings[i].getServletName() +
+          LOG.debug("Found existing {}", servletMappings[i].getServletName() +
               " servlet at path " + pathSpec + "; will replace mapping" +
               " with " + sh.getName() + " servlet");
         }
@@ -1259,7 +1259,7 @@ public final class HttpServer2 implements FilterContainer {
     for (ServletContextHandler ctx : defaultContexts.keySet()) {
       defineFilter(ctx, filterHolder, fmap);
     }
-    LOG.info("Added global filter '" + name + "' (class=" + classname + ")");
+    LOG.info("Added global filter '{}", name + "' (class=" + classname + ")");
   }
 
   /**
@@ -1506,7 +1506,7 @@ public final class HttpServer2 implements FilterContainer {
     // failed to open w/o issuing a close first, even if the port is changed
     listener.close();
     listener.open();
-    LOG.info("Jetty bound to port " + listener.getLocalPort());
+    LOG.info("Jetty bound to port {}", listener.getLocalPort());
   }
 
   /**

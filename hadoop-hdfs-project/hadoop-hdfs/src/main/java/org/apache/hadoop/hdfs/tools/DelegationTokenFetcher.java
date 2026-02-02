@@ -172,7 +172,7 @@ public class DelegationTokenFetcher {
       if (token.isManaged()) {
         token.cancel(conf);
         if (LOG.isDebugEnabled()) {
-          LOG.debug("Cancelled token for " + token.getService());
+          LOG.debug("Cancelled token for {}", token.getService());
         }
       }
     }
@@ -185,7 +185,7 @@ public class DelegationTokenFetcher {
       if (token.isManaged()) {
         long result = token.renew(conf);
         if (LOG.isDebugEnabled()) {
-          LOG.debug("Renewed token for " + token.getService() + " until: " +
+          LOG.debug("Renewed token for {}", token.getService() + " until: " +
                   new Date(result));
         }
       }
@@ -205,7 +205,7 @@ public class DelegationTokenFetcher {
           Credentials.SerializedFormat.WRITABLE);
 
       if (LOG.isDebugEnabled()) {
-        LOG.debug("Fetched token " + fs.getUri() + " for " +
+        LOG.debug("Fetched token {}", fs.getUri() + " for " +
             token.getService() + " into " + tokenFile);
       }
     } else {

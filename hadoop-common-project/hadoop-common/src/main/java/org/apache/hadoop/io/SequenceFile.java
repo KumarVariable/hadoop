@@ -2386,7 +2386,7 @@ public class SequenceFile {
         val.readFields(valIn);
         
         if (valIn.read() > 0) {
-          LOG.info("available bytes: " + valIn.available());
+          LOG.info("available bytes: {}", valIn.available());
           throw new IOException(val+" read "+(valBuffer.getPosition()-keyLength)
                                 + " bytes, should read " +
                                 (valBuffer.getLength()-keyLength));
@@ -2425,7 +2425,7 @@ public class SequenceFile {
         val = deserializeValue(val);
         
         if (valIn.read() > 0) {
-          LOG.info("available bytes: " + valIn.available());
+          LOG.info("available bytes: {}", valIn.available());
           throw new IOException(val+" read "+(valBuffer.getPosition()-keyLength)
                                 + " bytes, should read " +
                                 (valBuffer.getLength()-keyLength));
@@ -3163,7 +3163,7 @@ public class SequenceFile {
 
           // buffer is full -- sort & flush it
           if(LOG.isDebugEnabled()) {
-            LOG.debug("flushing segment " + segments);
+            LOG.debug("flushing segment {}", segments);
           }
           rawBuffer = rawKeys.getData();
           sort(count);
@@ -3695,7 +3695,7 @@ public class SequenceFile {
                                                 tmpFilename.toString(),
                                                 approxOutputSize, conf);
             if(LOG.isDebugEnabled()) { 
-              LOG.debug("writing intermediate results to " + outputFile);
+              LOG.debug("writing intermediate results to {}", outputFile);
             }
             Writer writer = cloneFileAttributes(
                                                 fs.makeQualified(segmentsToMerge.get(0).segmentPathName), 

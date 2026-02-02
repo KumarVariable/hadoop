@@ -311,7 +311,7 @@ public class HostsFileReader {
   }
 
   public void setIncludesFile(String includesFile) {
-    LOG.info("Setting the includes file to " + includesFile);
+    LOG.info("Setting the includes file to {}", includesFile);
     HostDetails oldDetails = current.get();
     HostDetails newDetails = new HostDetails(includesFile, oldDetails.includes,
         oldDetails.excludesFile, oldDetails.excludes);
@@ -319,7 +319,7 @@ public class HostsFileReader {
   }
   
   public void setExcludesFile(String excludesFile) {
-    LOG.info("Setting the excludes file to " + excludesFile);
+    LOG.info("Setting the excludes file to {}", excludesFile);
     HostDetails oldDetails = current.get();
     HostDetails newDetails = new HostDetails(
         oldDetails.includesFile, oldDetails.includes,
@@ -328,8 +328,8 @@ public class HostsFileReader {
   }
 
   public void updateFileNames(String includesFile, String excludesFile) {
-    LOG.info("Setting the includes file to " + includesFile);
-    LOG.info("Setting the excludes file to " + excludesFile);
+    LOG.info("Setting the includes file to {}", includesFile);
+    LOG.info("Setting the excludes file to {}", excludesFile);
     HostDetails oldDetails = current.get();
     HostDetails newDetails = new HostDetails(includesFile, oldDetails.includes,
         excludesFile, oldDetails.excludes);

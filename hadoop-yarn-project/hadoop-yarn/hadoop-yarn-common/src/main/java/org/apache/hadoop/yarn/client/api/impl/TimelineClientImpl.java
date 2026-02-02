@@ -137,7 +137,7 @@ public class TimelineClientImpl extends TimelineClient {
         PseudoAuthenticationHandler.TYPE;
     authType = conf.get(YarnConfiguration.TIMELINE_HTTP_AUTH_TYPE,
         defaultAuth);
-    LOG.info("Timeline service address: " + getTimelineServiceAddress());
+    LOG.info("Timeline service address: {}", getTimelineServiceAddress());
     super.serviceInit(conf);
   }
 
@@ -352,7 +352,7 @@ public class TimelineClientImpl extends TimelineClient {
   private static void putTimelineDataInJSONFile(String path, String type) {
     File jsonFile = new File(path);
     if (!jsonFile.exists()) {
-      LOG.error("File [" + jsonFile.getAbsolutePath() + "] doesn't exist");
+      LOG.error("File [{}", jsonFile.getAbsolutePath() + "] doesn't exist");
       return;
     }
     YarnJacksonJaxbJsonProvider.configObjectMapper(MAPPER);
@@ -365,7 +365,7 @@ public class TimelineClientImpl extends TimelineClient {
         domains = MAPPER.readValue(jsonFile, TimelineDomains.class);
       }
     } catch (Exception e) {
-      LOG.error("Error when reading  " + e.getMessage());
+      LOG.error("Error when reading  {}", e.getMessage());
       e.printStackTrace(System.err);
       return;
     }
@@ -391,7 +391,7 @@ public class TimelineClientImpl extends TimelineClient {
           LOG.info("Timeline entities are successfully put");
         } else {
           for (TimelinePutResponse.TimelinePutError error : response.getErrors()) {
-            LOG.error("TimelineEntity [" + error.getEntityType() + ":" +
+            LOG.error("TimelineEntity [{}", error.getEntityType() + ":" +
                 error.getEntityId() + "] is not successfully put. Error code: " +
                 error.getErrorCode());
           }
@@ -402,7 +402,7 @@ public class TimelineClientImpl extends TimelineClient {
           try {
             client.putDomain(domain);
           } catch (Exception e) {
-            LOG.error("Error when putting domain " + domain.getId(), e);
+            LOG.error("Error when putting domain {}", domain.getId(), e);
             hasError = true;
           }
         }

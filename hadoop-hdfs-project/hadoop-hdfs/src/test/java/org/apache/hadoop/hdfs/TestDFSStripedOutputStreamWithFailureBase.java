@@ -285,7 +285,7 @@ public class TestDFSStripedOutputStreamWithFailureBase {
   void runTest(final int length, final int[] killPos,
       final int[] dnIndex, final boolean tokenExpire) throws Exception {
     if (killPos[0] <= FLUSH_POS) {
-      LOG.warn("killPos=" + Arrays.toString(killPos) + " <= FLUSH_POS="
+      LOG.warn("killPos={}", Arrays.toString(killPos) + " <= FLUSH_POS="
           + FLUSH_POS + ", length=" + length + ", dnIndex="
           + Arrays.toString(dnIndex));
       return; //skip test
@@ -297,7 +297,7 @@ public class TestDFSStripedOutputStreamWithFailureBase {
     final Path p = new Path(dir, "dn" + Arrays.toString(dnIndex)
         + "len" + length + "kill" +  Arrays.toString(killPos));
     final String fullPath = p.toString();
-    LOG.info("fullPath=" + fullPath);
+    LOG.info("fullPath={}", fullPath);
 
     if (tokenExpire) {
       final NameNode nn = cluster.getNameNode();
@@ -374,7 +374,7 @@ public class TestDFSStripedOutputStreamWithFailureBase {
   static long getGenerationStamp(DFSStripedOutputStream out)
       throws IOException {
     final long gs = out.getBlock().getGenerationStamp();
-    LOG.info("getGenerationStamp returns " + gs);
+    LOG.info("getGenerationStamp returns {}", gs);
     return gs;
   }
 

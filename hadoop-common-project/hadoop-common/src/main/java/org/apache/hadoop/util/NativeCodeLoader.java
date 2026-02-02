@@ -50,7 +50,7 @@ public final class NativeCodeLoader {
     } catch (Throwable t) {
       // Ignore failure to load
       if(LOG.isDebugEnabled()) {
-        LOG.debug("Failed to load native-hadoop with error: " + t);
+        LOG.debug("Failed to load native-hadoop with error: {}", t);
         LOG.debug("java.library.path=" +
             System.getProperty("java.library.path"));
       }

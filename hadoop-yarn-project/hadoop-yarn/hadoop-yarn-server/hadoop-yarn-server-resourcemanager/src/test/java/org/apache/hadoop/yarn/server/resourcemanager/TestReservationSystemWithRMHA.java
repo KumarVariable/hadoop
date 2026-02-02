@@ -85,7 +85,7 @@ public class TestReservationSystemWithRMHA extends RMHATestBase {
     }
     assertNotNull(response);
     assertNotNull(reservationID);
-    LOG.info("Submit reservation response: " + reservationID);
+    LOG.info("Submit reservation response: {}", reservationID);
 
     // Do the failover
     explicitFailover();
@@ -121,7 +121,7 @@ public class TestReservationSystemWithRMHA extends RMHATestBase {
     }
     assertNotNull(response);
     assertNotNull(reservationID);
-    LOG.info("Submit reservation response: " + reservationID);
+    LOG.info("Submit reservation response: {}", reservationID);
     ReservationDefinition reservationDefinition =
         request.getReservationDefinition();
 
@@ -252,7 +252,7 @@ public class TestReservationSystemWithRMHA extends RMHATestBase {
     }
     assertNotNull(response);
     assertNotNull(reservationID);
-    LOG.info("Submit reservation response: " + reservationID);
+    LOG.info("Submit reservation response: {}", reservationID);
     ReservationDefinition reservationDefinition =
         request.getReservationDefinition();
 
@@ -306,7 +306,7 @@ public class TestReservationSystemWithRMHA extends RMHATestBase {
     }
     assertNotNull(response);
     assertNotNull(reservationID);
-    LOG.info("Submit reservation response: " + reservationID);
+    LOG.info("Submit reservation response: {}", reservationID);
     ReservationDefinition reservationDefinition =
         request.getReservationDefinition();
 
@@ -338,7 +338,7 @@ public class TestReservationSystemWithRMHA extends RMHATestBase {
     }
     assertNotNull(response);
     assertNotNull(reservationID);
-    LOG.info("Submit reservation response: " + reservationID);
+    LOG.info("Submit reservation response: {}", reservationID);
     ReservationDefinition reservationDefinition =
         request.getReservationDefinition();
 
@@ -390,7 +390,7 @@ public class TestReservationSystemWithRMHA extends RMHATestBase {
     }
     assertNotNull(response);
     assertNotNull(reservationID);
-    LOG.info("Submit reservation response: " + reservationID);
+    LOG.info("Submit reservation response: {}", reservationID);
     ReservationDefinition reservationDefinition =
         request.getReservationDefinition();
 
@@ -461,7 +461,7 @@ public class TestReservationSystemWithRMHA extends RMHATestBase {
     }
     assertNotNull(response);
     assertNotNull(resID1);
-    LOG.info("Submit reservation response: " + resID1);
+    LOG.info("Submit reservation response: {}", resID1);
 
     ReservationId resID2 = getNewReservation(clientService)
         .getReservationId();
@@ -473,7 +473,7 @@ public class TestReservationSystemWithRMHA extends RMHATestBase {
     }
     assertNotNull(response);
     assertNotNull(resID2);
-    LOG.info("Submit reservation response: " + resID2);
+    LOG.info("Submit reservation response: {}", resID2);
 
     ReservationId resID3 = getNewReservation(clientService)
         .getReservationId();
@@ -485,7 +485,7 @@ public class TestReservationSystemWithRMHA extends RMHATestBase {
     }
     assertNotNull(response);
     assertNotNull(resID3);
-    LOG.info("Submit reservation response: " + resID3);
+    LOG.info("Submit reservation response: {}", resID3);
 
     // allow the reservations to become active
     waitForReservationActivation(rm1, resID1,

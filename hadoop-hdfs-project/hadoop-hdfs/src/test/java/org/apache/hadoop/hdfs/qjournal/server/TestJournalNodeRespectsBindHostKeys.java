@@ -88,7 +88,7 @@ public class TestJournalNodeRespectsBindHostKeys {
   @Test
   @Timeout(value = 300)
   public void testRpcBindHostKey() throws IOException {
-    LOG.info("Testing without " + DFS_JOURNALNODE_RPC_BIND_HOST_KEY);
+    LOG.info("Testing without {}", DFS_JOURNALNODE_RPC_BIND_HOST_KEY);
 
     // NN should not bind the wildcard address by default.
     jCluster = new MiniJournalCluster.Builder(conf).format(true)
@@ -98,7 +98,7 @@ public class TestJournalNodeRespectsBindHostKeys {
     assertThat(address).as("Bind address not expected to be wildcard by default.")
         .isNotEqualTo("/" + WILDCARD_ADDRESS);
 
-    LOG.info("Testing with " + DFS_JOURNALNODE_RPC_BIND_HOST_KEY);
+    LOG.info("Testing with {}", DFS_JOURNALNODE_RPC_BIND_HOST_KEY);
 
     // Tell NN to bind the wildcard address.
     conf.set(DFS_JOURNALNODE_RPC_BIND_HOST_KEY, WILDCARD_ADDRESS);
@@ -115,7 +115,7 @@ public class TestJournalNodeRespectsBindHostKeys {
   @Test
   @Timeout(value = 300)
   public void testHttpBindHostKey() throws IOException {
-    LOG.info("Testing without " + DFS_JOURNALNODE_HTTP_BIND_HOST_KEY);
+    LOG.info("Testing without {}", DFS_JOURNALNODE_HTTP_BIND_HOST_KEY);
 
     // NN should not bind the wildcard address by default.
     conf.set(DFS_JOURNALNODE_HTTP_ADDRESS_KEY, LOCALHOST_SERVER_ADDRESS);
@@ -126,7 +126,7 @@ public class TestJournalNodeRespectsBindHostKeys {
     assertFalse(address.startsWith(WILDCARD_ADDRESS),
         "HTTP Bind address not expected to be wildcard by default.");
 
-    LOG.info("Testing with " + DFS_JOURNALNODE_HTTP_BIND_HOST_KEY);
+    LOG.info("Testing with {}", DFS_JOURNALNODE_HTTP_BIND_HOST_KEY);
 
     // Tell NN to bind the wildcard address.
     conf.set(DFS_JOURNALNODE_HTTP_BIND_HOST_KEY, WILDCARD_ADDRESS);
@@ -170,7 +170,7 @@ public class TestJournalNodeRespectsBindHostKeys {
   @Test
   @Timeout(value = 300)
   public void testHttpsBindHostKey() throws Exception {
-    LOG.info("Testing behavior without " + DFS_JOURNALNODE_HTTPS_BIND_HOST_KEY);
+    LOG.info("Testing behavior without {}", DFS_JOURNALNODE_HTTPS_BIND_HOST_KEY);
 
     setupSsl();
 
@@ -185,7 +185,7 @@ public class TestJournalNodeRespectsBindHostKeys {
     assertFalse(address.startsWith(WILDCARD_ADDRESS),
         "HTTP Bind address not expected to be wildcard by default.");
 
-    LOG.info("Testing behavior with " + DFS_JOURNALNODE_HTTPS_BIND_HOST_KEY);
+    LOG.info("Testing behavior with {}", DFS_JOURNALNODE_HTTPS_BIND_HOST_KEY);
 
     // Tell NN to bind the wildcard address.
     conf.set(DFS_JOURNALNODE_HTTPS_BIND_HOST_KEY, WILDCARD_ADDRESS);

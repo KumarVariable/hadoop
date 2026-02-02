@@ -845,7 +845,7 @@ public class TestYarnNativeServices extends ServiceTestUtils {
     // sort based on launchTime
     containerList
         .sort((o1, o2) -> o1.getLaunchTime().compareTo(o2.getLaunchTime()));
-    LOG.info("containerList: " + containerList);
+    LOG.info("containerList: {}", containerList);
     // check the containers are in the dependency order.
     int index = 0;
     for (String comp : compOrder) {

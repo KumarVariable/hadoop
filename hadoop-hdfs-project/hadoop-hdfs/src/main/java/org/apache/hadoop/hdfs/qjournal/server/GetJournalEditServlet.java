@@ -80,7 +80,7 @@ public class GetJournalEditServlet extends DfsServlet {
     UserGroupInformation ugi = getUGI(request, conf);
 
     if (LOG.isDebugEnabled()) {
-      LOG.debug("Validating request made by " + ugi.getUserName() +
+      LOG.debug("Validating request made by {}", ugi.getUserName() +
           " / " + ugi.getShortUserName() + ". This user is: " +
           UserGroupInformation.getLoginUser());
     }
@@ -108,10 +108,10 @@ public class GetJournalEditServlet extends DfsServlet {
     // Check the full principal name of all the configured valid requestors.
     for (String v : validRequestors) {
       if (LOG.isDebugEnabled())
-        LOG.debug("isValidRequestor is comparing to valid requestor: " + v);
+        LOG.debug("isValidRequestor is comparing to valid requestor: {}", v);
       if (v != null && v.equals(ugi.getUserName())) {
         if (LOG.isDebugEnabled())
-          LOG.debug("isValidRequestor is allowing: " + ugi.getUserName());
+          LOG.debug("isValidRequestor is allowing: {}", ugi.getUserName());
         return true;
       }
     }
@@ -128,7 +128,7 @@ public class GetJournalEditServlet extends DfsServlet {
     }
 
     if (LOG.isDebugEnabled())
-      LOG.debug("isValidRequestor is rejecting: " + ugi.getUserName());
+      LOG.debug("isValidRequestor is rejecting: {}", ugi.getUserName());
     return false;
   }
   

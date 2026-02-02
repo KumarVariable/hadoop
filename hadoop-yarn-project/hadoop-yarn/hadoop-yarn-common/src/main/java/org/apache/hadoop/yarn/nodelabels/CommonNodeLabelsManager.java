@@ -333,7 +333,7 @@ public class CommonNodeLabelsManager extends AbstractService {
           new StoreNewClusterNodeLabels(newLabels));
     }
 
-    LOG.info("Add labels: [" + StringUtils.join(labels.iterator(), ",") + "]");
+    LOG.info("Add labels: [{}", StringUtils.join(labels.iterator(), ",") + "]");
   }
 
   /**
@@ -722,7 +722,7 @@ public class CommonNodeLabelsManager extends AbstractService {
     // shows node->labels we added
     LOG.info(op.name() + " labels on nodes:");
     for (Entry<NodeId, Set<String>> entry : newNMToLabels.entrySet()) {
-      LOG.info("  NM=" + entry.getKey() + ", labels=["
+      LOG.info("  NM={}", entry.getKey() + ", labels=["
           + StringUtils.join(entry.getValue().iterator(), ",") + "]");
     }
   }
@@ -972,7 +972,7 @@ public class CommonNodeLabelsManager extends AbstractService {
           }
         }
       } else {
-        LOG.warn("getLabelsToNodes : Label [" + label + "] cannot be found");
+        LOG.warn("getLabelsToNodes : Label [{}", label + "] cannot be found");
       }
     }
     return labelsToNodes;

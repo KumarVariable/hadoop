@@ -109,7 +109,7 @@ public class TestRBWBlockInvalidation {
       while (true) {
         if ((liveReplicas = countReplicas(namesystem, blk).liveReplicas()) < 2) {
           // This confirms we have a corrupt replica
-          LOG.info("Live Replicas after corruption: " + liveReplicas);
+          LOG.info("Live Replicas after corruption: {}", liveReplicas);
           break;
         }
         Thread.sleep(100);
@@ -121,7 +121,7 @@ public class TestRBWBlockInvalidation {
         if ((liveReplicas =
               countReplicas(namesystem, blk).liveReplicas()) > 1) {
           //Wait till the live replica count becomes equal to Replication Factor
-          LOG.info("Live Replicas after Rereplication: " + liveReplicas);
+          LOG.info("Live Replicas after Rereplication: {}", liveReplicas);
           break;
         }
         Thread.sleep(100);

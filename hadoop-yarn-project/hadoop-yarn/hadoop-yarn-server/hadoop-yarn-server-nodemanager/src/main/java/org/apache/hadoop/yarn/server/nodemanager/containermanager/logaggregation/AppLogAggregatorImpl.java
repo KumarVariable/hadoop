@@ -367,10 +367,10 @@ public class AppLogAggregatorImpl implements AppLogAggregator {
                 try {
                   long fileSize = lfs.getFileStatus(uploadedFilePath).getLen();
                   if (fileSize >= logFileSizeThreshold) {
-                    LOG.debug("Log File " + uploadedFilePath + " size is " + fileSize + " bytes");
+                    LOG.debug("Log File {}", uploadedFilePath + " size is " + fileSize + " bytes");
                   }
                 } catch (Exception e1) {
-                  LOG.error("Failed to get log file size " + e1);
+                  LOG.error("Failed to get log file size {}", e1);
                 }
               }
             }
@@ -518,7 +518,7 @@ public class AppLogAggregatorImpl implements AppLogAggregator {
       doAppLogAggregationPostCleanUp();
     } finally {
       if (!this.appAggregationFinished.get() && !this.aborted.get()) {
-        LOG.warn("Log aggregation did not complete for application " + appId);
+        LOG.warn("Log aggregation did not complete for application {}", appId);
         this.dispatcher.getEventHandler().handle(
             new ApplicationEvent(this.appId,
                 ApplicationEventType.APPLICATION_LOG_HANDLING_FAILED));
@@ -614,7 +614,7 @@ public class AppLogAggregatorImpl implements AppLogAggregator {
   @Override
   public void startContainerLogAggregation(ContainerLogContext logContext) {
     if (shouldUploadLogs(logContext)) {
-      LOG.info("Considering container " + logContext.getContainerId()
+      LOG.info("Considering container {}", logContext.getContainerId()
           + " for log-aggregation");
       this.pendingContainers.add(logContext.getContainerId());
     }
@@ -622,14 +622,14 @@ public class AppLogAggregatorImpl implements AppLogAggregator {
 
   @Override
   public synchronized void finishLogAggregation() {
-    LOG.info("Application just finished : " + this.applicationId);
+    LOG.info("Application just finished : {}", this.applicationId);
     this.appFinishing.set(true);
     this.notifyAll();
   }
 
   @Override
   public synchronized void abortLogAggregation() {
-    LOG.info("Aborting log aggregation for " + this.applicationId);
+    LOG.info("Aborting log aggregation for {}", this.applicationId);
     this.aborted.set(true);
     this.notifyAll();
   }

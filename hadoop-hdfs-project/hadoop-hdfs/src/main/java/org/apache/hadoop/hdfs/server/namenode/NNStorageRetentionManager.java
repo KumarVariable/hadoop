@@ -283,7 +283,7 @@ public class NNStorageRetentionManager {
         } catch (NumberFormatException nfe) {
           // This should not happen since we have already filtered it.
           // Log and continue.
-          LOG.warn("Invalid file name. Skipping " + fName);
+          LOG.warn("Invalid file name. Skipping {}", fName);
           continue;
         }
         sortedTxIds.add(Long.valueOf(fTxId));
@@ -295,11 +295,11 @@ public class NNStorageRetentionManager {
     while (numFilesToDelete > 0 && iter.hasNext()) {
       long txIdVal = iter.next().longValue();
       String fileName = NNStorage.getLegacyOIVImageFileName(txIdVal);
-      LOG.info("Deleting " + fileName);
+      LOG.info("Deleting {}", fileName);
       File fileToDelete = new File(oivImageDir, fileName);
       if (!fileToDelete.delete()) {
         // deletion failed.
-        LOG.warn("Failed to delete image file: " + fileToDelete);
+        LOG.warn("Failed to delete image file: {}", fileToDelete);
       }
       numFilesToDelete--;
     }

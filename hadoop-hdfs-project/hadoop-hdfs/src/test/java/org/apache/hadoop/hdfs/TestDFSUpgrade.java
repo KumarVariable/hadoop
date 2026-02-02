@@ -75,7 +75,7 @@ public class TestDFSUpgrade {
    */
   void log(String label, int numDirs) {
     LOG.info("============================================================");
-    LOG.info("***TEST " + (testCounter++) + "*** " 
+    LOG.info("***TEST {}", (testCounter++) + "*** " 
              + label + ":"
              + " numDirs="+numDirs);
   }
@@ -88,7 +88,7 @@ public class TestDFSUpgrade {
    */
   void checkNameNode(String[] baseDirs, long imageTxId) throws IOException {
     for (String baseDir : baseDirs) {
-      LOG.info("Checking namenode directory " + baseDir);
+      LOG.info("Checking namenode directory {}", baseDir);
       LOG.info("==== Contents ====:\n  " +
           Joiner.on("  \n").join(new File(baseDir, "current").list()));
       LOG.info("==================");

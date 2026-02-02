@@ -490,7 +490,7 @@ public class BlockTokenSecretManager extends
     identifier.setExpiryDate(timer.now() + tokenLifetime);
     identifier.setKeyId(key.getKeyId());
     if (LOG.isDebugEnabled()) {
-      LOG.debug("Generating block token for " + identifier);
+      LOG.debug("Generating block token for {}", identifier);
     }
     return createPassword(identifier.getBytes(), key.getKey());
   }

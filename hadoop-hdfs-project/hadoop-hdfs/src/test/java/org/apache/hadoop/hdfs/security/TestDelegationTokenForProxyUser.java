@@ -92,7 +92,7 @@ public class TestDelegationTokenForProxyUser {
     }
     builder.append("127.0.1.1,");
     builder.append(InetAddress.getLocalHost().getCanonicalHostName());
-    LOG.info("Local Ip addresses: " + builder.toString());
+    LOG.info("Local Ip addresses: {}", builder.toString());
     conf.setStrings(DefaultImpersonationProvider.getTestProvider().
             getProxySuperuserIpConfKey(superUserShortName),
         builder.toString());
@@ -164,7 +164,7 @@ public class TestDelegationTokenForProxyUser {
 
     {
       Path responsePath = webhdfs.getHomeDirectory();
-      WebHdfsTestUtil.LOG.info("responsePath=" + responsePath);
+      WebHdfsTestUtil.LOG.info("responsePath={}", responsePath);
       assertEquals(webhdfs.getUri() + "/user/" + PROXY_USER, responsePath.toString());
     }
 

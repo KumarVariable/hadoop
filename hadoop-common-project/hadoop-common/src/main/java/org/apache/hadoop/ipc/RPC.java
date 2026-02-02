@@ -425,10 +425,10 @@ public class RPC {
         LOG.info("Server at " + addr + " not available yet, Zzzzz...");
         ioe = se;
       } catch(SocketTimeoutException te) {  // namenode is busy
-        LOG.info("Problem connecting to server: " + addr);
+        LOG.info("Problem connecting to server: {}", addr);
         ioe = te;
       } catch(NoRouteToHostException nrthe) { // perhaps a VIP is failing over
-        LOG.info("No route to host for server: " + addr);
+        LOG.info("No route to host for server: {}", addr);
         ioe = nrthe;
       }
       // check if timed out
@@ -808,7 +808,7 @@ public class RPC {
     } catch (IOException e) {
       LOG.error("Closing proxy or invocation handler caused exception", e);
     } catch (IllegalArgumentException e) {
-      LOG.error("RPC.stopProxy called on non proxy: class=" + proxy.getClass().getName(), e);
+      LOG.error("RPC.stopProxy called on non proxy: class={}", proxy.getClass().getName(), e);
     }
     
     // If you see this error on a mock object in a unit test you're

@@ -193,7 +193,7 @@ public class TrashPolicyDefault extends TrashPolicy {
         // move to current trash
         fs.rename(path, trashPath,
             Rename.TO_TRASH);
-        LOG.info("Moved: '" + path + "' to trash at: " + trashPath);
+        LOG.info("Moved: '{}", path + "' to trash at: " + trashPath);
         return true;
       } catch (IOException e) {
         cause = e;
@@ -347,7 +347,7 @@ public class TrashPolicyDefault extends TrashPolicy {
     while (true) {
       try {
         fs.rename(current, checkpoint, Rename.NONE);
-        LOG.info("Created trash checkpoint: " + checkpoint.toUri().getPath());
+        LOG.info("Created trash checkpoint: {}", checkpoint.toUri().getPath());
         break;
       } catch (FileAlreadyExistsException e) {
         if (++attempt > 1000) {
@@ -360,7 +360,7 @@ public class TrashPolicyDefault extends TrashPolicy {
 
   private void deleteCheckpoint(Path trashRoot, boolean deleteImmediately)
       throws IOException {
-    LOG.info("TrashPolicyDefault#deleteCheckpoint for trashRoot: " + trashRoot);
+    LOG.info("TrashPolicyDefault#deleteCheckpoint for trashRoot: {}", trashRoot);
 
     FileStatus[] dirs = null;
     try {
@@ -384,10 +384,10 @@ public class TrashPolicyDefault extends TrashPolicy {
       } catch (ParseException e) {
         if (cleanNonCheckpointUnderTrashRoot) {
           fs.delete(path, true);
-          LOG.warn("Unexpected item in trash: " + dir + ". Deleting.");
+          LOG.warn("Unexpected item in trash: {}", dir + ". Deleting.");
           continue;
         } else {
-          LOG.warn("Unexpected item in trash: " + dir + ". Ignoring.");
+          LOG.warn("Unexpected item in trash: {}", dir + ". Ignoring.");
           continue;
         }
       }
@@ -396,7 +396,7 @@ public class TrashPolicyDefault extends TrashPolicy {
         if (fs.delete(path, true)) {
           LOG.info("Deleted trash checkpoint: "+dir);
         } else {
-          LOG.warn("Couldn't delete checkpoint: " + dir + " Ignoring.");
+          LOG.warn("Couldn't delete checkpoint: {}", dir + " Ignoring.");
         }
       }
     }

@@ -533,7 +533,7 @@ public class ResourceManager extends CompositeService
   protected ResourceScheduler createScheduler() {
     String schedulerClassName = conf.get(YarnConfiguration.RM_SCHEDULER,
         YarnConfiguration.DEFAULT_RM_SCHEDULER);
-    LOG.info("Using Scheduler: " + schedulerClassName);
+    LOG.info("Using Scheduler: {}", schedulerClassName);
     try {
       Class<?> schedulerClazz = Class.forName(schedulerClassName);
       if (ResourceScheduler.class.isAssignableFrom(schedulerClazz)) {
@@ -556,7 +556,7 @@ public class ResourceManager extends CompositeService
     if (reservationClassName == null) {
       return null;
     }
-    LOG.info("Using ReservationSystem: " + reservationClassName);
+    LOG.info("Using ReservationSystem: {}", reservationClassName);
     try {
       Class<?> reservationClazz = Class.forName(reservationClassName);
       if (ReservationSystem.class.isAssignableFrom(reservationClazz)) {
@@ -575,7 +575,7 @@ public class ResourceManager extends CompositeService
   protected SystemServiceManager createServiceManager() {
     String schedulerClassName =
         YarnConfiguration.DEFAULT_YARN_API_SYSTEM_SERVICES_CLASS;
-    LOG.info("Using SystemServiceManager: " + schedulerClassName);
+    LOG.info("Using SystemServiceManager: {}", schedulerClassName);
     try {
       Class<?> schedulerClazz = Class.forName(schedulerClassName);
       if (SystemServiceManager.class.isAssignableFrom(schedulerClazz)) {
@@ -1054,7 +1054,7 @@ public class ResourceManager extends CompositeService
           long epoch = conf.getLong(YarnConfiguration.RM_EPOCH,
               YarnConfiguration.DEFAULT_RM_EPOCH);
           rmContext.setEpoch(epoch);
-          LOG.info("Epoch set for Federation: " + epoch);
+          LOG.info("Epoch set for Federation: {}", epoch);
         }
       }
 
@@ -1092,7 +1092,7 @@ public class ResourceManager extends CompositeService
   private class RMFatalEventDispatcher implements EventHandler<RMFatalEvent> {
     @Override
     public void handle(RMFatalEvent event) {
-      LOG.error("Received " + event);
+      LOG.error("Received {}", event);
 
       if (HAUtil.isHAEnabled(getConfig())) {
         // If we're in an HA config, the right answer is always to go into
@@ -1196,7 +1196,7 @@ public class ResourceManager extends CompositeService
             clusterMetrics.setRmEventProcCPUAvg(sum / samples);
             clusterMetrics.setRmEventProcCPUMax(max);
           } catch (InterruptedException e) {
-            LOG.error("Returning, interrupted : " + e);
+            LOG.error("Returning, interrupted : {}", e);
             return;
           }
         }
@@ -1291,7 +1291,7 @@ public class ResourceManager extends CompositeService
         try {
           rmApp.handle(event);
         } catch (Throwable t) {
-          LOG.error("Error in handling event type " + event.getType()
+          LOG.error("Error in handling event type {}", event.getType()
               + " for application " + appID, t);
         }
       }
@@ -1319,7 +1319,7 @@ public class ResourceManager extends CompositeService
           try {
             rmAppAttempt.handle(event);
           } catch (Throwable t) {
-            LOG.error("Error in handling event type " + event.getType()
+            LOG.error("Error in handling event type {}", event.getType()
                 + " for applicationAttempt " + appAttemptId, t);
           }
         } else if (rmApp.getApplicationSubmissionContext() != null
@@ -1341,12 +1341,12 @@ public class ResourceManager extends CompositeService
                   previousFailedAttempt);
               previousFailedAttempt.handle(event);
             } catch (Throwable t) {
-              LOG.error("Error in handling event type " + event.getType()
+              LOG.error("Error in handling event type {}", event.getType()
                   + " for applicationAttempt " + appAttemptId
                   + " with " + previousFailedAttempt, t);
             }
           } else {
-            LOG.error("Event " + event.getType()
+            LOG.error("Event {}", event.getType()
                 + " not handled, because previousFailedAttempt is null");
           }
         }
@@ -1372,7 +1372,7 @@ public class ResourceManager extends CompositeService
         try {
           ((EventHandler<RMNodeEvent>) node).handle(event);
         } catch (Throwable t) {
-          LOG.error("Error in handling event type " + event.getType()
+          LOG.error("Error in handling event type {}", event.getType()
               + " for node " + nodeId, t);
         }
       }
@@ -1402,7 +1402,7 @@ public class ResourceManager extends CompositeService
 
     URI uri = URI.create("http://" + NetUtils.getHostPortString(httpAddr));
     builder.addEndpoint(uri);
-    LOG.info("Starting Web-server for " + name + " at: " + uri);
+    LOG.info("Starting Web-server for {}", name + " at: " + uri);
 
     return builder;
   }
@@ -1979,7 +1979,7 @@ public class ResourceManager extends CompositeService
     rmStore.start();
     try {
       ApplicationId removeAppId = ApplicationId.fromString(applicationId);
-      LOG.info("Deleting application " + removeAppId + " from state store");
+      LOG.info("Deleting application {}", removeAppId + " from state store");
       rmStore.removeApplication(removeAppId);
       LOG.info("Application is deleted from state store");
     } finally {

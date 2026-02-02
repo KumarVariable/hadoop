@@ -161,7 +161,7 @@ public class NfsExports {
     mMatches = new ArrayList<Match>(matchStrings.length);
     for(String mStr : matchStrings) {
       if (LOG.isDebugEnabled()) {
-        LOG.debug("Processing match string '" + mStr + "'");
+        LOG.debug("Processing match string '{}", mStr + "'");
       }
       mStr = mStr.trim();
       if(!mStr.isEmpty()) {
@@ -259,14 +259,14 @@ public class NfsExports {
     public boolean isIncluded(String address, String hostname) {
       if(subnetInfo.isInRange(address)) {
         if(LOG.isDebugEnabled()) {
-          LOG.debug("CIDRNMatcher low = " + subnetInfo.getLowAddress() +
+          LOG.debug("CIDRNMatcher low = {}", subnetInfo.getLowAddress() +
               ", high = " + subnetInfo.getHighAddress() +
               ", allowing client '" + address + "', '" + hostname + "'");
         }
         return true;
       }
       if(LOG.isDebugEnabled()) {
-        LOG.debug("CIDRNMatcher low = " + subnetInfo.getLowAddress() +
+        LOG.debug("CIDRNMatcher low = {}", subnetInfo.getLowAddress() +
             ", high = " + subnetInfo.getHighAddress() +
             ", denying client '" + address + "', '" + hostname + "'");
       }
@@ -329,13 +329,13 @@ public class NfsExports {
       if (pattern.matcher(address).matches()
           || pattern.matcher(hostname).matches()) {
         if (LOG.isDebugEnabled()) {
-          LOG.debug("RegexMatcher '" + pattern.pattern()
+          LOG.debug("RegexMatcher '{}", pattern.pattern()
               + "', allowing client '" + address + "', '" + hostname + "'");
         }
         return true;
       }
       if (LOG.isDebugEnabled()) {
-        LOG.debug("RegexMatcher '" + pattern.pattern()
+        LOG.debug("RegexMatcher '{}", pattern.pattern()
             + "', denying client '" + address + "', '" + hostname + "'");
       }
       return false;
@@ -376,17 +376,17 @@ public class NfsExports {
     }
     if (host.equals("*")) {
       if (LOG.isDebugEnabled()) {
-        LOG.debug("Using match all for '" + host + "' and " + privilege);
+        LOG.debug("Using match all for '{}", host + "' and " + privilege);
       }
       return new AnonymousMatch(privilege);
     } else if (CIDR_FORMAT_SHORT.matcher(host).matches()) {
       if (LOG.isDebugEnabled()) {
-        LOG.debug("Using CIDR match for '" + host + "' and " + privilege);
+        LOG.debug("Using CIDR match for '{}", host + "' and " + privilege);
       }
       return new CIDRMatch(privilege, new SubnetUtils(host).getInfo());
     } else if (CIDR_FORMAT_LONG.matcher(host).matches()) {
       if (LOG.isDebugEnabled()) {
-        LOG.debug("Using CIDR match for '" + host + "' and " + privilege);
+        LOG.debug("Using CIDR match for '{}", host + "' and " + privilege);
       }
       String[] pair = host.split("/");
       return new CIDRMatch(privilege,
@@ -394,12 +394,12 @@ public class NfsExports {
     } else if (host.contains("*") || host.contains("?") || host.contains("[")
         || host.contains("]") || host.contains("(") || host.contains(")")) {
       if (LOG.isDebugEnabled()) {
-        LOG.debug("Using Regex match for '" + host + "' and " + privilege);
+        LOG.debug("Using Regex match for '{}", host + "' and " + privilege);
       }
       return new RegexMatch(privilege, host);
     } else if (HOSTNAME_FORMAT.matcher(host).matches()) {
       if (LOG.isDebugEnabled()) {
-        LOG.debug("Using exact match for '" + host + "' and " + privilege);
+        LOG.debug("Using exact match for '{}", host + "' and " + privilege);
       }
       return new ExactMatch(privilege, host);
     } else {

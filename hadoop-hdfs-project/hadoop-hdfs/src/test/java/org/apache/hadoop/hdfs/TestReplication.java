@@ -130,7 +130,7 @@ public class TestReplication {
       isOnSameRack = false;
       isNotOnSameRack = false;
       for (int i = 0; i < datanodes.length-1; i++) {
-        LOG.info("datanode "+ i + ": "+ datanodes[i]);
+        LOG.info("datanode {}", i + ": "+ datanodes[i]);
         boolean onRack = false;
         for( int j=i+1; j<datanodes.length; j++) {
            if( datanodes[i].getNetworkLocation().equals(
@@ -412,7 +412,7 @@ public class TestReplication {
     long start = Time.monotonicNow();
     
     //wait for all the blocks to be replicated;
-    LOG.info("Checking for block replication for " + filename);
+    LOG.info("Checking for block replication for {}", filename);
     while (true) {
       boolean replOk = true;
       LocatedBlocks blocks = namenode.getBlockLocations(filename, 0, 
@@ -429,7 +429,7 @@ public class TestReplication {
           assertTrue(actual <= expected);
         }
         if ( actual < expected ) {
-          LOG.info("Not enough replicas for " + block.getBlock()
+          LOG.info("Not enough replicas for {}", block.getBlock()
               + " yet. Expecting " + expected + ", got " + actual + ".");
           replOk = false;
           break;
@@ -504,11 +504,11 @@ public class TestReplication {
       // Choose 3 copies of block file - delete 1 and corrupt the remaining 2
       for (MaterializedReplica replica : replicas) {
         if (fileCount == 0) {
-          LOG.info("Deleting block " + replica);
+          LOG.info("Deleting block {}", replica);
           replica.deleteData();
         } else {
           // corrupt it.
-          LOG.info("Corrupting file " + replica);
+          LOG.info("Corrupting file {}", replica);
           replica.corruptData();
         }
         fileCount++;

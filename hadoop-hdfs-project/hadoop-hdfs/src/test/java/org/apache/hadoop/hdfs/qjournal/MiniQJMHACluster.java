@@ -118,7 +118,7 @@ public class MiniQJMHACluster implements AutoCloseable {
     while (true) {
       try {
         basePort = 10000 + RANDOM.nextInt(1000) * 4;
-        LOG.info("Set MiniQJMHACluster basePort to " + basePort);
+        LOG.info("Set MiniQJMHACluster basePort to {}", basePort);
         // start 3 journal nodes
         journalCluster = new MiniJournalCluster.Builder(conf)
             .baseDir(builder.baseDir).format(true).build();

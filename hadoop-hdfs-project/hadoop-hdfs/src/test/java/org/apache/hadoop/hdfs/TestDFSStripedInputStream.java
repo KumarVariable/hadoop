@@ -554,7 +554,7 @@ public class TestDFSStripedInputStream {
       final ElasticByteBufferPool ebbp =
           (ElasticByteBufferPool) stream.getBufferPool();
       // first clear existing pool
-      LOG.info("Current pool size: direct: " + ebbp.size(true) + ", indirect: "
+      LOG.info("Current pool size: direct: {}", ebbp.size(true) + ", indirect: "
           + ebbp.size(false));
       emptyBufferPoolForCurrentPolicy(ebbp, true);
       emptyBufferPoolForCurrentPolicy(ebbp, false);

@@ -218,14 +218,14 @@ public class TestStandbyIsHot {
           }
           int numReplicas = dnis.length;
           
-          LOG.info("Got " + numReplicas + " locs: " + locs);
+          LOG.info("Got {}", numReplicas + " locs: " + locs);
           if (numReplicas > expectedReplicas) {
             cluster.triggerDeletionReports();
           }
           cluster.triggerHeartbeats();
           return numReplicas == expectedReplicas;
         } catch (IOException e) {
-          LOG.warn("No block locations yet: " + e.getMessage());
+          LOG.warn("No block locations yet: {}", e.getMessage());
           return false;
         }
       }

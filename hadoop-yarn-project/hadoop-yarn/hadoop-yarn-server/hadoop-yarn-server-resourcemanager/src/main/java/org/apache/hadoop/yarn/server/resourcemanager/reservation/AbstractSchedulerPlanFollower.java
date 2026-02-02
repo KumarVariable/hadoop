@@ -265,7 +265,7 @@ public abstract class AbstractSchedulerPlanFollower implements PlanFollower {
           LOG.info("Killing applications in queue: {}", expiredReservation);
         } else {
           scheduler.removeQueue(expiredReservation);
-          LOG.info("Queue: " + expiredReservation + " removed");
+          LOG.info("Queue: {}", expiredReservation + " removed");
         }
       } catch (YarnException e) {
         LOG.warn("Exception while trying to expire reservation: {}",

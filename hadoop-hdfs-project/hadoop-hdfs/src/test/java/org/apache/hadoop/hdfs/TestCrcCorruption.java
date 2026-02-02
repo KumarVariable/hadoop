@@ -182,7 +182,7 @@ public class TestCrcCorruption {
         ReplicaInfo replica = replicas.get(idx);
         ExtendedBlock eb = new ExtendedBlock(bpid, replica);
         if (idx % 3 == 0) {
-          LOG.info("Deliberately removing meta for block " + eb);
+          LOG.info("Deliberately removing meta for block {}", eb);
           cluster.deleteMeta(dnIdx, eb);
         } else if (idx % 3 == 1) {
           final int newSize = 2;  // bytes

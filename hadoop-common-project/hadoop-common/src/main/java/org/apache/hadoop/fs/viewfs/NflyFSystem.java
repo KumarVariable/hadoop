@@ -318,7 +318,7 @@ final class NflyFSystem extends FileSystem {
         throw ioe;
       } else {
         if (LOG.isDebugEnabled()) {
-          LOG.debug("Exceptions occurred: " + ioe);
+          LOG.debug("Exceptions occurred: {}", ioe);
         }
       }
     }
@@ -438,7 +438,7 @@ final class NflyFSystem extends FileSystem {
         try {
           nodes[i].fs.setTimes(nflyPath, commitTime, commitTime);
         } catch (Throwable t) {
-          LOG.info("Failed to set timestamp: " + nodes[i] + " " + nflyPath);
+          LOG.info("Failed to set timestamp: {}", nodes[i] + " " + nflyPath);
         }
       }
     }

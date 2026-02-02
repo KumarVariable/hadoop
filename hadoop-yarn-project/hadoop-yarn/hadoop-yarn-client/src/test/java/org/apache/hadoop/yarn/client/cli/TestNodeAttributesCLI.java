@@ -521,12 +521,12 @@ public class TestNodeAttributesCLI {
   private int runTool(String... args) throws Exception {
     errOutBytes.reset();
     sysOutBytes.reset();
-    LOG.info("Running: NodeAttributesCLI " + Joiner.on(" ").join(args));
+    LOG.info("Running: NodeAttributesCLI {}", Joiner.on(" ").join(args));
     int ret = nodeAttributesCLI.run(args);
     errOutput = new String(errOutBytes.toByteArray(), StandardCharsets.UTF_8);
     sysOutput = new String(sysOutBytes.toByteArray(), StandardCharsets.UTF_8);
-    LOG.info("Err_output:\n" + errOutput);
-    LOG.info("Sys_output:\n" + sysOutput);
+    LOG.info("Err_output:\n{}", errOutput);
+    LOG.info("Sys_output:\n{}", sysOutput);
     return ret;
   }
 }

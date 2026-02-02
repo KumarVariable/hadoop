@@ -169,7 +169,7 @@ public class TestBatchIbr {
       LOG.info("ibrInterval=" + ibrInterval + " ("
           + toConfString(DFS_BLOCKREPORT_INCREMENTAL_INTERVAL_MSEC_KEY, conf)
           + "), numBlockCreated=" + numBlockCreated);
-      LOG.info("duration=" + toSecondString(testEndTime - testStartTime)
+      LOG.info("duration={}", toSecondString(testEndTime - testStartTime)
           + ", createFileTime=" + toSecondString(createFileTime.get())
           + ", verifyFileTime=" + toSecondString(verifyFileTime.get()));
       LOG.info("NUM_FILES=" + NUM_FILES
@@ -252,7 +252,7 @@ public class TestBatchIbr {
       }
       return true;
     } catch(Exception e) {
-      LOG.error("Failed to verify file " + f);
+      LOG.error("Failed to verify file {}", f);
       return false;
     }
   }

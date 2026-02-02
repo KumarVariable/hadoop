@@ -351,7 +351,7 @@ class BlockSender implements java.io.Closeable {
                   expectedHeaderSize);
             }
           } else {
-            LOG.warn("Could not find metadata file for " + block);
+            LOG.warn("Could not find metadata file for {}", block);
           }
         } catch (FileNotFoundException e) {
           if ((e.getMessage() != null) && !(e.getMessage()
@@ -429,7 +429,7 @@ class BlockSender implements java.io.Closeable {
       seqno = 0;
 
       if (DataNode.LOG.isDebugEnabled()) {
-        DataNode.LOG.debug("replica=" + replica);
+        DataNode.LOG.debug("replica={}", replica);
       }
       blockIn = datanode.data.getBlockInputStream(block, offset); // seek to offset
       ris = new ReplicaInputStreams(

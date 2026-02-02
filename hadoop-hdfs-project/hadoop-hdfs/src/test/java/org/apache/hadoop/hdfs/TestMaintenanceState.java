@@ -93,7 +93,7 @@ public class TestMaintenanceState extends AdminStatesBaseTest {
       fail("Cluster start should fail when 'dfs.namenode.maintenance" +
           ".replication.min=-1'");
     } catch (IOException e) {
-      LOG.info("Expected exception: " + e);
+      LOG.info("Expected exception: {}", e);
     }
 
     // Case 2: Maintenance min replication greater
@@ -107,7 +107,7 @@ public class TestMaintenanceState extends AdminStatesBaseTest {
       fail("Cluster start should fail when 'dfs.namenode.maintenance" +
           ".replication.min > " + defaultRepl + "'");
     } catch (IOException e) {
-      LOG.info("Expected exception: " + e);
+      LOG.info("Expected exception: {}", e);
     }
   }
 
@@ -500,7 +500,7 @@ public class TestMaintenanceState extends AdminStatesBaseTest {
     LOG.info("Starting testLargerMinMaintenanceReplication - maintMinRepl: "
         + maintenanceMinRepl + ", numDNs: " + numDataNodes + ", numNewDNs: "
         + numNewDataNodes + ", fileRepl: " + fileBlockRepl);
-    LOG.info("Setting maintenance minimum replication: " + maintenanceMinRepl);
+    LOG.info("Setting maintenance minimum replication: {}", maintenanceMinRepl);
     setMinMaintenanceR(maintenanceMinRepl);
     startCluster(1, numDataNodes);
 

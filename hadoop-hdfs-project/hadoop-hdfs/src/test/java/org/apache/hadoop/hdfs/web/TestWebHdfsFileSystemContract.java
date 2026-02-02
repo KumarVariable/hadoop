@@ -175,11 +175,11 @@ public class TestWebHdfsFileSystemContract extends FileSystemContractBaseTest {
 
     //replace query with mix case letters
     final URL url = webhdfs.toUrl(op, p);
-    WebHdfsFileSystem.LOG.info("url      = " + url);
+    WebHdfsFileSystem.LOG.info("url      = {}", url);
     // TODO: Jersey2 Not support url change，
     final URL replaced = new URL(url.toString().replace(op.toQueryString(),
         "op=mkDIrs"));
-    WebHdfsFileSystem.LOG.info("replaced = " + replaced);
+    WebHdfsFileSystem.LOG.info("replaced = {}", replaced);
     //connect with the replaced URL.
     final HttpURLConnection conn = (HttpURLConnection) replaced.openConnection();
     conn.setRequestMethod(op.getType().toString());
@@ -187,7 +187,7 @@ public class TestWebHdfsFileSystemContract extends FileSystemContractBaseTest {
     final BufferedReader in = new BufferedReader(new InputStreamReader(
         conn.getInputStream()));
     for(String line; (line = in.readLine()) != null; ) {
-      WebHdfsFileSystem.LOG.info("> " + line);
+      WebHdfsFileSystem.LOG.info("> {}", line);
     }
 
     //check if the command successes.
@@ -274,7 +274,7 @@ public class TestWebHdfsFileSystemContract extends FileSystemContractBaseTest {
 
     final WebHdfsFileSystem webhdfs = (WebHdfsFileSystem)fs;
     final URL url = webhdfs.toUrl(GetOpParam.Op.NULL, root);
-    WebHdfsFileSystem.LOG.info("null url=" + url);
+    WebHdfsFileSystem.LOG.info("null url={}", url);
     assertTrue(url.toString().contains("v1"));
 
     //test root permission
@@ -494,11 +494,11 @@ public class TestWebHdfsFileSystemContract extends FileSystemContractBaseTest {
       conn.disconnect();
 
       //remove NamenodeAddressParam
-      WebHdfsFileSystem.LOG.info("redirect = " + redirect);
+      WebHdfsFileSystem.LOG.info("redirect = {}", redirect);
       final int i = redirect.indexOf(NamenodeAddressParam.NAME);
       final int j = redirect.indexOf("&", i);
       String modified = redirect.substring(0, i - 1) + redirect.substring(j);
-      WebHdfsFileSystem.LOG.info("modified = " + modified);
+      WebHdfsFileSystem.LOG.info("modified = {}", modified);
 
       //connect to datanode
       conn = (HttpURLConnection)new URL(modified).openConnection();
@@ -579,10 +579,10 @@ public class TestWebHdfsFileSystemContract extends FileSystemContractBaseTest {
       conn.disconnect();
 
       //remove createparent
-      WebHdfsFileSystem.LOG.info("redirect = " + redirect);
+      WebHdfsFileSystem.LOG.info("redirect = {}", redirect);
       String re = "&" + dnCreateParam + "=[^&]*";
       String modified = redirect.replaceAll(re, "");
-      WebHdfsFileSystem.LOG.info("modified = " + modified);
+      WebHdfsFileSystem.LOG.info("modified = {}", modified);
 
       //connect to datanode
       conn = (HttpURLConnection)new URL(modified).openConnection();

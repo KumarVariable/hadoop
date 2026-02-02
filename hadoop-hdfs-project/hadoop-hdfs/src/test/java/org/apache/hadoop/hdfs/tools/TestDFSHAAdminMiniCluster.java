@@ -322,10 +322,10 @@ public class TestDFSHAAdminMiniCluster {
   
   private int runTool(String ... args) throws Exception {
     errOutBytes.reset();
-    LOG.info("Running: DFSHAAdmin " + Joiner.on(" ").join(args));
+    LOG.info("Running: DFSHAAdmin {}", Joiner.on(" ").join(args));
     int ret = tool.run(args);
     errOutput = new String(errOutBytes.toByteArray(), StandardCharsets.UTF_8);
-    LOG.info("Output:\n" + errOutput);
+    LOG.info("Output:\n{}", errOutput);
     return ret;
   }
 }

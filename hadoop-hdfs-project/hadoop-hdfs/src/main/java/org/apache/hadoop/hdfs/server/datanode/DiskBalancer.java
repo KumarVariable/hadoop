@@ -484,7 +484,7 @@ public class DiskBalancer {
       }
       String errorString = "Plan was generated more than " + planValidity
           + " ago";
-      LOG.error("Disk Balancer - " + errorString);
+      LOG.error("Disk Balancer - {}", errorString);
       throw new DiskBalancerException(errorString,
           DiskBalancerException.Result.OLD_PLAN_SUBMITTED);
     }

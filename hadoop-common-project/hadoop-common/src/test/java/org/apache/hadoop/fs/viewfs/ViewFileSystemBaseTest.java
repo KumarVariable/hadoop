@@ -177,7 +177,7 @@ abstract public class ViewFileSystemBaseTest {
     ViewFileSystem viewfs = (ViewFileSystem) fsView;
     MountPoint[] mountPoints = viewfs.getMountPoints();
     for (MountPoint mountPoint : mountPoints) {
-      LOG.info("MountPoint: " + mountPoint.getMountedOnPath() + " => "
+      LOG.info("MountPoint: {}", mountPoint.getMountedOnPath() + " => "
           + mountPoint.getTargetFileSystemURIs()[0]);
     }
     assertEquals(mountPoints.length, getExpectedMountPoints());
@@ -1616,7 +1616,7 @@ abstract public class ViewFileSystemBaseTest {
       fsView.getLinkTarget(new Path("/linkToAFile"));
       fail("Resolving link target for a ViewFs mount link should fail!");
     } catch (Exception e) {
-      LOG.info("Expected exception: " + e);
+      LOG.info("Expected exception: {}", e);
       GenericTestUtils.assertExceptionContains("not a symbolic link", e);
     }
 
@@ -1625,7 +1625,7 @@ abstract public class ViewFileSystemBaseTest {
           new Path(mountTargetRootPath, targetFileName)));
       fail("Resolving link target for a non sym link should fail!");
     } catch (Exception e) {
-      LOG.info("Expected exception: " + e);
+      LOG.info("Expected exception: {}", e);
       GenericTestUtils.assertExceptionContains("not a symbolic link", e);
     }
 
@@ -1633,7 +1633,7 @@ abstract public class ViewFileSystemBaseTest {
       fsView.getLinkTarget(new Path("/targetRoot/non-existing-file"));
       fail("Resolving link target for a non existing link should fail!");
     } catch (Exception e) {
-      LOG.info("Expected exception: " + e);
+      LOG.info("Expected exception: {}", e);
       GenericTestUtils.assertExceptionContains("File does not exist:", e);
     }
   }

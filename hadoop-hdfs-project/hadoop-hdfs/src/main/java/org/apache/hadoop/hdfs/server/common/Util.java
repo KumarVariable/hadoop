@@ -102,7 +102,7 @@ public final class Util {
 
     // if URI is null or scheme is undefined, then assume it's file://
     if(u == null || u.getScheme() == null){
-      LOG.info("Assuming 'file' scheme for path " + s + " in configuration.");
+      LOG.info("Assuming 'file' scheme for path {}", s + " in configuration.");
       u = fileAsURI(new File(s));
     }
     return u;
@@ -339,10 +339,10 @@ public final class Util {
       return;
     }
 
-    LOG.info("Deleting temporary files: " + files);
+    LOG.info("Deleting temporary files: {}", files);
     for (File file : files) {
       if (!file.delete()) {
-        LOG.warn("Deleting " + file + " has failed");
+        LOG.warn("Deleting {}", file + " has failed");
       }
     }
   }
@@ -385,7 +385,7 @@ public final class Util {
     List<InetSocketAddress> addrs = Lists.newArrayList();
     for (String addr : parts) {
       if (resolveNeeded) {
-        LOG.info("Resolving journal address: " + addr);
+        LOG.info("Resolving journal address: {}", addr);
         InetSocketAddress isa = NetUtils.createSocketAddr(
             addr, DFSConfigKeys.DFS_JOURNALNODE_RPC_PORT_DEFAULT);
         // Get multiple hostnames from domain name if needed,

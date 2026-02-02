@@ -88,7 +88,7 @@ public class AlignedPlannerWithGreedy implements ReservationAgent {
   public boolean createReservation(ReservationId reservationId, String user,
       Plan plan, ReservationDefinition contract) throws PlanningException {
 
-    LOG.info("placing the following ReservationRequest: " + contract);
+    LOG.info("placing the following ReservationRequest: {}", contract);
 
     try {
       boolean res =
@@ -103,7 +103,7 @@ public class AlignedPlannerWithGreedy implements ReservationAgent {
       }
       return res;
     } catch (PlanningException e) {
-      LOG.info("OUTCOME: FAILURE, Reservation ID: " + reservationId.toString()
+      LOG.info("OUTCOME: FAILURE, Reservation ID: {}", reservationId.toString()
           + ", Contract: " + contract.toString());
       throw e;
     }
@@ -114,7 +114,7 @@ public class AlignedPlannerWithGreedy implements ReservationAgent {
   public boolean updateReservation(ReservationId reservationId, String user,
       Plan plan, ReservationDefinition contract) throws PlanningException {
 
-    LOG.info("updating the following ReservationRequest: " + contract);
+    LOG.info("updating the following ReservationRequest: {}", contract);
 
     return planner.updateReservation(reservationId, user, plan, contract);
 
@@ -124,7 +124,7 @@ public class AlignedPlannerWithGreedy implements ReservationAgent {
   public boolean deleteReservation(ReservationId reservationId, String user,
       Plan plan) throws PlanningException {
 
-    LOG.info("removing the following ReservationId: " + reservationId);
+    LOG.info("removing the following ReservationId: {}", reservationId);
 
     return planner.deleteReservation(reservationId, user, plan);
 

@@ -230,7 +230,7 @@ public abstract class RMStateStore extends AbstractService {
         RMStateStoreEvent event) {
       if (!(event instanceof RMStateStoreAppEvent)) {
         // should never happen
-        LOG.error("Illegal event type: " + event.getClass());
+        LOG.error("Illegal event type: {}", event.getClass());
         return RMStateStoreState.ACTIVE;
       }
       boolean isFenced = false;
@@ -238,7 +238,7 @@ public abstract class RMStateStore extends AbstractService {
           ((RMStateStoreAppEvent) event).getAppState();
       ApplicationId appId =
           appState.getApplicationSubmissionContext().getApplicationId();
-      LOG.info("Storing info for app: " + appId);
+      LOG.info("Storing info for app: {}", appId);
       try {
         store.storeApplicationStateInternal(appId, appState);
         store.notifyApplication(
@@ -266,7 +266,7 @@ public abstract class RMStateStore extends AbstractService {
         RMStateStoreEvent event) {
       if (!(event instanceof RMStateUpdateAppEvent)) {
         // should never happen
-        LOG.error("Illegal event type: " + event.getClass());
+        LOG.error("Illegal event type: {}", event.getClass());
         return RMStateStoreState.ACTIVE;
       }
       boolean isFenced = false;
@@ -276,7 +276,7 @@ public abstract class RMStateStore extends AbstractService {
           ((RMStateUpdateAppEvent) event).getResult();
       ApplicationId appId =
           appState.getApplicationSubmissionContext().getApplicationId();
-      LOG.info("Updating info for app: " + appId);
+      LOG.info("Updating info for app: {}", appId);
       try {
         if (isAppStateFinal(appState)) {
           pruneAppState(appState);
@@ -343,7 +343,7 @@ public abstract class RMStateStore extends AbstractService {
         RMStateStoreEvent event) {
       if (!(event instanceof RMStateStoreRemoveAppEvent)) {
         // should never happen
-        LOG.error("Illegal event type: " + event.getClass());
+        LOG.error("Illegal event type: {}", event.getClass());
         return RMStateStoreState.ACTIVE;
       }
       boolean isFenced = false;
@@ -351,7 +351,7 @@ public abstract class RMStateStore extends AbstractService {
           ((RMStateStoreRemoveAppEvent) event).getAppState();
       ApplicationId appId =
           appState.getApplicationSubmissionContext().getApplicationId();
-      LOG.info("Removing info for app: " + appId);
+      LOG.info("Removing info for app: {}", appId);
       try {
         store.removeApplicationStateInternal(appState);
       } catch (Exception e) {
@@ -370,7 +370,7 @@ public abstract class RMStateStore extends AbstractService {
         RMStateStoreEvent event) {
       if (!(event instanceof RMStateStoreAppAttemptEvent)) {
         // should never happen
-        LOG.error("Illegal event type: " + event.getClass());
+        LOG.error("Illegal event type: {}", event.getClass());
         return RMStateStoreState.ACTIVE;
       }
       boolean isFenced = false;
@@ -384,7 +384,7 @@ public abstract class RMStateStore extends AbstractService {
                (attemptState.getAttemptId(),
                RMAppAttemptEventType.ATTEMPT_NEW_SAVED));
       } catch (Exception e) {
-        LOG.error("Error storing appAttempt: " + attemptState.getAttemptId(), e);
+        LOG.error("Error storing appAttempt: {}", attemptState.getAttemptId(), e);
         isFenced = store.notifyStoreOperationFailedInternal(e);
       }
       return finalState(isFenced);
@@ -399,7 +399,7 @@ public abstract class RMStateStore extends AbstractService {
         RMStateStoreEvent event) {
       if (!(event instanceof RMStateUpdateAppAttemptEvent)) {
         // should never happen
-        LOG.error("Illegal event type: " + event.getClass());
+        LOG.error("Illegal event type: {}", event.getClass());
         return RMStateStoreState.ACTIVE;
       }
       boolean isFenced = false;
@@ -414,7 +414,7 @@ public abstract class RMStateStore extends AbstractService {
                (attemptState.getAttemptId(),
                RMAppAttemptEventType.ATTEMPT_UPDATE_SAVED));
       } catch (Exception e) {
-        LOG.error("Error updating appAttempt: " + attemptState.getAttemptId(), e);
+        LOG.error("Error updating appAttempt: {}", attemptState.getAttemptId(), e);
         isFenced = store.notifyStoreOperationFailedInternal(e);
       }
       return finalState(isFenced);
@@ -429,7 +429,7 @@ public abstract class RMStateStore extends AbstractService {
         RMStateStoreEvent event) {
       if (!(event instanceof RMStateStoreRMDTEvent)) {
         // should never happen
-        LOG.error("Illegal event type: " + event.getClass());
+        LOG.error("Illegal event type: {}", event.getClass());
         return RMStateStoreState.ACTIVE;
       }
       boolean isFenced = false;
@@ -455,7 +455,7 @@ public abstract class RMStateStore extends AbstractService {
         RMStateStoreEvent event) {
       if (!(event instanceof RMStateStoreRMDTEvent)) {
         // should never happen
-        LOG.error("Illegal event type: " + event.getClass());
+        LOG.error("Illegal event type: {}", event.getClass());
         return RMStateStoreState.ACTIVE;
       }
       boolean isFenced = false;
@@ -480,7 +480,7 @@ public abstract class RMStateStore extends AbstractService {
         RMStateStoreEvent event) {
       if (!(event instanceof RMStateStoreRMDTEvent)) {
         // should never happen
-        LOG.error("Illegal event type: " + event.getClass());
+        LOG.error("Illegal event type: {}", event.getClass());
         return RMStateStoreState.ACTIVE;
       }
       boolean isFenced = false;
@@ -506,7 +506,7 @@ public abstract class RMStateStore extends AbstractService {
         RMStateStoreEvent event) {
       if (!(event instanceof RMStateStoreRMDTMasterKeyEvent)) {
         // should never happen
-        LOG.error("Illegal event type: " + event.getClass());
+        LOG.error("Illegal event type: {}", event.getClass());
         return RMStateStoreState.ACTIVE;
       }
       boolean isFenced = false;
@@ -531,7 +531,7 @@ public abstract class RMStateStore extends AbstractService {
         RMStateStoreEvent event) {
       if (!(event instanceof RMStateStoreRMDTMasterKeyEvent)) {
         // should never happen
-        LOG.error("Illegal event type: " + event.getClass());
+        LOG.error("Illegal event type: {}", event.getClass());
         return RMStateStoreState.ACTIVE;
       }
       boolean isFenced = false;
@@ -556,7 +556,7 @@ public abstract class RMStateStore extends AbstractService {
         RMStateStoreEvent event) {
       if (!(event instanceof RMStateStoreAMRMTokenEvent)) {
         // should never happen
-        LOG.error("Illegal event type: " + event.getClass());
+        LOG.error("Illegal event type: {}", event.getClass());
         return RMStateStoreState.ACTIVE;
       }
       RMStateStoreAMRMTokenEvent amrmEvent = (RMStateStoreAMRMTokenEvent) event;
@@ -581,7 +581,7 @@ public abstract class RMStateStore extends AbstractService {
         RMStateStoreEvent event) {
       if (!(event instanceof RMStateStoreStoreReservationEvent)) {
         // should never happen
-        LOG.error("Illegal event type: " + event.getClass());
+        LOG.error("Illegal event type: {}", event.getClass());
         return RMStateStoreState.ACTIVE;
       }
       boolean isFenced = false;
@@ -610,7 +610,7 @@ public abstract class RMStateStore extends AbstractService {
         RMStateStoreEvent event) {
       if (!(event instanceof RMStateStoreStoreReservationEvent)) {
         // should never happen
-        LOG.error("Illegal event type: " + event.getClass());
+        LOG.error("Illegal event type: {}", event.getClass());
         return RMStateStoreState.ACTIVE;
       }
       boolean isFenced = false;
@@ -638,7 +638,7 @@ public abstract class RMStateStore extends AbstractService {
         RMStateStoreEvent event) {
       if (!(event instanceof RMStateStoreProxyCAEvent)) {
         // should never happen
-        LOG.error("Illegal event type: " + event.getClass());
+        LOG.error("Illegal event type: {}", event.getClass());
         return RMStateStoreState.ACTIVE;
       }
       boolean isFenced = false;
@@ -667,14 +667,14 @@ public abstract class RMStateStore extends AbstractService {
         RMStateStoreEvent event) {
       if (!(event instanceof RMStateStoreRemoveAppAttemptEvent)) {
         // should never happen
-        LOG.error("Illegal event type: " + event.getClass());
+        LOG.error("Illegal event type: {}", event.getClass());
         return RMStateStoreState.ACTIVE;
       }
       boolean isFenced = false;
       ApplicationAttemptId attemptId =
           ((RMStateStoreRemoveAppAttemptEvent) event).getApplicationAttemptId();
       ApplicationId appId = attemptId.getApplicationId();
-      LOG.info("Removing attempt " + attemptId + " from app: " + appId);
+      LOG.info("Removing attempt {}", attemptId + " from app: " + appId);
       try {
         store.removeApplicationAttemptInternal(attemptId);
       } catch (Exception e) {
@@ -874,7 +874,7 @@ public abstract class RMStateStore extends AbstractService {
    */
   public void checkVersion() throws Exception {
     Version loadedVersion = loadVersion();
-    LOG.info("Loaded RM state version info " + loadedVersion);
+    LOG.info("Loaded RM state version info {}", loadedVersion);
     if (loadedVersion != null && loadedVersion.equals(getCurrentVersion())) {
       return;
     }
@@ -883,7 +883,7 @@ public abstract class RMStateStore extends AbstractService {
       loadedVersion = getCurrentVersion();
     }
     if (loadedVersion.isCompatibleTo(getCurrentVersion())) {
-      LOG.info("Storing RM state version info " + getCurrentVersion());
+      LOG.info("Storing RM state version info {}", getCurrentVersion());
       storeVersion();
     } else {
       throw new RMStateVersionIncompatibleException(

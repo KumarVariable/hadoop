@@ -570,7 +570,7 @@ public class TestHttpServer extends HttpServerFunctionalTest {
     LOG.info("BEGIN testJersey()");
     final String js = readOutput(new URL(baseUrl, "/jersey/foo?op=bar"));
     final Map<String, Object> m = parse(js);
-    LOG.info("m=" + m);
+    LOG.info("m={}", m);
     assertEquals("foo", m.get(JerseyResource.PATH));
     assertEquals("bar", m.get(JerseyResource.OP));
     LOG.info("END testJersey()");

@@ -61,7 +61,7 @@ public final class AssertExtensions {
       try {
         return eval.call();
       } catch (Exception e) {
-        LOG.warn("Failed to evaluate description: " + e);
+        LOG.warn("Failed to evaluate description: {}", e);
         LOG.debug("Evaluation failure", e);
         // return null so that the description evaluation chain
         // will skip this one

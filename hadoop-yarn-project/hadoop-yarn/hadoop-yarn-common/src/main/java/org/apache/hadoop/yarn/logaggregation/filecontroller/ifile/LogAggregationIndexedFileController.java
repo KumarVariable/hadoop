@@ -1283,7 +1283,7 @@ public class LogAggregationIndexedFileController
             LOG.info("Maxed out FS retries. Giving up!");
             throw e;
           }
-          LOG.info("Retrying operation on FS. Retry no. " + retry);
+          LOG.info("Retrying operation on FS. Retry no. {}", retry);
           Thread.sleep(fsRetryInterval);
         }
       }

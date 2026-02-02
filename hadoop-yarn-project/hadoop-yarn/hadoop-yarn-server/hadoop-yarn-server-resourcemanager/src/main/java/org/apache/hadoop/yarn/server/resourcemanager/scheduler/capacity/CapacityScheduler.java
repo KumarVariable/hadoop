@@ -511,7 +511,7 @@ public class CapacityScheduler extends
       if (printVerboseLog && LOG.isDebugEnabled()) {
         long timeElapsedFromLastHeartbeat =
             Time.monotonicNow() - node.getLastHeartbeatMonotonicTime();
-        LOG.debug("Skip scheduling on node " + node.getNodeID()
+        LOG.debug("Skip scheduling on node {}", node.getNodeID()
             + " because it haven't heartbeated for "
             + timeElapsedFromLastHeartbeat / 1000.0f + " secs");
       }
@@ -669,7 +669,7 @@ public class CapacityScheduler extends
                 // and running fine.
                 if (debuggingLogCounter++ > 10000) {
                   debuggingLogCounter = 0;
-                  LOG.debug("AsyncScheduleThread[" + getName() + "] is running!");
+                  LOG.debug("AsyncScheduleThread[{}", getName() + "] is running!");
                 }
               }
             }
@@ -679,7 +679,7 @@ public class CapacityScheduler extends
           Thread.currentThread().interrupt();
         }
       }
-      LOG.info("AsyncScheduleThread[" + getName() + "] exited!");
+      LOG.info("AsyncScheduleThread[{}", getName() + "] exited!");
     }
 
     public void beginSchedule() {
@@ -1159,7 +1159,7 @@ public class CapacityScheduler extends
       SchedulerApplication<FiCaSchedulerApp> application = applications.get(
           applicationAttemptId.getApplicationId());
       if (application == null) {
-        LOG.warn("Application " + applicationAttemptId.getApplicationId()
+        LOG.warn("Application {}", applicationAttemptId.getApplicationId()
             + " cannot be found in scheduler.");
         return;
       }
@@ -1215,7 +1215,7 @@ public class CapacityScheduler extends
       if (application == null) {
         // The AppRemovedSchedulerEvent maybe sent on recovery for completed
         // apps, ignore it.
-        LOG.warn("Couldn't find application " + applicationId);
+        LOG.warn("Couldn't find application {}", applicationId);
         return;
       }
       CSQueue queue = (CSQueue) application.getQueue();
@@ -1256,7 +1256,7 @@ public class CapacityScheduler extends
             RMContainerState.RUNNING)) {
           // do not kill the running container in the case of work-preserving AM
           // restart.
-          LOG.info("Skip killing " + rmContainer.getContainerId());
+          LOG.info("Skip killing {}", rmContainer.getContainerId());
           continue;
         }
         super.completedContainer(rmContainer, SchedulerUtils
@@ -1734,7 +1734,7 @@ public class CapacityScheduler extends
     if (calculator.computeAvailableContainers(Resources
             .add(node.getUnallocatedResource(), node.getTotalKillableResources()),
         minimumAllocation) <= 0) {
-      LOG.debug("This node " + node.getNodeID() + " doesn't have sufficient "
+      LOG.debug("This node {}", node.getNodeID() + " doesn't have sufficient "
           + "available or preemptible resource for minimum allocation");
       ActivitiesLogger.QUEUE.recordQueueActivity(activitiesManager, node,
           "", getRootQueue().getQueuePath(), ActivityState.REJECTED,
@@ -2141,7 +2141,7 @@ public class CapacityScheduler extends
       }
       break;
     default:
-      LOG.error("Invalid eventtype " + event.getType() + ". Ignoring!");
+      LOG.error("Invalid eventtype {}", event.getType() + ". Ignoring!");
     }
   }
 
@@ -2288,7 +2288,7 @@ public class CapacityScheduler extends
       NodeId nodeId = nodeInfo.getNodeID();
       FiCaSchedulerNode node = nodeTracker.getNode(nodeId);
       if (node == null) {
-        LOG.error("Attempting to remove non-existent node " + nodeId);
+        LOG.error("Attempting to remove non-existent node {}", nodeId);
         return;
       }
 
@@ -2604,7 +2604,7 @@ public class CapacityScheduler extends
       throws SchedulerDynamicEditException {
     writeLock.lock();
     try {
-      LOG.info("Removing queue: " + queue.getQueuePath());
+      LOG.info("Removing queue: {}", queue.getQueuePath());
       if (!((AbstractCSQueue)queue).isDynamicQueue()) {
         throw new SchedulerDynamicEditException(
             "The queue that we are asked "
@@ -2613,7 +2613,7 @@ public class CapacityScheduler extends
       }
 
       if (!((AbstractCSQueue) queue).isEligibleForAutoDeletion()) {
-        LOG.warn("Queue " + queue.getQueuePath() +
+        LOG.warn("Queue {}", queue.getQueuePath() +
             " is marked for deletion, but not eligible for deletion");
         return;
       }
@@ -2836,12 +2836,12 @@ public class CapacityScheduler extends
         LOG.error("Ambiguous queue reference: " + queueName
             + " please use full queue path instead.");
       } else {
-        LOG.error("Unknown queue: " + queueName);
+        LOG.error("Unknown queue: {}", queueName);
       }
       return getMaximumResourceCapability();
     }
     if (!(queue instanceof AbstractLeafQueue)) {
-      LOG.error("queue " + queueName + " is not an leaf queue");
+      LOG.error("queue {}", queueName + " is not an leaf queue");
       return getMaximumResourceCapability();
     }
 
@@ -2924,7 +2924,7 @@ public class CapacityScheduler extends
                         + applicationId + " for " + appPriority));
       }
 
-      LOG.info("Priority '" + appPriority.getPriority()
+      LOG.info("Priority '{}", appPriority.getPriority()
           + "' is acceptable in queue : " + queuePath + " for application: "
           + applicationId);
 
@@ -3453,7 +3453,7 @@ public class CapacityScheduler extends
         LOG.error("Ambiguous queue reference: " + queueName
             + " please use full queue path instead.");
       } else {
-        LOG.error("Unknown queue: " + queueName);
+        LOG.error("Unknown queue: {}", queueName);
       }
       return -1;
     }

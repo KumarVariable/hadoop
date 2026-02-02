@@ -125,7 +125,7 @@ public class DBManager implements Closeable {
         LOG.error("Error compacting database", e);
       }
       long duration = Time.monotonicNow() - start;
-      LOG.info("Full compaction cycle completed in " + duration + " msec");
+      LOG.info("Full compaction cycle completed in {}", duration + " msec");
     }
   }
 }

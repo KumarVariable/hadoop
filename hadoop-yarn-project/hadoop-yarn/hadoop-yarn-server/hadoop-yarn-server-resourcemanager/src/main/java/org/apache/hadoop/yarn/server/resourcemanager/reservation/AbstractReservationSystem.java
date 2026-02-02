@@ -259,7 +259,7 @@ public abstract class AbstractReservationSystem extends AbstractService
     if (planFollowerPolicyClassName == null) {
       return null;
     }
-    LOG.info("Using PlanFollowerPolicy: " + planFollowerPolicyClassName);
+    LOG.info("Using PlanFollowerPolicy: {}", planFollowerPolicyClassName);
     try {
       Class<?> planFollowerPolicyClazz =
           conf.getClassByName(planFollowerPolicyClassName);
@@ -390,7 +390,7 @@ public abstract class AbstractReservationSystem extends AbstractService
     try {
       ReservationId resId = ReservationId.newInstance(
           ResourceManager.getClusterTimeStamp(), resCounter.incrementAndGet());
-      LOG.info("Allocated new reservationId: " + resId);
+      LOG.info("Allocated new reservationId: {}", resId);
       return resId;
     } finally {
       writeLock.unlock();
@@ -465,7 +465,7 @@ public abstract class AbstractReservationSystem extends AbstractService
     ReservationSchedulerConfiguration reservationConfig =
         getReservationSchedulerConfiguration();
     String agentClassName = reservationConfig.getReservationAgent(new QueuePath(queueName));
-    LOG.info("Using Agent: " + agentClassName + " for queue: " + queueName);
+    LOG.info("Using Agent: {}", agentClassName + " for queue: " + queueName);
     try {
       Class<?> agentClazz = conf.getClassByName(agentClassName);
       if (ReservationAgent.class.isAssignableFrom(agentClazz)) {

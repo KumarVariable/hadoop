@@ -143,7 +143,7 @@ final class DefaultAMSProcessor implements ApplicationMasterServiceProcessor {
 
     RMApp app = getRmContext().getRMApps().get(
         applicationAttemptId.getApplicationId());
-    LOG.info("AM registration " + applicationAttemptId);
+    LOG.info("AM registration {}", applicationAttemptId);
     getRmContext().getDispatcher().getEventHandler()
         .handle(
             new RMAppAttemptRegistrationEvent(applicationAttemptId, request
@@ -195,7 +195,7 @@ final class DefaultAMSProcessor implements ApplicationMasterServiceProcessor {
           }
         }
         response.setNMTokensFromPreviousAttempts(nmTokens);
-        LOG.info("Application " + app.getApplicationId() + " retrieved "
+        LOG.info("Application {}", app.getApplicationId() + " retrieved "
             + transferredContainers.size() + " containers from previous"
             + " attempts and " + nmTokens.size() + " NM tokens.");
       }

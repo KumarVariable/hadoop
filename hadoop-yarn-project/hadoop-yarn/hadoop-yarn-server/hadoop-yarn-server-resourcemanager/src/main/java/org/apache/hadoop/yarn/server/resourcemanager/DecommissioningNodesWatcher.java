@@ -189,7 +189,7 @@ public class DecommissioningNodesWatcher {
   public synchronized void remove(NodeId nodeId) {
     DecommissioningNodeContext context = decomNodes.get(nodeId);
     if (context != null) {
-      LOG.info("remove " + nodeId + " in " + context.nodeState);
+      LOG.info("remove {}", nodeId + " in " + context.nodeState);
       decomNodes.remove(nodeId);
     }
   }
@@ -311,7 +311,7 @@ public class DecommissioningNodesWatcher {
         }
         if (rmNode.getState() == NodeState.DECOMMISSIONING &&
             checkReadyToBeDecommissioned(rmNode.getNodeID())) {
-          LOG.info("DECOMMISSIONING " + nodeId + " timeout");
+          LOG.info("DECOMMISSIONING {}", nodeId + " timeout");
           this.rmContext.getDispatcher().getEventHandler().handle(
               new RMNodeEvent(nodeId, RMNodeEventType.DECOMMISSION));
         }
@@ -379,7 +379,7 @@ public class DecommissioningNodesWatcher {
               (mclock.getTime() - rmApp.getStartTime()) / 1000));
         }
       }
-      LOG.debug("Decommissioning node: " + sb.toString());
+      LOG.debug("Decommissioning node: {}", sb.toString());
     }
   }
 }

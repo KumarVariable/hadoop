@@ -115,7 +115,7 @@ public class TestListCorruptFileBlocks {
       new Random(13L).nextBytes(buffer);
       channel.write(ByteBuffer.wrap(buffer), position);
       file.close();
-      LOG.info("Deliberately corrupting file " + metaFile.getName() +
+      LOG.info("Deliberately corrupting file {}", metaFile.getName() +
           " at offset " + position + " length " + corruptionLength);
 
       // read all files to trigger detection of corrupted replica
@@ -131,7 +131,7 @@ public class TestListCorruptFileBlocks {
 
       // fetch bad file list from namenode. There should be one file.
       badFiles = namenode.getNamesystem().listCorruptFileBlocks("/", null);
-      LOG.info("Namenode has bad files. " + badFiles.size());
+      LOG.info("Namenode has bad files. {}", badFiles.size());
       assertEquals(1, badFiles.size(),
           "Namenode has " + badFiles.size() + " bad files. " + "Expecting 1.");
       assertCorruptFilesCount(cluster, badFiles.size());
@@ -200,7 +200,7 @@ public class TestListCorruptFileBlocks {
       new Random(13L).nextBytes(buffer);
       channel.write(ByteBuffer.wrap(buffer), position);
       file.close();
-      LOG.info("Deliberately corrupting file " + metaFile.getName() +
+      LOG.info("Deliberately corrupting file {}", metaFile.getName() +
           " at offset " + position + " length " + corruptionLength);
 
       // read all files to trigger detection of corrupted replica
@@ -217,7 +217,7 @@ public class TestListCorruptFileBlocks {
       // fetch bad file list from namenode. There should be one file.
       badFiles = cluster.getNameNode().getNamesystem().
         listCorruptFileBlocks("/", null);
-      LOG.info("Namenode has bad files. " + badFiles.size());
+      LOG.info("Namenode has bad files. {}", badFiles.size());
       assertEquals(1, badFiles.size(),
           "Namenode has " + badFiles.size() + " bad files. " + "Expecting 1.");
       assertCorruptFilesCount(cluster, badFiles.size());
@@ -250,7 +250,7 @@ public class TestListCorruptFileBlocks {
       // fetch bad file list from namenode. There should be one file.
       badFiles = cluster.getNameNode().getNamesystem().
         listCorruptFileBlocks("/", null);
-      LOG.info("Namenode has bad files. " + badFiles.size());
+      LOG.info("Namenode has bad files. {}", badFiles.size());
       assertEquals(1, badFiles.size(),
           "Namenode has " + badFiles.size() + " bad files. " + "Expecting 1.");
       assertCorruptFilesCount(cluster, badFiles.size());
@@ -313,9 +313,9 @@ public class TestListCorruptFileBlocks {
           // (blocks.length > 0));
           for (File metadataFile : metadataFiles) {
             File blockFile = Block.metaToBlockFile(metadataFile);
-            LOG.info("Deliberately removing file " + blockFile.getName());
+            LOG.info("Deliberately removing file {}", blockFile.getName());
             assertTrue(blockFile.delete(), "Cannot remove file.");
-            LOG.info("Deliberately removing file " + metadataFile.getName());
+            LOG.info("Deliberately removing file {}", metadataFile.getName());
             assertTrue(metadataFile.delete(), "Cannot remove file.");
             // break;
           }
@@ -336,7 +336,7 @@ public class TestListCorruptFileBlocks {
           break;
       }
       // Validate we get all the corrupt files
-      LOG.info("Namenode has bad files. " + numCorrupt);
+      LOG.info("Namenode has bad files. {}", numCorrupt);
       assertEquals(3, numCorrupt);
       assertCorruptFilesCount(cluster, numCorrupt);
 
@@ -379,7 +379,7 @@ public class TestListCorruptFileBlocks {
   private int countPaths(RemoteIterator<Path> iter) throws IOException {
     int i = 0;
     while (iter.hasNext()) {
-      LOG.info("PATH: " + iter.next().toUri().getPath());
+      LOG.info("PATH: {}", iter.next().toUri().getPath());
       i++;
     }
     return i;
@@ -427,9 +427,9 @@ public class TestListCorruptFileBlocks {
         // (blocks.length > 0));
         for (File metadataFile : metadataFiles) {
           File blockFile = Block.metaToBlockFile(metadataFile);
-          LOG.info("Deliberately removing file " + blockFile.getName());
+          LOG.info("Deliberately removing file {}", blockFile.getName());
           assertTrue(blockFile.delete(), "Cannot remove file.");
-          LOG.info("Deliberately removing file " + metadataFile.getName());
+          LOG.info("Deliberately removing file {}", metadataFile.getName());
           assertTrue(metadataFile.delete(), "Cannot remove file.");
           // break;
         }
@@ -447,7 +447,7 @@ public class TestListCorruptFileBlocks {
           break;
       }
       // Validate we get all the corrupt files
-      LOG.info("Namenode has bad files. " + numCorrupt);
+      LOG.info("Namenode has bad files. {}", numCorrupt);
       assertEquals(3, numCorrupt);
       assertCorruptFilesCount(cluster, numCorrupt);
 
@@ -499,7 +499,7 @@ public class TestListCorruptFileBlocks {
         for (int j=0; j<=1; j++) {
           File storageDir = cluster.getInstanceStorageDir(i, j);
           File data_dir = MiniDFSCluster.getFinalizedDir(storageDir, bpid);
-          LOG.info("Removing files from " + data_dir);
+          LOG.info("Removing files from {}", data_dir);
           List<File> metadataFiles = MiniDFSCluster.getAllBlockMetadataFiles(
               data_dir);
           if (metadataFiles == null)
@@ -527,14 +527,14 @@ public class TestListCorruptFileBlocks {
         namenode.getNamesystem().listCorruptFileBlocks("/srcdat2", null);
         
        while (badFiles.size() < maxCorruptFileBlocks) {
-        LOG.info("# of corrupt files is: " + badFiles.size());
+        LOG.info("# of corrupt files is: {}", badFiles.size());
         Thread.sleep(10000);
         badFiles = namenode.getNamesystem().
           listCorruptFileBlocks("/srcdat2", null);
       }
       badFiles = namenode.getNamesystem().
         listCorruptFileBlocks("/srcdat2", null); 
-      LOG.info("Namenode has bad files. " + badFiles.size());
+      LOG.info("Namenode has bad files. {}", badFiles.size());
       assertEquals(maxCorruptFileBlocks, badFiles.size(), "Namenode has " + badFiles.size()
           + " bad files. " + "Expecting " + maxCorruptFileBlocks + ".");
 
@@ -593,9 +593,9 @@ public class TestListCorruptFileBlocks {
           continue;
         for (File metadataFile : metadataFiles) {
           File blockFile = Block.metaToBlockFile(metadataFile);
-          LOG.info("Deliberately removing file " + blockFile.getName());
+          LOG.info("Deliberately removing file {}", blockFile.getName());
           assertTrue(blockFile.delete(), "Cannot remove file.");
-          LOG.info("Deliberately removing file " + metadataFile.getName());
+          LOG.info("Deliberately removing file {}", metadataFile.getName());
           assertTrue(metadataFile.delete(), "Cannot remove file.");
         }
       }
@@ -612,7 +612,7 @@ public class TestListCorruptFileBlocks {
           break;
       }
       // Validate we get all the corrupt files
-      LOG.info("Namenode has bad files. " + numCorrupt);
+      LOG.info("Namenode has bad files. {}", numCorrupt);
       assertEquals(3, numCorrupt, "Failed to get corrupt files!");
 
       util.cleanup(fs, "corruptData");

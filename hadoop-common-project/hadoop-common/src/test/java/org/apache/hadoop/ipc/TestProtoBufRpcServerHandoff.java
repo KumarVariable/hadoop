@@ -77,7 +77,7 @@ public class TestProtoBufRpcServerHandoff {
 
     address = server.getListenerAddress();
     long serverStartTime = System.currentTimeMillis();
-    LOG.info("Server started at: " + address + " at time: " + serverStartTime);
+    LOG.info("Server started at: {}", address + " at time: " + serverStartTime);
   }
 
   @Test

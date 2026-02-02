@@ -88,7 +88,7 @@ public class TestWebHdfsDataLocality {
       final NameNode namenode = cluster.getNameNode();
       final DatanodeManager dm = namenode.getNamesystem().getBlockManager(
           ).getDatanodeManager();
-      LOG.info("dm=" + dm);
+      LOG.info("dm={}", dm);
   
       final long blocksize = DFSConfigKeys.DFS_BLOCK_SIZE_DEFAULT;
       final String f = "/foo";
@@ -172,7 +172,7 @@ public class TestWebHdfsDataLocality {
       final NameNode namenode = cluster.getNameNode();
       final DatanodeManager dm = namenode.getNamesystem().getBlockManager(
           ).getDatanodeManager();
-      LOG.info("dm=" + dm);
+      LOG.info("dm={}", dm);
   
       final long blocksize = DFSConfigKeys.DFS_BLOCK_SIZE_DEFAULT;
       final String f = "/foo";

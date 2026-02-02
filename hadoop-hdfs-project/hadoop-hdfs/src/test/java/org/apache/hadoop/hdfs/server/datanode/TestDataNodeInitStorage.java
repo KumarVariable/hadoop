@@ -62,7 +62,7 @@ public class TestDataNodeInitStorage {
     // the DatanodeUuid is initialized.
     public SimulatedFsDatasetVerifier(DataStorage storage, Configuration conf) {
       super(storage, conf);
-      LOG.info("Assigned DatanodeUuid is " + storage.getDatanodeUuid());
+      LOG.info("Assigned DatanodeUuid is {}", storage.getDatanodeUuid());
       assert(storage.getDatanodeUuid() != null);
       assert(storage.getDatanodeUuid().length() != 0);
     }

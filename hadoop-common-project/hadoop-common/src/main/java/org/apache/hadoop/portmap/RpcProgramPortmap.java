@@ -94,7 +94,7 @@ final class RpcProgramPortmap extends IdleStateHandler {
     PortmapMapping mapping = PortmapRequest.mapping(in);
     String key = PortmapMapping.key(mapping);
     if (LOG.isDebugEnabled()) {
-      LOG.debug("Portmap set key=" + key);
+      LOG.debug("Portmap set key={}", key);
     }
 
     map.put(key, mapping);
@@ -112,7 +112,7 @@ final class RpcProgramPortmap extends IdleStateHandler {
     String key = PortmapMapping.key(mapping);
 
     if (LOG.isDebugEnabled())
-      LOG.debug("Portmap remove key=" + key);
+      LOG.debug("Portmap remove key={}", key);
 
     map.remove(key);
     return PortmapResponse.booleanReply(out, xid, true);
@@ -128,17 +128,17 @@ final class RpcProgramPortmap extends IdleStateHandler {
     PortmapMapping mapping = PortmapRequest.mapping(in);
     String key = PortmapMapping.key(mapping);
     if (LOG.isDebugEnabled()) {
-      LOG.debug("Portmap GETPORT key=" + key + " " + mapping);
+      LOG.debug("Portmap GETPORT key={}", key + " " + mapping);
     }
     PortmapMapping value = map.get(key);
     int res = 0;
     if (value != null) {
       res = value.getPort();
       if (LOG.isDebugEnabled()) {
-        LOG.debug("Found mapping for key: " + key + " port:" + res);
+        LOG.debug("Found mapping for key: {}", key + " port:" + res);
       }
     } else {
-      LOG.warn("Warning, no mapping for key: " + key);
+      LOG.warn("Warning, no mapping for key: {}", key);
     }
     return PortmapResponse.intReply(out, xid, res);
   }
@@ -178,7 +178,7 @@ final class RpcProgramPortmap extends IdleStateHandler {
     } else if (portmapProc == PMAPPROC_GETVERSADDR) {
       out = getport(xid, in, out);
     } else {
-      LOG.info("PortmapHandler unknown rpc procedure=" + portmapProc);
+      LOG.info("PortmapHandler unknown rpc procedure={}", portmapProc);
       RpcAcceptedReply reply = RpcAcceptedReply.getInstance(xid,
           RpcAcceptedReply.AcceptState.PROC_UNAVAIL, new VerifierNone());
       reply.write(out);

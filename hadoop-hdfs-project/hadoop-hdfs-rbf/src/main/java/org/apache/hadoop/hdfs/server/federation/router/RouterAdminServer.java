@@ -553,7 +553,7 @@ public class RouterAdminServer extends AbstractService
       safeModeService.setManualSafeMode(false);
       success = verifySafeMode(false);
       if (success) {
-        LOG.info("STATE* Safe mode is OFF.\n" + "It was turned off manually.");
+        LOG.info("STATE* Safe mode is OFF.\n{}", "It was turned off manually.");
       } else {
         LOG.error("Unable to leave safemode.");
       }

@@ -175,7 +175,7 @@ public class TestBlockReplacement {
            + " does not contain the block " + b);
       assertFalse(replaceBlock(b, source, newNode, proxies.get(0)));
       // case 2: destination already contains the block
-      LOG.info("Testcase 2: Destination " + proxies.get(1)
+      LOG.info("Testcase 2: Destination {}", proxies.get(1)
           + " contains the block " + b);
       assertFalse(replaceBlock(b, source, proxies.get(0), proxies.get(1)));
       // case 3: correct case
@@ -190,7 +190,7 @@ public class TestBlockReplacement {
           DEFAULT_BLOCK_SIZE, REPLICATION_FACTOR, client);
       // case 4: proxies.get(0) is not a valid del hint
       // expect either source or newNode replica to be deleted instead
-      LOG.info("Testcase 4: invalid del hint " + proxies.get(0) );
+      LOG.info("Testcase 4: invalid del hint {}", proxies.get(0) );
       assertTrue(replaceBlock(b, proxies.get(0), proxies.get(1), source));
       // after cluster has time to resolve the over-replication,
       // block locations should contain any 3 of the blocks, since after the
@@ -253,7 +253,7 @@ public class TestBlockReplacement {
       // Mock FsDatasetSpi#getPinning to show that the block is pinned.
       for (int i = 0; i < cluster.getDataNodes().size(); i++) {
         DataNode dn = cluster.getDataNodes().get(i);
-        LOG.info("Simulate block pinning in datanode " + dn);
+        LOG.info("Simulate block pinning in datanode {}", dn);
         InternalDataNodeTestUtils.mockDatanodeBlkPinning(dn, true);
       }
 
@@ -338,7 +338,7 @@ public class TestBlockReplacement {
         for (DatanodeInfo node : includeNodes) {
           if (!nodeLocations.contains(node) ) {
             notDone=true; 
-            LOG.info("Block is not located at " + node );
+            LOG.info("Block is not located at {}", node );
             break;
           }
         }
@@ -350,8 +350,8 @@ public class TestBlockReplacement {
           expectedNodesList += dn + ", ";
         for (DatanodeInfo dn : nodes) 
           currentNodesList += dn + ", ";
-        LOG.info("Expected replica nodes are: " + expectedNodesList);
-        LOG.info("Current actual replica nodes are: " + currentNodesList);
+        LOG.info("Expected replica nodes are: {}", expectedNodesList);
+        LOG.info("Current actual replica nodes are: {}", currentNodesList);
         throw new TimeoutException(
             "Did not achieve expected replication to expected nodes "
             + "after more than " + TIMEOUT + " msec.  See logs for details.");

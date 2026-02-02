@@ -119,7 +119,7 @@ public class TestZKRMStateStorePerf extends RMStateStoreTestBase
   @SuppressWarnings("unchecked")
   @Override
   public int run(String[] args) {
-    LOG.info("Starting ZKRMStateStorePerf ver." + version);
+    LOG.info("Starting ZKRMStateStorePerf ver.{}", version);
 
     int numApp = ZK_PERF_NUM_APP_DEFAULT;
     int numAppAttemptPerApp = ZK_PERF_NUM_APPATTEMPT_PER_APP;

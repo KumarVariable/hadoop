@@ -100,7 +100,7 @@ public class TestAccessControlList {
       return;
     }
 
-    LOG.info("Testing netgroups using: " + groupMappingClassName);
+    LOG.info("Testing netgroups using: {}", groupMappingClassName);
 
     Configuration conf = new Configuration();
     conf.set(CommonConfigurationKeysPublic.HADOOP_SECURITY_GROUP_MAPPING,

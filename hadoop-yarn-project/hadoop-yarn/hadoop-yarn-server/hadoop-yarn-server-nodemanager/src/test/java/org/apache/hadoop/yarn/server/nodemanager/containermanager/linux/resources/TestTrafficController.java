@@ -164,7 +164,7 @@ public class TestTrafficController {
               ADD_ROOT_CLASS_CMD, ADD_DEFAULT_CLASS_CMD, ADD_YARN_CLASS_CMD));
     } catch (ResourceHandlerException | PrivilegedOperationException |
         IOException e) {
-      LOG.error("Unexpected exception: " + e);
+      LOG.error("Unexpected exception: {}", e);
       fail("Caught unexpected exception: "
           + e.getClass().getSimpleName());
     }
@@ -216,7 +216,7 @@ public class TestTrafficController {
               ADD_ROOT_CLASS_CMD, ADD_DEFAULT_CLASS_CMD, ADD_YARN_CLASS_CMD));
     } catch (ResourceHandlerException | PrivilegedOperationException |
         IOException e) {
-      LOG.error("Unexpected exception: " + e);
+      LOG.error("Unexpected exception: {}", e);
       fail("Caught unexpected exception: "
           + e.getClass().getSimpleName());
     }
@@ -242,7 +242,7 @@ public class TestTrafficController {
         //expected
       }
     } catch (ResourceHandlerException e) {
-      LOG.error("Unexpected exception: " + e);
+      LOG.error("Unexpected exception: {}", e);
       fail("Caught unexpected exception: "
           + e.getClass().getSimpleName());
     }
@@ -317,7 +317,7 @@ public class TestTrafficController {
           PrivilegedOperation.OperationType.TC_MODIFY_STATE,
           Arrays.asList(expectedDeleteClassCmd));
     } catch (ResourceHandlerException | IOException e) {
-      LOG.error("Unexpected exception: " + e);
+      LOG.error("Unexpected exception: {}", e);
       fail("Caught unexpected exception: "
           + e.getClass().getSimpleName());
     }

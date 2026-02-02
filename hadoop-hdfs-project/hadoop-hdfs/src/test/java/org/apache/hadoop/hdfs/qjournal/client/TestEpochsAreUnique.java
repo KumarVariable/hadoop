@@ -96,7 +96,7 @@ public class TestEpochsAreUnique {
             qjm.close();
           }
         }
-        LOG.info("Created epoch " + newEpoch);
+        LOG.info("Created epoch {}", newEpoch);
         assertTrue(newEpoch > prevEpoch, "New epoch " + newEpoch
             + " should be greater than previous " + prevEpoch);
         prevEpoch = newEpoch;

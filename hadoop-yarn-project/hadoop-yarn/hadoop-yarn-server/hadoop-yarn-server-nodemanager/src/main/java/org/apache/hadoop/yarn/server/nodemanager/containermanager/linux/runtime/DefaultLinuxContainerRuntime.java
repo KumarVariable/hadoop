@@ -303,7 +303,7 @@ public class DefaultLinuxContainerRuntime implements LinuxContainerRuntime {
         return commandFile.toString();
       }
     } catch (IOException e) {
-      LOG.warn("Unable to write command to " + cmdDir);
+      LOG.warn("Unable to write command to {}", cmdDir);
       throw new ContainerExecutionException(e);
     }
   }

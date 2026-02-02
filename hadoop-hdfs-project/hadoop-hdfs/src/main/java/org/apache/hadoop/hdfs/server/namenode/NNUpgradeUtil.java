@@ -56,7 +56,7 @@ public abstract class NNUpgradeUtil {
       StorageInfo prevStorage, int targetLayoutVersion) throws IOException {
     File prevDir = sd.getPreviousDir();
     if (!prevDir.exists()) {  // use current directory then
-      LOG.info("Storage directory " + sd.getRoot()
+      LOG.info("Storage directory {}", sd.getRoot()
                + " does not contain previous fs state.");
       // read and verify consistency with other directories
       storage.readProperties(sd);
@@ -88,18 +88,18 @@ public abstract class NNUpgradeUtil {
   static void doFinalize(StorageDirectory sd) throws IOException {
     File prevDir = sd.getPreviousDir();
     if (!prevDir.exists()) { // already discarded
-      LOG.info("Directory " + prevDir + " does not exist.");
-      LOG.info("Finalize upgrade for " + sd.getRoot()+ " is not required.");
+      LOG.info("Directory {}", prevDir + " does not exist.");
+      LOG.info("Finalize upgrade for {}", sd.getRoot()+ " is not required.");
       return;
     }
-    LOG.info("Finalizing upgrade of storage directory " + sd.getRoot());
+    LOG.info("Finalizing upgrade of storage directory {}", sd.getRoot());
     Preconditions.checkState(sd.getCurrentDir().exists(),
         "Current directory must exist.");
     final File tmpDir = sd.getFinalizedTmp();
     // rename previous to tmp and remove
     NNStorage.rename(prevDir, tmpDir);
     NNStorage.deleteDir(tmpDir);
-    LOG.info("Finalize upgrade for " + sd.getRoot()+ " is complete.");
+    LOG.info("Finalize upgrade for {}", sd.getRoot()+ " is complete.");
   }
   
   /**
@@ -115,7 +115,7 @@ public abstract class NNUpgradeUtil {
    */
   static void doPreUpgrade(Configuration conf, StorageDirectory sd)
       throws IOException {
-    LOG.info("Starting upgrade of storage directory " + sd.getRoot());
+    LOG.info("Starting upgrade of storage directory {}", sd.getRoot());
 
     // rename current to tmp
     renameCurToTmp(sd);
@@ -182,7 +182,7 @@ public abstract class NNUpgradeUtil {
    */
   public static void doUpgrade(StorageDirectory sd, Storage storage)
       throws IOException {
-    LOG.info("Performing upgrade of storage directory " + sd.getRoot());
+    LOG.info("Performing upgrade of storage directory {}", sd.getRoot());
     try {
       // Write the version file, since saveFsImage only makes the
       // fsimage_<txid>, and the directory is otherwise empty.
@@ -198,7 +198,7 @@ public abstract class NNUpgradeUtil {
       // rename tmp to previous
       NNStorage.rename(tmpDir, prevDir);
     } catch (IOException ioe) {
-      LOG.error("Unable to rename temp to previous for " + sd.getRoot(), ioe);
+      LOG.error("Unable to rename temp to previous for {}", sd.getRoot(), ioe);
       throw ioe;
     }
   }
@@ -232,7 +232,7 @@ public abstract class NNUpgradeUtil {
 
     // delete tmp dir
     NNStorage.deleteDir(tmpDir);
-    LOG.info("Rollback of " + sd.getRoot() + " is complete.");
+    LOG.info("Rollback of {}", sd.getRoot() + " is complete.");
   }
   
 }

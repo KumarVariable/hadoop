@@ -242,7 +242,7 @@ public class DistributedOpportunisticContainerAllocator
         numAllocated++;
         updateMetrics(loopIndex);
         allocatedNodes.add(rNodeHost);
-        LOG.info("Allocated [" + container.getId() + "] as opportunistic at " +
+        LOG.info("Allocated [{}", container.getId() + "] as opportunistic at " +
             "location [" + location + "]");
         if (numAllocated >= toAllocate) {
           break;

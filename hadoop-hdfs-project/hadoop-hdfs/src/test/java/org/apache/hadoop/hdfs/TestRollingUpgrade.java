@@ -176,8 +176,8 @@ public class TestRollingUpgrade {
     final File nn1Dir = new File(nnDirPrefix + "image1");
     final File nn2Dir = new File(nnDirPrefix + "image2");
 
-    LOG.info("nn1Dir=" + nn1Dir);
-    LOG.info("nn2Dir=" + nn2Dir);
+    LOG.info("nn1Dir={}", nn1Dir);
+    LOG.info("nn2Dir={}", nn2Dir);
 
     final Configuration conf = new HdfsConfiguration();
     try (MiniJournalCluster mjc = new MiniJournalCluster.Builder(conf, baseDir.toFile())
@@ -227,7 +227,7 @@ public class TestRollingUpgrade {
           dfs.setSafeMode(SafeModeAction.ENTER);
           info1 = dfs.rollingUpgrade(RollingUpgradeAction.PREPARE);
           dfs.setSafeMode(SafeModeAction.LEAVE);
-          LOG.info("START\n" + info1);
+          LOG.info("START\n{}", info1);
 
           //query rolling upgrade
           assertEquals(info1, dfs.rollingUpgrade(RollingUpgradeAction.QUERY));

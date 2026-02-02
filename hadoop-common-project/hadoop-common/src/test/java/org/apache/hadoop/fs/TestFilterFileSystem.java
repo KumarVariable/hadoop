@@ -173,7 +173,7 @@ public class TestFilterFileSystem {
         try {
           FilterFileSystem.class.getDeclaredMethod(m.getName(),
               m.getParameterTypes());
-          LOG.error("FilterFileSystem MUST NOT implement " + m);
+          LOG.error("FilterFileSystem MUST NOT implement {}", m);
           errors++;
         } catch (NoSuchMethodException ex) {
           // Expected
@@ -182,7 +182,7 @@ public class TestFilterFileSystem {
         try{
           FilterFileSystem.class.getDeclaredMethod(m.getName(), m.getParameterTypes());
         } catch(NoSuchMethodException exc2){
-          LOG.error("FilterFileSystem MUST implement " + m);
+          LOG.error("FilterFileSystem MUST implement {}", m);
           errors++;
         }
       }

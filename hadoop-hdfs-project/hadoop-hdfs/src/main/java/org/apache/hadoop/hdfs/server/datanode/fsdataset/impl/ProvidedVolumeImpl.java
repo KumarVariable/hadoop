@@ -143,7 +143,7 @@ class ProvidedVolumeImpl extends FsVolumeImpl {
       this.df = new ProvidedVolumeDF();
       bpVolumeMap.initBlockPool(bpid);
       this.numRetries = conf.getInt(DFS_PROVIDED_ALIASMAP_LOAD_RETRIES, 0);
-      LOG.info("Created alias map using class: " + aliasMap.getClass());
+      LOG.info("Created alias map using class: {}", aliasMap.getClass());
     }
 
     BlockAliasMap<FileRegion> getBlockAliasMap() {
@@ -206,7 +206,7 @@ class ProvidedVolumeImpl extends FsVolumeImpl {
             incrNumBlocks();
             incDfsUsed(region.getBlock().getNumBytes());
           } else {
-            LOG.warn("A block with id " + newReplica.getBlockId()
+            LOG.warn("A block with id {}", newReplica.getBlockId()
                 + " exists locally. Skipping PROVIDED replica");
           }
         }
@@ -523,7 +523,7 @@ class ProvidedVolumeImpl extends FsVolumeImpl {
   void getVolumeMap(ReplicaMap volumeMap,
       final RamDiskReplicaTracker ramDiskReplicaMap)
           throws IOException {
-    LOG.info("Creating volumemap for provided volume " + this);
+    LOG.info("Creating volumemap for provided volume {}", this);
     for (ProvidedBlockPoolSlice s : bpSlices.values()) {
       s.fetchVolumeMap(volumeMap, ramDiskReplicaMap, remoteFS);
     }

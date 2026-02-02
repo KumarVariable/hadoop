@@ -237,7 +237,7 @@ public class Application {
     }
     tasks.add(task);
     
-    LOG.info("Added task " + task.getTaskId() + " to application " + 
+    LOG.info("Added task {}", task.getTaskId() + " to application " + 
         applicationId + " at priority " + schedulerKey.getPriority());
     
     LOG.debug("addTask: application={} #asks={}", applicationId, ask.size());
@@ -277,7 +277,7 @@ public class Application {
     
     Resources.subtractFrom(used, requestSpec.get(task.getSchedulerKey()));
     
-    LOG.info("Finished task " + task.getTaskId() + 
+    LOG.info("Finished task {}", task.getTaskId() + 
         " of application " + applicationId + 
         " on node " + nodeManager.getHostName() + 
         ", currently using " + used + " resources");
@@ -305,7 +305,7 @@ public class Application {
     ask.add(ResourceRequest.clone(request));
 
     if (LOG.isDebugEnabled()) {
-      LOG.debug("addResourceRequest: applicationId=" + applicationId.getId()
+      LOG.debug("addResourceRequest: applicationId={}", applicationId.getId()
           + " priority=" + schedulerKey.getPriority().getPriority()
           + " resourceName=" + resourceName + " capability=" + capability
           + " numContainers=" + request.getNumContainers()
@@ -330,7 +330,7 @@ public class Application {
         new ContainerUpdates());
 
     if (LOG.isInfoEnabled()) {
-      LOG.info("-=======" + applicationAttemptId + System.lineSeparator() +
+      LOG.info("-======={}", applicationAttemptId + System.lineSeparator() +
           "----------" + resourceManager.getRMContext().getRMApps()
               .get(applicationId).getRMAppAttempt(applicationAttemptId));
     }
@@ -394,7 +394,7 @@ public class Application {
             // Track application resource usage
             Resources.addTo(used, container.getResource());
 
-            LOG.info("Assigned container (" + container + ") of type " + type +
+            LOG.info("Assigned container ({}", container + ") of type " + type +
                 " to task " + task.getTaskId() + " at priority " +
                 schedulerKey.getPriority() +
                 " on node " + nodeManager.getHostName() +

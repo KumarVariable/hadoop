@@ -59,7 +59,7 @@ public class SchedulingMonitor extends AbstractService {
   }
 
   public void serviceInit(Configuration conf) throws Exception {
-    LOG.info("Initializing SchedulingMonitor=" + getName());
+    LOG.info("Initializing SchedulingMonitor={}", getName());
     scheduleEditPolicy.init(conf, rmContext, rmContext.getScheduler());
     this.monitorInterval = scheduleEditPolicy.getMonitoringInterval();
     super.serviceInit(conf);
@@ -67,7 +67,7 @@ public class SchedulingMonitor extends AbstractService {
 
   @Override
   public void serviceStart() throws Exception {
-    LOG.info("Starting SchedulingMonitor=" + getName());
+    LOG.info("Starting SchedulingMonitor={}", getName());
     assert !stopped : "starting when already stopped";
     ses = Executors.newSingleThreadScheduledExecutor(new ThreadFactory() {
       public Thread newThread(Runnable r) {
@@ -89,7 +89,7 @@ public class SchedulingMonitor extends AbstractService {
   public void serviceStop() throws Exception {
     stopped = true;
     if (handler != null) {
-      LOG.info("Stop " + getName());
+      LOG.info("Stop {}", getName());
       handler.cancel(true);
       ses.shutdown();
     }

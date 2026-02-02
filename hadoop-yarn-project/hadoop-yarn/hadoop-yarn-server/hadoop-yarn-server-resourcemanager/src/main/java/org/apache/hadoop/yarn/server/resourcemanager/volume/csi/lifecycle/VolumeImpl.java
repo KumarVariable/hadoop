@@ -195,7 +195,7 @@ public class VolumeImpl implements Volume {
         return;
       }
 
-      LOG.info("Processing volume event, type=" + event.getType().name()
+      LOG.info("Processing volume event, type={}", event.getType().name()
           + ", volumeId=" + volumeId.toString());
 
       VolumeState oldState = null;

@@ -136,7 +136,7 @@ public class TestSequenceFile {
         "test.bc.seq"));
  
     int seed = new Random().nextInt();
-    LOG.info("Seed = " + seed);
+    LOG.info("Seed = {}", seed);
 
     FileSystem fs = FileSystem.getLocal(conf);
     try {
@@ -225,7 +225,7 @@ public class TestSequenceFile {
   @SuppressWarnings("deprecation")
   private void readTest(FileSystem fs, int count, int seed, Path file)
     throws IOException {
-    LOG.debug("reading " + count + " records");
+    LOG.debug("reading {}", count + " records");
     SequenceFile.Reader reader = new SequenceFile.Reader(fs, file, conf);
     RandomDatum.Generator generator = new RandomDatum.Generator(seed);
 
@@ -260,17 +260,17 @@ public class TestSequenceFile {
             throw new RuntimeException("wrong value at " + i);
         }
       } catch (IOException ioe) {
-        LOG.info("Problem on row " + i);
-        LOG.info("Expected key = " + key);
-        LOG.info("Expected len = " + key.getLength());
-        LOG.info("Actual key = " + k);
-        LOG.info("Actual len = " + k.getLength());
-        LOG.info("Expected value = " + value);
-        LOG.info("Expected len = " + value.getLength());
-        LOG.info("Actual value = " + v);
-        LOG.info("Actual len = " + v.getLength());
-        LOG.info("Key equals: " + k.equals(key));
-        LOG.info("value equals: " + v.equals(value));
+        LOG.info("Problem on row {}", i);
+        LOG.info("Expected key = {}", key);
+        LOG.info("Expected len = {}", key.getLength());
+        LOG.info("Actual key = {}", k);
+        LOG.info("Actual len = {}", k.getLength());
+        LOG.info("Expected value = {}", value);
+        LOG.info("Expected len = {}", value.getLength());
+        LOG.info("Actual value = {}", v);
+        LOG.info("Actual len = {}", v.getLength());
+        LOG.info("Key equals: {}", k.equals(key));
+        LOG.info("value equals: {}", v.equals(value));
         throw ioe;
       }
 
@@ -284,15 +284,15 @@ public class TestSequenceFile {
     throws IOException {
     fs.delete(new Path(file+".sorted"), true);
     SequenceFile.Sorter sorter = newSorter(fs, fast, megabytes, factor);
-    LOG.debug("sorting " + count + " records");
+    LOG.debug("sorting {}", count + " records");
     sorter.sort(file, file.suffix(".sorted"));
-    LOG.info("done sorting " + count + " debug");
+    LOG.info("done sorting {}", count + " debug");
   }
 
   @SuppressWarnings("deprecation")
   private void checkSort(FileSystem fs, int count, int seed, Path file)
     throws IOException {
-    LOG.info("sorting " + count + " records in memory for debug");
+    LOG.info("sorting {}", count + " records in memory for debug");
     RandomDatum.Generator generator = new RandomDatum.Generator(seed);
     SortedMap<RandomDatum, RandomDatum> map =
       new TreeMap<RandomDatum, RandomDatum>();
@@ -303,7 +303,7 @@ public class TestSequenceFile {
       map.put(key, value);
     }
 
-    LOG.debug("checking order of " + count + " records");
+    LOG.debug("checking order of {}", count + " records");
     RandomDatum k = new RandomDatum();
     RandomDatum v = new RandomDatum();
     Iterator<Map.Entry<RandomDatum, RandomDatum>> iterator =
@@ -324,7 +324,7 @@ public class TestSequenceFile {
     }
 
     reader.close();
-    LOG.debug("sucessfully checked " + count + " records");
+    LOG.debug("sucessfully checked {}", count + " records");
   }
 
   @SuppressWarnings("deprecation")
@@ -362,11 +362,11 @@ public class TestSequenceFile {
       writers[i].close();
 
     for (int i = 0; i < factor; i++) {
-      LOG.debug("sorting file " + i + " with " + count/factor + " records");
+      LOG.debug("sorting file {}", i + " with " + count/factor + " records");
       newSorter(fs, fast, megabytes, factor).sort(names[i], sortedNames[i]);
     }
 
-    LOG.info("merging " + factor + " files with " + count/factor + " debug");
+    LOG.info("merging {}", factor + " files with " + count/factor + " debug");
     fs.delete(new Path(file+".sorted"), true);
     newSorter(fs, fast, megabytes, factor)
       .merge(sortedNames, file.suffix(".sorted"));
@@ -413,8 +413,8 @@ public class TestSequenceFile {
       writeMetadataTest(fs, count, seed, file, CompressionType.NONE, null, theMetadata);
       SequenceFile.Metadata aMetadata = readMetadata(fs, file);
       if (!theMetadata.equals(aMetadata)) {
-        LOG.info("The original metadata:\n" + theMetadata.toString());
-        LOG.info("The retrieved metadata:\n" + aMetadata.toString());
+        LOG.info("The original metadata:\n{}", theMetadata.toString());
+        LOG.info("The retrieved metadata:\n{}", aMetadata.toString());
         throw new RuntimeException("metadata not match:  " + 1);
       }
       // SequenceFile.RecordCompressWriter
@@ -422,8 +422,8 @@ public class TestSequenceFile {
                         codec, theMetadata);
       aMetadata = readMetadata(fs, recordCompressedFile);
       if (!theMetadata.equals(aMetadata)) {
-        LOG.info("The original metadata:\n" + theMetadata.toString());
-        LOG.info("The retrieved metadata:\n" + aMetadata.toString());
+        LOG.info("The original metadata:\n{}", theMetadata.toString());
+        LOG.info("The retrieved metadata:\n{}", aMetadata.toString());
         throw new RuntimeException("metadata not match:  " + 2);
       }
       // SequenceFile.BlockCompressWriter
@@ -431,16 +431,16 @@ public class TestSequenceFile {
                         codec, theMetadata);
       aMetadata =readMetadata(fs, blockCompressedFile);
       if (!theMetadata.equals(aMetadata)) {
-        LOG.info("The original metadata:\n" + theMetadata.toString());
-        LOG.info("The retrieved metadata:\n" + aMetadata.toString());
+        LOG.info("The original metadata:\n{}", theMetadata.toString());
+        LOG.info("The retrieved metadata:\n{}", aMetadata.toString());
         throw new RuntimeException("metadata not match:  " + 3);
       }
       // SequenceFile.Sorter
       sortMetadataTest(fs, file, sortedFile, theMetadata);
       aMetadata = readMetadata(fs, recordCompressedFile);
       if (!theMetadata.equals(aMetadata)) {
-        LOG.info("The original metadata:\n" + theMetadata.toString());
-        LOG.info("The retrieved metadata:\n" + aMetadata.toString());
+        LOG.info("The original metadata:\n{}", theMetadata.toString());
+        LOG.info("The retrieved metadata:\n{}", aMetadata.toString());
         throw new RuntimeException("metadata not match:  " + 4);
       }
     } finally {
@@ -453,7 +453,7 @@ public class TestSequenceFile {
   @SuppressWarnings("deprecation")
   private SequenceFile.Metadata readMetadata(FileSystem fs, Path file)
     throws IOException {
-    LOG.info("reading file: " + file.toString());
+    LOG.info("reading file: {}", file.toString());
     SequenceFile.Reader reader = new SequenceFile.Reader(fs, file, conf);
     SequenceFile.Metadata meta = reader.getMetadata(); 
     reader.close();
@@ -484,7 +484,7 @@ public class TestSequenceFile {
   private void sortMetadataTest(FileSystem fs, Path unsortedFile, Path sortedFile, SequenceFile.Metadata metadata)
     throws IOException {
     fs.delete(sortedFile, true);
-    LOG.info("sorting: " + unsortedFile + " to: " + sortedFile);
+    LOG.info("sorting: {}", unsortedFile + " to: " + sortedFile);
     final WritableComparator comparator = WritableComparator.get(RandomDatum.class);
     SequenceFile.Sorter sorter = new SequenceFile.Sorter(fs, comparator, RandomDatum.class, RandomDatum.class, conf, metadata);
     sorter.sort(new Path[] { unsortedFile }, sortedFile, false);
@@ -937,18 +937,18 @@ public class TestSequenceFile {
       
       fs = file.getFileSystem(test.conf);
 
-      LOG.info("count = " + count);
-      LOG.info("megabytes = " + megabytes);
-      LOG.info("factor = " + factor);
-      LOG.info("create = " + create);
-      LOG.info("seed = " + seed);
-      LOG.info("rwonly = " + rwonly);
-      LOG.info("check = " + check);
-      LOG.info("fast = " + fast);
-      LOG.info("merge = " + merge);
-      LOG.info("compressType = " + compressType);
-      LOG.info("compressionCodec = " + compressionCodec);
-      LOG.info("file = " + file);
+      LOG.info("count = {}", count);
+      LOG.info("megabytes = {}", megabytes);
+      LOG.info("factor = {}", factor);
+      LOG.info("create = {}", create);
+      LOG.info("seed = {}", seed);
+      LOG.info("rwonly = {}", rwonly);
+      LOG.info("check = {}", check);
+      LOG.info("fast = {}", fast);
+      LOG.info("merge = {}", merge);
+      LOG.info("compressType = {}", compressType);
+      LOG.info("compressionCodec = {}", compressionCodec);
+      LOG.info("file = {}", file);
 
       if (rwonly && (!create || merge || fast)) {
         System.err.println(usage);

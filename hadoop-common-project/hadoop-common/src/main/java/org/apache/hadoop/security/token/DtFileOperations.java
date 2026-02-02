@@ -214,7 +214,7 @@ public final class DtFileOperations {
       Token<?> aliasedToken = token.copyToken();
       aliasedToken.setService(alias);
       creds.addToken(alias, aliasedToken);
-      LOG.info("Add token with service " + alias);
+      LOG.info("Add token with service {}", alias);
     }
     doFormattedWrite(tokenFile, fileFormat, creds, conf);
   }
@@ -281,7 +281,7 @@ public final class DtFileOperations {
       if (matchAlias(token, alias)) {
         if (token.isManaged() && cancel) {
           token.cancel(conf);
-          LOG.info("Canceled " + token.getKind() + ":" + token.getService());
+          LOG.info("Canceled {}", token.getKind() + ":" + token.getService());
         }
       } else {
         newCreds.addToken(token.getService(), token);
@@ -305,7 +305,7 @@ public final class DtFileOperations {
     for (Token<?> token : creds.getAllTokens()) {
       if (token.isManaged() && matchAlias(token, alias)) {
         long result = token.renew(conf);
-        LOG.info("Renewed" + token.getKind() + ":" + token.getService() +
+        LOG.info("Renewed{}", token.getKind() + ":" + token.getService() +
                  " until " + formatDate(result));
       }
     }

@@ -253,8 +253,8 @@ public class KMSBenchmark implements Tool {
     }
 
     long getAverageTime() {
-      LOG.info("getAverageTime, cumulativeTime = " + cumulativeTime);
-      LOG.info("getAverageTime, numOpsExecuted = " + numOpsExecuted);
+      LOG.info("getAverageTime, cumulativeTime = {}", cumulativeTime);
+      LOG.info("getAverageTime, numOpsExecuted = {}", numOpsExecuted);
       return numOpsExecuted == 0? 0 : cumulativeTime/numOpsExecuted;
     }
 
@@ -315,11 +315,11 @@ public class KMSBenchmark implements Tool {
     }
 
     void printStats() {
-      LOG.info("--- " + getOpName() + " stats  ---");
-      LOG.info("# operations: " + getNumOpsExecuted());
-      LOG.info("Elapsed Time: " + getElapsedTime());
-      LOG.info(" Ops per sec: " + getOpsPerSecond());
-      LOG.info("Average Time: " + getAverageTime());
+      LOG.info("--- {}", getOpName() + " stats  ---");
+      LOG.info("# operations: {}", getNumOpsExecuted());
+      LOG.info("Elapsed Time: {}", getElapsedTime());
+      LOG.info(" Ops per sec: {}", getOpsPerSecond());
+      LOG.info("Average Time: {}", getAverageTime());
     }
   }
 
@@ -443,9 +443,9 @@ public class KMSBenchmark implements Tool {
 
     @Override
     void printResults() {
-      LOG.info("--- " + getOpName() + " inputs ---");
-      LOG.info("nOps = " + getNumOpsRequired());
-      LOG.info("nThreads = " + getNumThreads());
+      LOG.info("--- {}", getOpName() + " inputs ---");
+      LOG.info("nOps = {}", getNumOpsRequired());
+      LOG.info("nThreads = {}", getNumThreads());
       printStats();
     }
   }
@@ -513,9 +513,9 @@ public class KMSBenchmark implements Tool {
 
     @Override
     void printResults() {
-      LOG.info("--- " + getOpName() + " inputs ---");
-      LOG.info("nrOps = " + getNumOpsRequired());
-      LOG.info("nrThreads = " + getNumThreads());
+      LOG.info("--- {}", getOpName() + " inputs ---");
+      LOG.info("nrOps = {}", getNumOpsRequired());
+      LOG.info("nrThreads = {}", getNumThreads());
       printStats();
     }
   }
@@ -586,7 +586,7 @@ public class KMSBenchmark implements Tool {
 
       // run each benchmark
       for (OperationStatsBase op : ops) {
-        LOG.info("Starting benchmark: " + op.getOpName());
+        LOG.info("Starting benchmark: {}", op.getOpName());
         op.benchmark();
         op.cleanUp();
       }

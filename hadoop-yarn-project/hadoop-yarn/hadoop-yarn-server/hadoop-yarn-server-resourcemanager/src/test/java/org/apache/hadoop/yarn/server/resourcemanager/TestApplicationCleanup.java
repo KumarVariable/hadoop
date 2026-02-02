@@ -254,7 +254,7 @@ public class TestApplicationCleanup {
     if (contsToClean.isEmpty()) {
       LOG.error("Failed to get any containers to cleanup");
     } else {
-      LOG.info("Got cleanup for " + contsToClean.get(0));
+      LOG.info("Got cleanup for {}", contsToClean.get(0));
     }
     assertEquals(1, cleanedConts);
   }
@@ -269,7 +269,7 @@ public class TestApplicationCleanup {
         return;
       }
 
-      LOG.info("Haven't got application=" + appId.toString()
+      LOG.info("Haven't got application={}", appId.toString()
           + " in cleanup list from node heartbeat response, "
           + "sleep for a while before next heartbeat");
       Thread.sleep(1000);

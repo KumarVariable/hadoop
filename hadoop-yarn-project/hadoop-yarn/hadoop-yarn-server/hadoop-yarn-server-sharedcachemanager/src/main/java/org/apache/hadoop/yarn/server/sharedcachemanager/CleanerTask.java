@@ -148,7 +148,7 @@ class CleanerTask implements Runnable {
       FileStatus[] resources =
           fs.globStatus(new Path(root, pattern));
       int numResources = resources == null ? 0 : resources.length;
-      LOG.info("Processing " + numResources + " resources in the shared cache");
+      LOG.info("Processing {}", numResources + " resources in the shared cache");
       long beginMs = System.currentTimeMillis();
       if (resources != null) {
         for (FileStatus resource : resources) {
@@ -162,7 +162,7 @@ class CleanerTask implements Runnable {
           if (resource.isDirectory()) {
             processSingleResource(resource);
           } else {
-            LOG.warn("Invalid file at path " + resource.getPath().toString()
+            LOG.warn("Invalid file at path {}", resource.getPath().toString()
                 +
                 " when a directory was expected");
           }
@@ -174,7 +174,7 @@ class CleanerTask implements Runnable {
       }
       long endMs = System.currentTimeMillis();
       long durationMs = endMs - beginMs;
-      LOG.info("Processed " + numResources + " resource(s) in " + durationMs +
+      LOG.info("Processed {}", numResources + " resource(s) in " + durationMs +
           " ms.");
     } catch (IOException e1) {
       LOG.error("Unable to complete the cleaner task", e1);
@@ -282,7 +282,7 @@ class CleanerTask implements Runnable {
     if (fs.rename(path, renamedPath)) {
       // the directory can be removed safely now
       // log the original path
-      LOG.info("Deleting " + path.toString());
+      LOG.info("Deleting {}", path.toString());
       return fs.delete(renamedPath, true);
     } else {
       // we were unable to remove it for some reason: it's best to leave

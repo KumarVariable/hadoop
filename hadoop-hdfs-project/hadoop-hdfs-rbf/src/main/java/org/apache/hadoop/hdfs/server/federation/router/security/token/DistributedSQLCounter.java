@@ -63,7 +63,7 @@ public class DistributedSQLCounter {
   private int selectCounterValue(boolean forUpdate, Connection connection) throws SQLException {
     String query = String.format("SELECT %s FROM %s %s", field, table,
         forUpdate ? "FOR UPDATE" : "");
-    LOG.debug("Select counter statement: " + query);
+    LOG.debug("Select counter statement: {}", query);
     try (Statement statement = connection.createStatement();
         ResultSet result = statement.executeQuery(query)) {
       if (result.next()) {
@@ -95,7 +95,7 @@ public class DistributedSQLCounter {
    */
   public void updateCounterValue(int value, Connection connection) throws SQLException {
     String queryText = String.format("UPDATE %s SET %s = ?", table, field);
-    LOG.debug("Update counter statement: " + queryText + ". Value: " + value);
+    LOG.debug("Update counter statement: {}", queryText + ". Value: " + value);
     try (PreparedStatement statement = connection.prepareStatement(queryText)) {
       statement.setInt(1, value);
       statement.execute();

@@ -230,7 +230,7 @@ public class MockDefaultRequestInterceptorREST
     validateRunning();
 
     ApplicationId appId = ApplicationId.fromString(newApp.getApplicationId());
-    LOG.info("Application submitted: " + appId);
+    LOG.info("Application submitted: {}", appId);
 
     // Initialize appReport
     ApplicationReport appReport = ApplicationReport.newInstance(
@@ -304,7 +304,7 @@ public class MockDefaultRequestInterceptorREST
       return Response.status(Status.BAD_REQUEST).build();
     }
 
-    LOG.info("Force killing application: " + appId);
+    LOG.info("Force killing application: {}", appId);
     AppState ret = new AppState();
     ret.setState(targetState.toString());
     return Response.status(Status.OK).entity(ret).build();

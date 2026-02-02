@@ -85,7 +85,7 @@ public abstract class FileSystemContractBaseTest {
 
   private void cleanupDir(Path p) {
     try {
-      LOG.info("Deleting " + p);
+      LOG.info("Deleting {}", p);
       fs.delete(p, true);
     } catch (IOException e) {
       LOG.error("Error deleting test dir: " + p, e);

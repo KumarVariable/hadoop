@@ -210,7 +210,7 @@ public class TestPermission {
         assertTrue(false);
       }
       catch(java.io.FileNotFoundException e) {
-        LOG.info("GOOD: got " + e);
+        LOG.info("GOOD: got {}", e);
       }
       
       // make sure nn can take user specified permission (with default fs

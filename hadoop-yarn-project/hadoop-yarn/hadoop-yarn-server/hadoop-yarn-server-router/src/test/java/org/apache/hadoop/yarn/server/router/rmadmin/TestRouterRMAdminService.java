@@ -256,7 +256,7 @@ public class TestRouterRMAdminService extends BaseRouterRMAdminTest {
                 RMAdminRequestInterceptor interceptor =
                     wrapper.getRootInterceptor();
                 assertNotNull(interceptor);
-                LOG.info("init rm admin interceptor success for user" + user);
+                LOG.info("init rm admin interceptor success for user{}", user);
                 return interceptor;
               }
             });

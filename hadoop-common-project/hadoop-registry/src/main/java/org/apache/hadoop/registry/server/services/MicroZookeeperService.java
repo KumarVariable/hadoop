@@ -244,7 +244,7 @@ public class MicroZookeeperService
       PrintWriter pw = new PrintWriter(sw);
       zkServer.dumpConf(pw);
       pw.flush();
-      LOG.debug("ZooKeeper config:\n" + sw.toString());
+      LOG.debug("ZooKeeper config:\n{}", sw.toString());
     }
     binding = new BindingInformation();
     binding.ensembleProvider = new FixedEnsembleProvider(connectString);

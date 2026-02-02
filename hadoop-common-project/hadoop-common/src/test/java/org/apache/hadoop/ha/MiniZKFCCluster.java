@@ -122,7 +122,7 @@ public class MiniZKFCCluster {
 
     // add the remaining zkfc
     for (int i = 1; i < count; i++) {
-      LOG.info("Adding svc" + i);
+      LOG.info("Adding svc{}", i);
       thrs[i] = new DummyZKFCThread(ctx, svcs.get(i));
       thrs[i].start();
       waitForHAState(i, HAServiceState.STANDBY);
@@ -244,7 +244,7 @@ public class MiniZKFCCluster {
     
     assertArrayEquals(Ints.toByteArray(svcs.get(idx).index), data);
     long session = stat.getEphemeralOwner();
-    LOG.info("Expiring svc " + idx + "'s zookeeper session " + session);
+    LOG.info("Expiring svc {}", idx + "'s zookeeper session " + session);
     zks.closeSession(session);
   }
   

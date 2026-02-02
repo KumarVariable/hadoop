@@ -57,7 +57,7 @@ public class TestConnCache {
     if (pos >= 0)
       in.seek(pos);
 
-    LOG.info("Reading from file of size " + in.getFileLength() +
+    LOG.info("Reading from file of size {}", in.getFileLength() +
              " at offset " + in.getPos());
 
     while (length > 0) {
@@ -100,7 +100,7 @@ public class TestConnCache {
         new InetSocketAddress("localhost",
             util.getCluster().getNameNodePort()), util.getConf());
     DFSInputStream in = client.open(testFile.toString());
-    LOG.info("opened " + testFile.toString());
+    LOG.info("opened {}", testFile.toString());
     byte[] dataBuf = new byte[BLOCK_SIZE];
 
     // Initial read

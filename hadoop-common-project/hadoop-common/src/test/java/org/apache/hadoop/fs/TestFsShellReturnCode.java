@@ -383,7 +383,7 @@ public class TestFsShellReturnCode {
     try {
       int run = shell.run(args);
       results = bytes.toString();
-      LOG.info("result=" + results);
+      LOG.info("result={}", results);
       assertTrue(run == 0, "Return code should be 0");
     } finally {
       IOUtils.closeStream(out);

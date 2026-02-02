@@ -107,14 +107,14 @@ public class TestSaveNamespace {
       StorageDirectory sd = (StorageDirectory)args[1];
 
       if (count++ == 1) {
-        LOG.info("Injecting fault for sd: " + sd);
+        LOG.info("Injecting fault for sd: {}", sd);
         if (throwRTE) {
           throw new RuntimeException("Injected fault: saveFSImage second time");
         } else {
           throw new IOException("Injected fault: saveFSImage second time");
         }
       }
-      LOG.info("Not injecting fault for sd: " + sd);
+      LOG.info("Not injecting fault for sd: {}", sd);
       return (Void)invocation.callRealMethod();
     }
   }
@@ -134,10 +134,10 @@ public class TestSaveNamespace {
 
       if (faultType == Fault.WRITE_STORAGE_ALL ||
           (faultType==Fault.WRITE_STORAGE_ONE && count++==1)) {
-        LOG.info("Injecting fault for sd: " + sd);
+        LOG.info("Injecting fault for sd: {}", sd);
         throw new IOException("Injected fault: writeProperties second time");
       }
-      LOG.info("Not injecting fault for sd: " + sd);
+      LOG.info("Not injecting fault for sd: {}", sd);
       return (Void)invocation.callRealMethod();
     }
   }
@@ -474,7 +474,7 @@ public class TestSaveNamespace {
     try {
       doAnEdit(fsn, 1);
       CheckpointSignature sig = fsn.rollEditLog();
-      LOG.warn("Checkpoint signature: " + sig);
+      LOG.warn("Checkpoint signature: {}", sig);
       // Do another edit
       doAnEdit(fsn, 2);
 

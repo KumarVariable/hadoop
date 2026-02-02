@@ -95,7 +95,7 @@ public abstract class RpcProgram extends ChannelInboundHandlerAdapter {
     this.registrationSocket = registrationSocket;
     this.allowInsecurePorts = allowInsecurePorts;
     this.portmapUdpTimeoutMillis = portmapUdpTimeoutMillis;
-    LOG.info("Will " + (allowInsecurePorts ? "" : "not ") + "accept client "
+    LOG.info("Will {}", (allowInsecurePorts ? "" : "not ") + "accept client "
         + "connections from unprivileged ports");
   }
 
@@ -180,14 +180,14 @@ public abstract class RpcProgram extends ChannelInboundHandlerAdapter {
     }
 
     if (this.progNumber != call.getProgram()) {
-      LOG.warn("Invalid RPC call program " + call.getProgram());
+      LOG.warn("Invalid RPC call program {}", call.getProgram());
       sendAcceptedReply(call, remoteAddress, AcceptState.PROG_UNAVAIL, ctx);
       return;
     }
 
     int ver = call.getVersion();
     if (ver < lowProgVersion || ver > highProgVersion) {
-      LOG.warn("Invalid RPC call version " + ver);
+      LOG.warn("Invalid RPC call version {}", ver);
       sendAcceptedReply(call, remoteAddress, AcceptState.PROG_MISMATCH, ctx);
       return;
     }

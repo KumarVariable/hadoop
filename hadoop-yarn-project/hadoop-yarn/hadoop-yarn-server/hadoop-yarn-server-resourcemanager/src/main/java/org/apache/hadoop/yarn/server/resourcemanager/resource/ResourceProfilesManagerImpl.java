@@ -153,7 +153,7 @@ public class ResourceProfilesManagerImpl implements ResourceProfilesManager {
                 + Arrays.toString(MANDATORY_PROFILES) + " must be present");
       }
     }
-    LOG.info("Loaded profiles: " + profiles.keySet());
+    LOG.info("Loaded profiles: {}", profiles.keySet());
   }
 
   private Resource parseResource(Map profileInfo) throws IOException {

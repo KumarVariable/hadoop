@@ -242,7 +242,7 @@ public class ResourceLocalizationService extends CompositeService
         YarnConfiguration.NM_LOCAL_CACHE_MAX_FILES_PER_DIRECTORY
             + " parameter is configured with a value less than 37.");
     } else {
-      LOG.info("per directory file limit = " + perDirFileLimit);
+      LOG.info("per directory file limit = {}", perDirFileLimit);
     }
   }
 
@@ -394,7 +394,7 @@ public class ResourceLocalizationService extends CompositeService
                                       YarnConfiguration.NM_LOCALIZER_ADDRESS,
                                       YarnConfiguration.DEFAULT_NM_LOCALIZER_ADDRESS,
                                       server.getListenerAddress());
-    LOG.info("Localizer started on port " + server.getPort());
+    LOG.info("Localizer started on port {}", server.getPort());
     super.serviceStart();
     dirsHandler.registerLocalDirsChangeListener(localDirsChangeListener);
     dirsHandler.registerLogDirsChangeListener(logDirsChangeListener);
@@ -648,7 +648,7 @@ public class ResourceLocalizationService extends CompositeService
         }
       }
     } else {
-      LOG.warn("Removing uninitialized application " + application);
+      LOG.warn("Removing uninitialized application {}", application);
     }
 
     // Delete the application directories
@@ -796,7 +796,7 @@ public class ResourceLocalizationService extends CompositeService
             if (localizer != null && localizer.killContainerLocalizer.get()) {
               // Old localizer thread has been stopped, remove it and create
               // a new localizer thread.
-              LOG.info("New " + event.getType() + " localize request for "
+              LOG.info("New {}", event.getType() + " localize request for "
                   + locId + ", remove old private localizer.");
               privLocalizers.remove(locId);
               localizer.interrupt();
@@ -812,7 +812,7 @@ public class ResourceLocalizationService extends CompositeService
                     "localizer " + locId + " resource:" + req.getResource());
                 break;
               }
-              LOG.info("Created localizer for " + locId);
+              LOG.info("Created localizer for {}", locId);
               localizer = new LocalizerRunner(req.getContext(), locId);
               privLocalizers.put(locId, localizer);
               localizer.start();
@@ -885,7 +885,7 @@ public class ResourceLocalizationService extends CompositeService
       // TODO handle failures, cancellation, requests by other containers
       LocalizedResource rsrc = request.getResource();
       LocalResourceRequest key = rsrc.getRequest();
-      LOG.info("Downloading public resource: " + key);
+      LOG.info("Downloading public resource: {}", key);
       /*
        * Here multiple containers may request the same resource. So we need
        * to start downloading only when
@@ -985,7 +985,7 @@ public class ResourceLocalizationService extends CompositeService
             LocalizerResourceRequestEvent assoc = pending.remove(completed);
             try {
               if (null == assoc) {
-                LOG.error("Localized unknown resource to " + completed);
+                LOG.error("Localized unknown resource to {}", completed);
                 // TODO delete
                 return;
               }
@@ -1166,7 +1166,7 @@ public class ResourceLocalizationService extends CompositeService
         LocalizerResourceRequestEvent assoc = scheduled.get(req);
         if (assoc == null) {
           // internal error
-          LOG.error("Unknown resource reported: " + req);
+          LOG.error("Unknown resource reported: {}", req);
           continue;
         }
         LocalResourcesTracker tracker =
@@ -1204,7 +1204,7 @@ public class ResourceLocalizationService extends CompositeService
             scheduled.remove(req);
             break;
           default:
-            LOG.info("Unknown status: " + stat.getStatus());
+            LOG.info("Unknown status: {}", stat.getStatus());
             fetchFailed = true;
             tracker.handle(new ResourceFailedLocalizationEvent(req,
                 stat.getException().getMessage()));
@@ -1357,7 +1357,7 @@ public class ResourceLocalizationService extends CompositeService
         LOG.info("Writing credentials to the nmPrivate file "
             + nmPrivateCTokensPath.toString());
         if (LOG.isDebugEnabled()) {
-          LOG.debug("Credentials list in {}: " + nmPrivateCTokensPath);
+          LOG.debug("Credentials list in {}: {}", nmPrivateCTokensPath);
           for (Token<? extends TokenIdentifier> tk : credentials
               .getAllTokens()) {
             LOG.debug("{} : {}", tk, buildTokenFingerprint(tk));
@@ -1534,7 +1534,7 @@ public class ResourceLocalizationService extends CompositeService
         FileStatus fileStatus = fileStatuses.next();
         String appName = fileStatus.getPath().getName();
         if (appName.matches("^application_\\d+_\\d+_DEL_\\d+$")) {
-          LOG.info("delete app log dir," + appName);
+          LOG.info("delete app log dir,{}", appName);
           FileDeletionTask deletionTask = new FileDeletionTask(del, null,
               fileStatus.getPath(), null);
           del.delete(deletionTask);
@@ -1562,7 +1562,7 @@ public class ResourceLocalizationService extends CompositeService
       deleteLocalDir(lfs, del, localDir);
     } catch (IOException e) {
       // Do nothing, just give the warning
-      LOG.warn("Failed to delete localDir: " + localDir);
+      LOG.warn("Failed to delete localDir: {}", localDir);
     }
   }
 
@@ -1590,7 +1590,7 @@ public class ResourceLocalizationService extends CompositeService
         try {
           if (status.getPath().getName().matches(".*" +
               ContainerLocalizer.USERCACHE + "_DEL_.*")) {
-            LOG.info("usercache path : " + status.getPath().toString());
+            LOG.info("usercache path : {}", status.getPath().toString());
             cleanUpFilesPerUserDir(lfs, del, status.getPath());
           } else if (status.getPath().getName()
               .matches(".*" + NM_PRIVATE_DIR + "_DEL_.*")
@@ -1652,7 +1652,7 @@ public class ResourceLocalizationService extends CompositeService
       }
     }
     for (String dir : checkFailedDirs) {
-      LOG.info("Attempting to initialize " + dir);
+      LOG.info("Attempting to initialize {}", dir);
       initializeLocalDir(lfs, dir);
       try {
         checkLocalDir(dir);

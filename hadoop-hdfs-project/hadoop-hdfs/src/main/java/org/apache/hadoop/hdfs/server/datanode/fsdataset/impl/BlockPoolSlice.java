@@ -468,9 +468,9 @@ public class BlockPoolSlice {
     final File targetBlockFile = new File(blockDir, blockFile.getName());
     final File targetMetaFile = new File(blockDir, metaFile.getName());
     fileIoProvider.moveFile(volume, blockFile, targetBlockFile);
-    FsDatasetImpl.LOG.info("Moved " + blockFile + " to " + targetBlockFile);
+    FsDatasetImpl.LOG.info("Moved {}", blockFile + " to " + targetBlockFile);
     fileIoProvider.moveFile(volume, metaFile, targetMetaFile);
-    FsDatasetImpl.LOG.info("Moved " + metaFile + " to " + targetMetaFile);
+    FsDatasetImpl.LOG.info("Moved {}", metaFile + " to " + targetMetaFile);
 
     ReplicaInfo newReplicaInfo =
         new ReplicaBuilder(ReplicaState.FINALIZED)
@@ -603,7 +603,7 @@ public class BlockPoolSlice {
           try {
             fileIoProvider.mkdirsWithExistsCheck(volume, targetDir);
           } catch(IOException ioe) {
-            LOG.warn("Failed to mkdirs " + targetDir);
+            LOG.warn("Failed to mkdirs {}", targetDir);
             continue;
           }
 
@@ -629,7 +629,7 @@ public class BlockPoolSlice {
             ++numRecovered;
           } else {
             // Failure should be rare.
-            LOG.warn("Failed to move " + blockFile + " to " + targetDir);
+            LOG.warn("Failed to move {}", blockFile + " to " + targetDir);
           }
         }
       }
@@ -850,10 +850,10 @@ public class BlockPoolSlice {
   private void deleteReplica(final ReplicaInfo replicaToDelete) {
     // Delete the files on disk. Failure here is okay.
     if (!replicaToDelete.deleteBlockData()) {
-      LOG.warn("Failed to delete block file for replica " + replicaToDelete);
+      LOG.warn("Failed to delete block file for replica {}", replicaToDelete);
     }
     if (!replicaToDelete.deleteMetadata()) {
-      LOG.warn("Failed to delete meta file for replica " + replicaToDelete);
+      LOG.warn("Failed to delete meta file for replica {}", replicaToDelete);
     }
   }
 
@@ -967,11 +967,11 @@ public class BlockPoolSlice {
     }
     long fileLastModifiedTime = replicaFile.lastModified();
     if (System.currentTimeMillis() > fileLastModifiedTime + replicaCacheExpiry) {
-      LOG.info("Replica Cache file: " + replicaFile.getPath() +
+      LOG.info("Replica Cache file: {}", replicaFile.getPath() +
           " has gone stale");
       // Just to make findbugs happy
       if (!replicaFile.delete()) {
-        LOG.info("Replica Cache file: " + replicaFile.getPath() +
+        LOG.info("Replica Cache file: {}", replicaFile.getPath() +
             " cannot be deleted");
       }
       return false;

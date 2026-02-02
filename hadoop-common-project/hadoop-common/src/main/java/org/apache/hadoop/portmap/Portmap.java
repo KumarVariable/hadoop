@@ -152,7 +152,7 @@ final class Portmap {
     allChannels.add(tcpChannel);
     allChannels.add(udpChannel);
 
-    LOG.info("Portmap server started at tcp://" + tcpChannel.localAddress()
+    LOG.info("Portmap server started at tcp://{}", tcpChannel.localAddress()
         + ", udp://" + udpChannel.localAddress());
   }
 }

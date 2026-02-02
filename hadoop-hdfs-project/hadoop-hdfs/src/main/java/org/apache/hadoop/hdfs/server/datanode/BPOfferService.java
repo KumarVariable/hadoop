@@ -598,7 +598,7 @@ class BPOfferService {
           return;
         } else {
           if (bpServiceToActive == null) {
-            LOG.info("Acknowledging ACTIVE Namenode " + actor);
+            LOG.info("Acknowledging ACTIVE Namenode {}", actor);
           } else {
             LOG.info("Namenode " + actor + " taking over ACTIVE state from " +
                 bpServiceToActive + " at higher txid=" + txid);
@@ -773,7 +773,7 @@ class BPOfferService {
       throw new UnsupportedOperationException("Received unimplemented DNA_SHUTDOWN");
     case DatanodeProtocol.DNA_FINALIZE:
       String bp = ((FinalizeCommand) cmd).getBlockPoolId();
-      LOG.info("Got finalize command for block pool " + bp);
+      LOG.info("Got finalize command for block pool {}", bp);
       assert getBlockPoolId().equals(bp) :
         "BP " + getBlockPoolId() + " received DNA_FINALIZE " +
         "for other block pool " + bp;
@@ -813,7 +813,7 @@ class BPOfferService {
       dn.getErasureCodingWorker().processErasureCodingTasks(ecTasks);
       break;
     default:
-      LOG.warn("Unknown DatanodeCommand action: " + cmd.getAction());
+      LOG.warn("Unknown DatanodeCommand action: {}", cmd.getAction());
     }
     return true;
   }

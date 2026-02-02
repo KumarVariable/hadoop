@@ -1377,7 +1377,7 @@ public class TestEncryptionZones {
 
     Credentials creds = new Credentials();
     final Token<?> tokens[] = dfs.addDelegationTokens("JobTracker", creds);
-    LOG.debug("Delegation tokens: " + Arrays.asList(tokens));
+    LOG.debug("Delegation tokens: {}", Arrays.asList(tokens));
     assertEquals(2, tokens.length);
     assertEquals(tokens[1], testToken);
     assertEquals(2, creds.numberOfTokens());

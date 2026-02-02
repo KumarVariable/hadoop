@@ -43,7 +43,7 @@ public class JniBasedUnixGroupsMappingWithFallback implements
       this.impl = new ShellBasedUnixGroupsMapping();
     }
     if (LOG.isDebugEnabled()){
-      LOG.debug("Group mapping impl=" + impl.getClass().getName());
+      LOG.debug("Group mapping impl={}", impl.getClass().getName());
     }
   }
 

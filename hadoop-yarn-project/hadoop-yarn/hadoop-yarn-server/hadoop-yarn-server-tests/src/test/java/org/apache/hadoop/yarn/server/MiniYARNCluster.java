@@ -520,7 +520,7 @@ public class MiniYARNCluster extends CompositeService {
             HAServiceProtocol.RequestSource.REQUEST_BY_USER_FORCED));
       }
       Configuration conf = resourceManagers[index].getConfig();
-      LOG.info("Starting resourcemanager " + index);
+      LOG.info("Starting resourcemanager {}", index);
       LOG.info("MiniYARN ResourceManager address: " +
           conf.get(YarnConfiguration.RM_ADDRESS));
       LOG.info("MiniYARN ResourceManager web address: " + WebAppUtils
@@ -609,7 +609,7 @@ public class MiniYARNCluster extends CompositeService {
         config.setLong(YarnConfiguration.NM_RESOURCE_MON_INTERVAL_MS, 0);
       }
 
-      LOG.info("Starting NM: " + index);
+      LOG.info("Starting NM: {}", index);
       nodeManagers[index].init(config);
       super.serviceInit(config);
     }
@@ -627,7 +627,7 @@ public class MiniYARNCluster extends CompositeService {
         dirs[i]= new File(testWorkDir, MiniYARNCluster.this.getName()
             + "-" + dirType + "Dir-nm-" + index + "_" + i);
         dirs[i].mkdirs();
-        LOG.info("Created " + dirType + "Dir in " + dirs[i].getAbsolutePath());
+        LOG.info("Created {}", dirType + "Dir in " + dirs[i].getAbsolutePath());
         String delimiter = (i > 0) ? "," : "";
         dirsString = dirsString.concat(delimiter + dirs[i].getAbsolutePath());
       }

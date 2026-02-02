@@ -914,7 +914,7 @@ public class TestPlacementProcessor {
       if (nmTags != null) {
         nmTags.forEach((tag, count) ->
             sb.append(tag + "(" + count + "),"));
-        LOG.info("nm_" + nm.getNodeId() + ": " + sb.toString());
+        LOG.info("nm_{}", nm.getNodeId() + ": " + sb.toString());
       }
     }
   }

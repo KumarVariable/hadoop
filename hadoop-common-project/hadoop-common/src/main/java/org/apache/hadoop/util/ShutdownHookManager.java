@@ -126,10 +126,10 @@ public final class ShutdownHookManager {
       } catch (TimeoutException ex) {
         timeouts++;
         future.cancel(true);
-        LOG.warn("ShutdownHook '" + entry.getHook().getClass().
+        LOG.warn("ShutdownHook '{}", entry.getHook().getClass().
             getSimpleName() + "' timeout, " + ex.toString(), ex);
       } catch (Throwable ex) {
-        LOG.warn("ShutdownHook '" + entry.getHook().getClass().
+        LOG.warn("ShutdownHook '{}", entry.getHook().getClass().
             getSimpleName() + "' failed, " + ex.toString(), ex);
       }
     }

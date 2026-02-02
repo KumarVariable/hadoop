@@ -343,7 +343,7 @@ public class QuorumJournalManager implements JournalManager {
           "starting at txid " + segmentTxId + ": " +
           bestEntry);
     } else if (bestResponse.hasSegmentState()) {
-      LOG.info("Using longest log: " + bestEntry);
+      LOG.info("Using longest log: {}", bestEntry);
     } else {
       // None of the responses to prepareRecovery() had a segment at the given
       // txid. This can happen for example in the following situation:
@@ -466,7 +466,7 @@ public class QuorumJournalManager implements JournalManager {
   public void purgeLogsOlderThan(long minTxIdToKeep) throws IOException {
     // This purges asynchronously -- there's no need to wait for a quorum
     // here, because it's always OK to fail.
-    LOG.info("Purging remote journals older than txid " + minTxIdToKeep);
+    LOG.info("Purging remote journals older than txid {}", minTxIdToKeep);
     loggers.purgeLogsOlderThan(minTxIdToKeep);
   }
 
@@ -476,7 +476,7 @@ public class QuorumJournalManager implements JournalManager {
     
     LOG.info("Starting recovery process for unclosed journal segments...");
     Map<AsyncLogger, NewEpochResponseProto> resps = createNewUniqueEpoch();
-    LOG.info("Successfully started new epoch " + loggers.getEpoch());
+    LOG.info("Successfully started new epoch {}", loggers.getEpoch());
 
     if (LOG.isDebugEnabled()) {
       LOG.debug("newEpoch({}) responses:\n{}", loggers.getEpoch(), QuorumCall.mapToString(resps));
@@ -639,7 +639,7 @@ public class QuorumJournalManager implements JournalManager {
         if (onlyDurableTxns && inProgressOk && remoteLog.isInProgress()) {
           endTxId = Math.min(endTxId, committedTxnId);
           if (endTxId < remoteLog.getStartTxId()) {
-            LOG.warn("Found endTxId (" + endTxId + ") that is less than " +
+            LOG.warn("Found endTxId ({}", endTxId + ") that is less than " +
                 "the startTxId (" + remoteLog.getStartTxId() +
                 ") - setting it to startTxId.");
             endTxId = remoteLog.getStartTxId();

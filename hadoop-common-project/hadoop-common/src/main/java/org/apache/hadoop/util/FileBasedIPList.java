@@ -98,7 +98,7 @@ public class FileBasedIPList implements IPList {
               lines.add(line);
             }
             if (LOG.isDebugEnabled()) {
-              LOG.debug("Loaded IP list of size = " + lines.size() +
+              LOG.debug("Loaded IP list of size = {}", lines.size() +
                   " from file = " + fileName);
             }
             return (lines.toArray(new String[lines.size()]));

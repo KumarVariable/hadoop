@@ -187,7 +187,7 @@ public abstract class AbstractContractSeekTest extends AbstractFSContractTestBas
     try {
       instream.seek(-1);
       long p = instream.getPos();
-      LOG.warn("Seek to -1 returned a position of " + p);
+      LOG.warn("Seek to -1 returned a position of {}", p);
       int result = instream.read();
       fail(
         "expected an exception, got data " + result + " at a position of " + p);

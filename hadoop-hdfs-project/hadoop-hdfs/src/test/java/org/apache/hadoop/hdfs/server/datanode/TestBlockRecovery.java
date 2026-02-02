@@ -323,7 +323,7 @@ public class TestBlockRecovery {
   @Timeout(value = 60)
   public void testFinalizedReplicas () throws IOException {
     if(LOG.isDebugEnabled()) {
-      LOG.debug("Running " + GenericTestUtils.getMethodName());
+      LOG.debug("Running {}", GenericTestUtils.getMethodName());
     }
     ReplicaRecoveryInfo replica1 = new ReplicaRecoveryInfo(BLOCK_ID,
         REPLICA_LEN1, GEN_STAMP - 1, ReplicaState.FINALIZED);
@@ -363,7 +363,7 @@ public class TestBlockRecovery {
   @Timeout(value = 60)
   public void testFinalizedRbwReplicas() throws IOException {
     if(LOG.isDebugEnabled()) {
-      LOG.debug("Running " + GenericTestUtils.getMethodName());
+      LOG.debug("Running {}", GenericTestUtils.getMethodName());
     }
 
     // rbw and finalized replicas have the same length
@@ -407,7 +407,7 @@ public class TestBlockRecovery {
   @Timeout(value = 60)
   public void testFinalizedRwrReplicas() throws IOException {
     if (LOG.isDebugEnabled()) {
-      LOG.debug("Running " + GenericTestUtils.getMethodName());
+      LOG.debug("Running {}", GenericTestUtils.getMethodName());
     }
 
     // rbw and finalized replicas have the same length
@@ -450,7 +450,7 @@ public class TestBlockRecovery {
   @Timeout(value = 60)
   public void testRBWReplicas() throws IOException {
     if (LOG.isDebugEnabled()) {
-      LOG.debug("Running " + GenericTestUtils.getMethodName());
+      LOG.debug("Running {}", GenericTestUtils.getMethodName());
     }
     ReplicaRecoveryInfo replica1 = new ReplicaRecoveryInfo(BLOCK_ID,
         REPLICA_LEN1, GEN_STAMP - 1, ReplicaState.RBW);
@@ -476,7 +476,7 @@ public class TestBlockRecovery {
   @Timeout(value = 60)
   public void testRBW_RWRReplicas() throws IOException {
     if(LOG.isDebugEnabled()) {
-      LOG.debug("Running " + GenericTestUtils.getMethodName());
+      LOG.debug("Running {}", GenericTestUtils.getMethodName());
     }
     ReplicaRecoveryInfo replica1 = new ReplicaRecoveryInfo(BLOCK_ID,
         REPLICA_LEN1, GEN_STAMP - 1, ReplicaState.RBW);
@@ -502,7 +502,7 @@ public class TestBlockRecovery {
   @Timeout(value = 60)
   public void testRWRReplicas() throws IOException {
     if (LOG.isDebugEnabled()) {
-      LOG.debug("Running " + GenericTestUtils.getMethodName());
+      LOG.debug("Running {}", GenericTestUtils.getMethodName());
     }
     ReplicaRecoveryInfo replica1 = new ReplicaRecoveryInfo(BLOCK_ID,
         REPLICA_LEN1, GEN_STAMP - 1, ReplicaState.RWR);
@@ -541,7 +541,7 @@ public class TestBlockRecovery {
   public void testRecoveryInProgressException()
     throws IOException, InterruptedException {
     if(LOG.isDebugEnabled()) {
-      LOG.debug("Running " + GenericTestUtils.getMethodName());
+      LOG.debug("Running {}", GenericTestUtils.getMethodName());
     }
     doThrow(new RecoveryInProgressException("Replica recovery is in progress")).
        when(spyDN).initReplicaRecovery(any(RecoveringBlock.class));
@@ -566,7 +566,7 @@ public class TestBlockRecovery {
   @Timeout(value = 60)
   public void testErrorReplicas() throws IOException, InterruptedException {
     if(LOG.isDebugEnabled()) {
-      LOG.debug("Running " + GenericTestUtils.getMethodName());
+      LOG.debug("Running {}", GenericTestUtils.getMethodName());
     }
     doThrow(new IOException()).
        when(spyDN).initReplicaRecovery(any(RecoveringBlock.class));
@@ -594,7 +594,7 @@ public class TestBlockRecovery {
   @Timeout(value = 60)
   public void testZeroLenReplicas() throws IOException, InterruptedException {
     if(LOG.isDebugEnabled()) {
-      LOG.debug("Running " + GenericTestUtils.getMethodName());
+      LOG.debug("Running {}", GenericTestUtils.getMethodName());
     }
     doReturn(new ReplicaRecoveryInfo(block.getBlockId(), 0,
         block.getGenerationStamp(), ReplicaState.FINALIZED)).when(spyDN).
@@ -635,7 +635,7 @@ public class TestBlockRecovery {
   @Timeout(value = 60)
   public void testFailedReplicaUpdate() throws IOException {
     if(LOG.isDebugEnabled()) {
-      LOG.debug("Running " + GenericTestUtils.getMethodName());
+      LOG.debug("Running {}", GenericTestUtils.getMethodName());
     }
     doThrow(new IOException()).when(spyDN).updateReplicaUnderRecovery(
         block, RECOVERY_ID, BLOCK_ID, block.getNumBytes());
@@ -658,7 +658,7 @@ public class TestBlockRecovery {
   @Timeout(value = 60)
   public void testNoReplicaUnderRecovery() throws IOException {
     if(LOG.isDebugEnabled()) {
-      LOG.debug("Running " + GenericTestUtils.getMethodName());
+      LOG.debug("Running {}", GenericTestUtils.getMethodName());
     }
     dn.data.createRbw(StorageType.DEFAULT, null, block, false);
     BlockRecoveryWorker.RecoveryTaskContiguous RecoveryTaskContiguous =
@@ -684,7 +684,7 @@ public class TestBlockRecovery {
   @Timeout(value = 60)
   public void testNotMatchedReplicaID() throws IOException {
     if(LOG.isDebugEnabled()) {
-      LOG.debug("Running " + GenericTestUtils.getMethodName());
+      LOG.debug("Running {}", GenericTestUtils.getMethodName());
     }
     ReplicaInPipeline replicaInfo = dn.data.createRbw(
         StorageType.DEFAULT, null, block, false).getReplica();
@@ -720,7 +720,7 @@ public class TestBlockRecovery {
   @Timeout(value = 60)
   public void testRURReplicas() throws Exception {
     if (LOG.isDebugEnabled()) {
-      LOG.debug("Running " + GenericTestUtils.getMethodName());
+      LOG.debug("Running {}", GenericTestUtils.getMethodName());
     }
 
     doReturn(new ReplicaRecoveryInfo(block.getBlockId(), block.getNumBytes(),
@@ -901,7 +901,7 @@ public class TestBlockRecovery {
    */
   private void testStopWorker(final TestStopWorkerRunnable tswr)
       throws Exception {
-    LOG.debug("Running " + currentTestName.getMethodName());
+    LOG.debug("Running {}", currentTestName.getMethodName());
     // We need a long value for the data xceiver stop timeout.
     // Otherwise the timeout will trigger, and we will not have tested that
     // thread join was done locklessly.
@@ -949,9 +949,9 @@ public class TestBlockRecovery {
       @Override
       public void run() {
         try {
-          LOG.debug("initiating " + tswr.opName());
+          LOG.debug("initiating {}", tswr.opName());
           tswr.run(recoveringBlock);
-          LOG.debug("finished " + tswr.opName());
+          LOG.debug("finished {}", tswr.opName());
         } catch (Throwable t) {
           LOG.error("stopWriterThread got unexpected exception for " +
               tswr.opName(), t);

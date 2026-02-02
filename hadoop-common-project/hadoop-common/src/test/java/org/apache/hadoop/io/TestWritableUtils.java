@@ -36,10 +36,10 @@ public class TestWritableUtils {
     DataInputBuffer inbuf = new DataInputBuffer();
     WritableUtils.writeVInt(buf, val);
     if (LOG.isDebugEnabled()) {
-      LOG.debug("Value = " + val);
+      LOG.debug("Value = {}", val);
       BytesWritable printer = new BytesWritable();
       printer.set(buf.getData(), 0, buf.getLength());
-      LOG.debug("Buffer = " + printer);
+      LOG.debug("Buffer = {}", printer);
     }
     inbuf.reset(buf.getData(), 0, buf.getLength());
     assertEquals(val, WritableUtils.readVInt(inbuf));

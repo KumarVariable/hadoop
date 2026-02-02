@@ -234,7 +234,7 @@ public class FlowRunCoprocessor implements RegionCoprocessor, RegionObserver {
       throws IOException {
     if (LOG.isDebugEnabled()) {
       if (store != null) {
-        LOG.debug("preFlush store = " + store.getColumnFamilyName()
+        LOG.debug("preFlush store = {}", store.getColumnFamilyName()
             + " flushableSize=" + store.getFlushableSize()
             + " flushedCellsCount=" + store.getFlushedCellsCount()
             + " compactedCellsCount=" + store.getCompactedCellsCount()
@@ -253,7 +253,7 @@ public class FlowRunCoprocessor implements RegionCoprocessor, RegionObserver {
       Store store, StoreFile resultFile, FlushLifeCycleTracker tracker) {
     if (LOG.isDebugEnabled()) {
       if (store != null) {
-        LOG.debug("postFlush store = " + store.getColumnFamilyName()
+        LOG.debug("postFlush store = {}", store.getColumnFamilyName()
             + " flushableSize=" + store.getFlushableSize()
             + " flushedCellsCount=" + store.getFlushedCellsCount()
             + " compactedCellsCount=" + store.getCompactedCellsCount()
@@ -276,7 +276,7 @@ public class FlowRunCoprocessor implements RegionCoprocessor, RegionObserver {
     if (request != null) {
       requestOp = (request.isMajor() ? FlowScannerOperation.MAJOR_COMPACTION
           : FlowScannerOperation.MINOR_COMPACTION);
-      LOG.info("Compactionrequest= " + request.toString() + " "
+      LOG.info("Compactionrequest= {}", request.toString() + " "
           + requestOp.toString() + " RegionName=" + e.getEnvironment()
           .getRegion().getRegionInfo().getRegionNameAsString());
     }

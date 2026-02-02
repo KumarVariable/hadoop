@@ -130,7 +130,7 @@ public class TestDataXceiverBackwardsCompat {
           serverSocket.close();
           LOG.info("Client connection accepted by NullServer");
         } catch (Exception e) {
-          LOG.info("Exception in NullServer: " + e + "; " + e.getMessage());
+          LOG.info("Exception in NullServer: {}", e + "; " + e.getMessage());
         }
       }
     }

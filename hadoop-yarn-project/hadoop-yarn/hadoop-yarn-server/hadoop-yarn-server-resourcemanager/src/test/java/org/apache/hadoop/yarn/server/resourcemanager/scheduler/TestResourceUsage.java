@@ -142,7 +142,7 @@ public class TestResourceUsage {
   @MethodSource("getParameters")
   public void testModifyAndRead(String pSuffix) throws Exception {
     initTestResourceUsage(pSuffix);
-    LOG.info("Test - " + suffix);
+    LOG.info("Test - {}", suffix);
     internalTestModifyAndRead(null);
     internalTestModifyAndRead("label");
   }

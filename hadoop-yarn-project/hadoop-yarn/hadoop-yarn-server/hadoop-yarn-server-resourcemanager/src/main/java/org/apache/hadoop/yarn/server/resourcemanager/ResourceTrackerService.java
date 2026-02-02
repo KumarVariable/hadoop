@@ -380,7 +380,7 @@ public class ResourceTrackerService extends AbstractService implements
 
     RMAppAttempt rmAppAttempt = rmApp.getRMAppAttempt(appAttemptId);
     if (rmAppAttempt == null) {
-      LOG.info("Ignoring not found attempt " + appAttemptId);
+      LOG.info("Ignoring not found attempt {}", appAttemptId);
       return;
     }
 
@@ -445,7 +445,7 @@ public class ResourceTrackerService extends AbstractService implements
         final String message =
             "hostname cannot be resolved (ip=" + inetAddress.getHostAddress()
                 + ", hostname=" + host + ")";
-        LOG.warn("Unresolved nodemanager registration: " + message);
+        LOG.warn("Unresolved nodemanager registration: {}", message);
         response.setDiagnosticsMessage(message);
         response.setNodeAction(NodeAction.SHUTDOWN);
         return response;
@@ -517,7 +517,7 @@ public class ResourceTrackerService extends AbstractService implements
       this.rmContext.getDispatcher().getEventHandler().handle(
           startEvent);
     } else {
-      LOG.info("Reconnect from the node at: " + host);
+      LOG.info("Reconnect from the node at: {}", host);
       this.nmLivelinessMonitor.unregister(nodeId);
 
       if (CollectionUtils.isEmpty(request.getRunningApplications())

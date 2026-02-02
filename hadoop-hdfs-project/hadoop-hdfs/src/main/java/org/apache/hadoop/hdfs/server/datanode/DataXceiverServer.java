@@ -90,8 +90,8 @@ class DataXceiverServer implements Runnable {
       super(bandwidth);
       this.semaphore = new Semaphore(maxThreads, true);
       this.maxThreads = maxThreads;
-      LOG.info("Balancing bandwidth is " + bandwidth + " bytes/s");
-      LOG.info("Number threads for balancing is " + maxThreads);
+      LOG.info("Balancing bandwidth is {}", bandwidth + " bytes/s");
+      LOG.info("Number threads for balancing is {}", maxThreads);
     }
 
     /**

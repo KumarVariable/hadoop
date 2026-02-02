@@ -333,17 +333,17 @@ public class ImageServlet extends HttpServlet {
 
     for (String v : validRequestors) {
       if (v != null && v.equals(remoteUser)) {
-        LOG.info("ImageServlet allowing checkpointer: " + remoteUser);
+        LOG.info("ImageServlet allowing checkpointer: {}", remoteUser);
         return true;
       }
     }
 
     if (HttpServer2.userHasAdministratorAccess(context, remoteUser)) {
-      LOG.info("ImageServlet allowing administrator: " + remoteUser);
+      LOG.info("ImageServlet allowing administrator: {}", remoteUser);
       return true;
     }
 
-    LOG.info("ImageServlet rejecting: " + remoteUser);
+    LOG.info("ImageServlet rejecting: {}", remoteUser);
     return false;
   }
   

@@ -431,7 +431,7 @@ public class FileSystemRMStateStore extends RMStateStore {
     mkdirsWithRetries(appDirPath);
     Path nodeCreatePath = getNodePath(appDirPath, appId.toString());
 
-    LOG.info("Storing info for app: " + appId + " at: " + nodeCreatePath);
+    LOG.info("Storing info for app: {}", appId + " at: " + nodeCreatePath);
     byte[] appStateData = appStateDataPB.getProto().toByteArray();
     try {
       // currently throw all exceptions. May need to respond differently for HA
@@ -449,7 +449,7 @@ public class FileSystemRMStateStore extends RMStateStore {
     Path appDirPath = getAppDir(rmAppRoot, appId);
     Path nodeCreatePath = getNodePath(appDirPath, appId.toString());
 
-    LOG.info("Updating info for app: " + appId + " at: " + nodeCreatePath);
+    LOG.info("Updating info for app: {}", appId + " at: " + nodeCreatePath);
     byte[] appStateData = appStateDataPB.getProto().toByteArray();
     try {
       // currently throw all exceptions. May need to respond differently for HA
@@ -522,7 +522,7 @@ public class FileSystemRMStateStore extends RMStateStore {
     ApplicationId appId =
         appState.getApplicationSubmissionContext().getApplicationId();
     Path nodeRemovePath = getAppDir(rmAppRoot, appId);
-    LOG.info("Removing info for app: " + appId + " at: " + nodeRemovePath);
+    LOG.info("Removing info for app: {}", appId + " at: " + nodeRemovePath);
     deleteFileWithRetries(nodeRemovePath);
   }
 
@@ -538,7 +538,7 @@ public class FileSystemRMStateStore extends RMStateStore {
       RMDelegationTokenIdentifier identifier) throws Exception {
     Path nodeCreatePath = getNodePath(rmDTSecretManagerRoot,
             DELEGATION_TOKEN_PREFIX + identifier.getSequenceNumber());
-    LOG.info("Removing RMDelegationToken_" + identifier.getSequenceNumber());
+    LOG.info("Removing RMDelegationToken_{}", identifier.getSequenceNumber());
     deleteFileWithRetries(nodeCreatePath);
   }
 
@@ -558,10 +558,10 @@ public class FileSystemRMStateStore extends RMStateStore {
     RMDelegationTokenIdentifierData identifierData =
         new RMDelegationTokenIdentifierData(identifier, renewDate);
     if (isUpdate) {
-      LOG.info("Updating RMDelegationToken_" + identifier.getSequenceNumber());
+      LOG.info("Updating RMDelegationToken_{}", identifier.getSequenceNumber());
       updateFile(nodeCreatePath, identifierData.toByteArray(), true);
     } else {
-      LOG.info("Storing RMDelegationToken_" + identifier.getSequenceNumber());
+      LOG.info("Storing RMDelegationToken_{}", identifier.getSequenceNumber());
       writeFileWithRetries(nodeCreatePath, identifierData.toByteArray(), true);
 
       // store sequence number
@@ -591,7 +591,7 @@ public class FileSystemRMStateStore extends RMStateStore {
           DELEGATION_KEY_PREFIX + masterKey.getKeyId());
     ByteArrayOutputStream os = new ByteArrayOutputStream();
     try (DataOutputStream fsOut = new DataOutputStream(os)) {
-      LOG.info("Storing RMDelegationKey_" + masterKey.getKeyId());
+      LOG.info("Storing RMDelegationKey_{}", masterKey.getKeyId());
       masterKey.write(fsOut);
       writeFileWithRetries(nodeCreatePath, os.toByteArray(), true);
     }
@@ -794,7 +794,7 @@ public class FileSystemRMStateStore extends RMStateStore {
             LOG.info("Maxed out FS retries. Giving up!");
             throw e;
           }
-          LOG.info("Retrying operation on FS. Retry no. " + retry);
+          LOG.info("Retrying operation on FS. Retry no. {}", retry);
           Thread.sleep(fsRetryInterval);
         }
       }
@@ -871,7 +871,7 @@ public class FileSystemRMStateStore extends RMStateStore {
     if (existsWithRetries(dstPath)) {
       deleteFileWithRetries(dstPath);
     } else {
-      LOG.info("File doesn't exist. Skip deleting the file " + dstPath);
+      LOG.info("File doesn't exist. Skip deleting the file {}", dstPath);
     }
     renameFileWithRetries(srcPath, dstPath);
   }
@@ -1004,7 +1004,7 @@ public class FileSystemRMStateStore extends RMStateStore {
                 ApplicationAttemptStateDataProto.parseFrom(childData));
         attempts.add(attemptState);
       } else {
-        LOG.info("Unknown child node with name: " + childNodeName);
+        LOG.info("Unknown child node with name: {}", childNodeName);
       }
     }
   }

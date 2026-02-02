@@ -177,7 +177,7 @@ public class NativeIO {
           return;
         }
       }
-      LOG.error("The state code: " + stateCode + " is unrecognized!");
+      LOG.error("The state code: {}", stateCode + " is unrecognized!");
     }
 
     public static String getPmdkSupportStateMessage() {
@@ -314,7 +314,7 @@ public class NativeIO {
     public static class NoMlockCacheManipulator extends CacheManipulator {
       public void mlock(String identifier, ByteBuffer buffer,
           long len) throws IOException {
-        LOG.info("mlocking " + identifier);
+        LOG.info("mlocking {}", identifier);
       }
 
       public long getMemlockLimit() {

@@ -142,9 +142,9 @@ public class SchedulingMonitorManager {
     SchedulingMonitor mon = runningSchedulingMonitors.get(name);
     try {
       mon.stop();
-      LOG.info("Sucessfully stopped monitor=" + mon.getName());
+      LOG.info("Sucessfully stopped monitor={}", mon.getName());
     } catch (Exception e) {
-      LOG.warn("Exception while stopping monitor=" + mon.getName(), e);
+      LOG.warn("Exception while stopping monitor={}", mon.getName(), e);
     }
   }
 

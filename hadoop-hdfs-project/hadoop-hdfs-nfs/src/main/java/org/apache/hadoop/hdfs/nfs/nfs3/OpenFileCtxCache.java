@@ -52,7 +52,7 @@ class OpenFileCtxCache {
   OpenFileCtxCache(NfsConfiguration config, long streamTimeout) {
     maxStreams = config.getInt(NfsConfigKeys.DFS_NFS_MAX_OPEN_FILES_KEY,
         NfsConfigKeys.DFS_NFS_MAX_OPEN_FILES_DEFAULT);
-    LOG.info("Maximum open streams is " + maxStreams);
+    LOG.info("Maximum open streams is {}", maxStreams);
     this.streamTimeout = streamTimeout;
     streamMonitor = new StreamMonitor();
   }
@@ -80,7 +80,7 @@ class OpenFileCtxCache {
       OpenFileCtx ctx = pairs.getValue();
       if (!ctx.getActiveState()) {
         if (LOG.isDebugEnabled()) {
-          LOG.debug("Got one inactive stream: " + ctx);
+          LOG.debug("Got one inactive stream: {}", ctx);
         }
         return pairs;
       }
@@ -105,7 +105,7 @@ class OpenFileCtxCache {
           - idlest.getValue().getLastAccessTime();
       if (idleTime < NfsConfigKeys.DFS_NFS_STREAM_TIMEOUT_MIN_DEFAULT) {
         if (LOG.isDebugEnabled()) {
-          LOG.debug("idlest stream's idle time:" + idleTime);
+          LOG.debug("idlest stream's idle time:{}", idleTime);
         }
         LOG.warn("All opened streams are busy, can't remove any from cache.");
         return null;
@@ -127,7 +127,7 @@ class OpenFileCtxCache {
           return false;
         } else {
           if (LOG.isDebugEnabled()) {
-            LOG.debug("Evict stream ctx: " + pairs.getValue());
+            LOG.debug("Evict stream ctx: {}", pairs.getValue());
           }
           toEvict = openFileMap.remove(pairs.getKey());
           Preconditions.checkState(toEvict == pairs.getValue(),
@@ -168,7 +168,7 @@ class OpenFileCtxCache {
           if (ctx2.streamCleanup(handle, streamTimeout)) {
             openFileMap.remove(handle);
             if (LOG.isDebugEnabled()) {
-              LOG.debug("After remove stream " + handle.dumpFileHandle()
+              LOG.debug("After remove stream {}", handle.dumpFileHandle()
                   + ", the stream number:" + size());
             }
             ctxToRemove.add(ctx2);

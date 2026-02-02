@@ -197,7 +197,7 @@ public class LogAggregationService extends AbstractService implements
     }
     while (!threadPool.isTerminated()) { // wait for all threads to finish
       for (ApplicationId appId : appLogAggregators.keySet()) {
-        LOG.info("Waiting for aggregation to complete for " + appId);
+        LOG.info("Waiting for aggregation to complete for {}", appId);
       }
       try {
         if (!threadPool.awaitTermination(30, TimeUnit.SECONDS)) {
@@ -209,7 +209,7 @@ public class LogAggregationService extends AbstractService implements
       }
     }
     for (ApplicationId appId : appLogAggregators.keySet()) {
-      LOG.warn("Some logs may not have been aggregated for " + appId);
+      LOG.warn("Some logs may not have been aggregated for {}", appId);
     }
   }
 

@@ -158,7 +158,7 @@ public class TestEditLogsDuringFailover {
               new File(sharedDir, NNStorage.getInProgressEditsFileName(1));
           outs = new FileOutputStream(editLogFile, true);
           outs.write(new byte[] { 0x18, 0x00, 0x00, 0x00 } );
-          LOG.error("editLogFile = " + editLogFile);
+          LOG.error("editLogFile = {}", editLogFile);
         } finally {
           IOUtils.cleanupWithLogger(LOG, outs);
         }
@@ -213,7 +213,7 @@ public class TestEditLogsDuringFailover {
       File editDir = new File(editDirRoot, "current");
       GenericTestUtils.assertExists(editDir);
       if (files.length == 0) {
-        LOG.info("Checking no edit files exist in " + editDir);
+        LOG.info("Checking no edit files exist in {}", editDir);
       } else {
         LOG.info("Checking for following edit files in " + editDir
             + ": " + Joiner.on(",").join(files));

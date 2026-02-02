@@ -398,7 +398,7 @@ public abstract class AbstractParentQueue extends AbstractCSQueue {
       this.childQueues.clear();
       this.childQueues.addAll(childQueues);
       if (LOG.isDebugEnabled()) {
-        LOG.debug("setChildQueues: " + getChildQueuesToPrint());
+        LOG.debug("setChildQueues: {}", getChildQueuesToPrint());
       }
     } finally {
       writeLock.unlock();
@@ -792,7 +792,7 @@ public abstract class AbstractParentQueue extends AbstractCSQueue {
         long now = System.currentTimeMillis();
         // Do logging every 1 sec to avoid excessive logging.
         if (now - this.lastSkipQueueDebugLoggingTimestamp > 1000) {
-          LOG.debug("Skip this queue=" + getQueuePath()
+          LOG.debug("Skip this queue={}", getQueuePath()
               + ", because it is not able to access partition=" + candidates
               .getPartition());
           this.lastSkipQueueDebugLoggingTimestamp = now;
@@ -818,7 +818,7 @@ public abstract class AbstractParentQueue extends AbstractCSQueue {
         long now = System.currentTimeMillis();
         // Do logging every 1 sec to avoid excessive logging.
         if (now - this.lastSkipQueueDebugLoggingTimestamp > 1000) {
-          LOG.debug("Skip this queue=" + getQueuePath()
+          LOG.debug("Skip this queue={}", getQueuePath()
               + ", because it doesn't need more resource, schedulingMode="
               + schedulingMode.name() + " node-partition=" + candidates
               .getPartition());
@@ -1048,7 +1048,7 @@ public abstract class AbstractParentQueue extends AbstractCSQueue {
       CSAssignment childAssignment = childQueue.assignContainers(cluster,
           candidates, childLimits, schedulingMode);
       if(LOG.isDebugEnabled()) {
-        LOG.debug("Assigned to queue: " + childQueue.getQueuePath() +
+        LOG.debug("Assigned to queue: {}", childQueue.getQueuePath() +
             " stats: " + childQueue + " --> " +
             childAssignment.getResource() + ", " + childAssignment.getType());
       }
@@ -1074,7 +1074,7 @@ public abstract class AbstractParentQueue extends AbstractCSQueue {
             cluster, blockedHeadroom, Resources.none());
         limits.addBlockedHeadroom(resourceToSubtract);
         if(LOG.isDebugEnabled()) {
-          LOG.debug("Decrease parentLimits " + limits.getLimit() +
+          LOG.debug("Decrease parentLimits {}", limits.getLimit() +
               " for " + this.getQueuePath() + " by " +
               resourceToSubtract + " as childQueue=" +
               childQueue.getQueuePath() + " is blocked");
@@ -1099,7 +1099,7 @@ public abstract class AbstractParentQueue extends AbstractCSQueue {
 
   private void printChildQueues() {
     if (LOG.isDebugEnabled()) {
-      LOG.debug("printChildQueues - queue: " + getQueuePath()
+      LOG.debug("printChildQueues - queue: {}", getQueuePath()
           + " child-queues: " + getChildQueuesToPrint());
     }
   }
@@ -1423,7 +1423,7 @@ public abstract class AbstractParentQueue extends AbstractCSQueue {
           queueContext.getNode(rmContainer.getContainer().getNodeId());
       allocateResource(clusterResource, rmContainer.getContainer()
           .getResource(), node.getPartition());
-      LOG.info("movedContainer" + " queueMoveIn=" + getQueuePath()
+      LOG.info("movedContainer{}", " queueMoveIn=" + getQueuePath()
           + " usedCapacity=" + getUsedCapacity() + " absoluteUsedCapacity="
           + getAbsoluteUsedCapacity() + " used=" + usageTracker.getQueueUsage().getUsed() +
           " cluster=" + clusterResource);
@@ -1443,7 +1443,7 @@ public abstract class AbstractParentQueue extends AbstractCSQueue {
       super.releaseResource(clusterResource,
           rmContainer.getContainer().getResource(),
           node.getPartition());
-      LOG.info("movedContainer" + " queueMoveOut=" + getQueuePath()
+      LOG.info("movedContainer{}", " queueMoveOut=" + getQueuePath()
           + " usedCapacity=" + getUsedCapacity() + " absoluteUsedCapacity="
           + getAbsoluteUsedCapacity() + " used=" + usageTracker.getQueueUsage().getUsed() +
           " cluster=" + clusterResource);
@@ -1537,7 +1537,7 @@ public abstract class AbstractParentQueue extends AbstractCSQueue {
                 toKillContainer.getContainerId(),
                 SchedulerUtils.PREEMPTED_CONTAINER), RMContainerEventType.KILL,
             null, false);
-        LOG.info("Killed container=" + toKillContainer.getContainerId()
+        LOG.info("Killed container={}", toKillContainer.getContainerId()
             + " from queue=" + lq.getQueuePath() + " to make queue=" + this
             .getQueuePath() + "'s max-capacity enforced");
       }
@@ -1565,7 +1565,7 @@ public abstract class AbstractParentQueue extends AbstractCSQueue {
           allocateResource(cluster, allocation.getAllocatedOrReservedResource(),
               schedulerContainer.getNodePartition());
 
-          LOG.info("assignedContainer" + " queue=" + getQueuePath()
+          LOG.info("assignedContainer{}", " queue=" + getQueuePath()
               + " usedCapacity=" + getUsedCapacity() + " absoluteUsedCapacity="
               + getAbsoluteUsedCapacity() + " used=" + usageTracker.getQueueUsage().getUsed()
               + " cluster=" + cluster);

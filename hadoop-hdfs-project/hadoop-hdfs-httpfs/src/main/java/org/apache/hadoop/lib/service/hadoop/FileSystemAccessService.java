@@ -261,7 +261,7 @@ public class FileSystemAccessService extends BaseService implements FileSystemAc
         try {
           count += cacheFs.purgeIfIdle() ? 1 : 0;
         } catch (Throwable ex) {
-          LOG.warn("Error while purging filesystem, " + ex.toString(), ex);
+          LOG.warn("Error while purging filesystem, {}", ex.toString(), ex);
         }
       }
       LOG.debug("Purged [{}] filesystem instances", count);

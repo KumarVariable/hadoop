@@ -156,7 +156,7 @@ public abstract class AbstractGangliaSink implements MetricsSink {
 
     try {
       if (multicastEnabled) {
-        LOG.info("Enabling multicast for Ganglia with TTL " + multicastTtl);
+        LOG.info("Enabling multicast for Ganglia with TTL {}", multicastTtl);
         datagramSocket = new MulticastSocket();
         ((MulticastSocket) datagramSocket).setTimeToLive(multicastTtl);
       } else {
@@ -188,7 +188,7 @@ public abstract class AbstractGangliaSink implements MetricsSink {
       for (String metricNValue : propertyarr) {
         String metricNValueArr[] = metricNValue.split(EQUAL);
         if (metricNValueArr.length != 2 || metricNValueArr[0].length() == 0) {
-          LOG.error("Invalid propertylist for " + gtype.name());
+          LOG.error("Invalid propertylist for {}", gtype.name());
         }
 
         String metricName = metricNValueArr[0].trim();

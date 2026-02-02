@@ -152,7 +152,7 @@ public class CompositeGroupsMapping
       providerKey = MAPPING_PROVIDER_CONFIG_PREFIX + "." + name;
       Class<?> providerClass = conf.getClass(providerKey, null);
       if (providerClass == null) {
-        LOG.error("The mapping provider, " + name + " does not have a valid class");
+        LOG.error("The mapping provider, {}", name + " does not have a valid class");
       } else {
         addMappingProvider(name, providerClass);
       }

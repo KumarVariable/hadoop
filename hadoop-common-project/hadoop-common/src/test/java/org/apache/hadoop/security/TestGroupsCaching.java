@@ -77,7 +77,7 @@ public class TestGroupsCaching {
 
     @Override
     public Set<String> getGroupsSet(String user) throws IOException {
-      TESTLOG.info("Getting groups for " + user);
+      TESTLOG.info("Getting groups for {}", user);
       delayIfNecessary();
 
       requestCount++;
@@ -143,12 +143,12 @@ public class TestGroupsCaching {
 
     @Override
     public void cacheGroupsAdd(List<String> groups) throws IOException {
-      TESTLOG.info("Adding " + groups + " to groups.");
+      TESTLOG.info("Adding {}", groups + " to groups.");
       allGroups.addAll(groups);
     }
 
     public static void addToBlackList(String user) throws IOException {
-      TESTLOG.info("Adding " + user + " to the blacklist");
+      TESTLOG.info("Adding {}", user + " to the blacklist");
       blackList.add(user);
     }
 
@@ -243,7 +243,7 @@ public class TestGroupsCaching {
       fail();
     } catch (IOException ioe) {
       if(!ioe.getMessage().startsWith("No groups found")) {
-        TESTLOG.error("Got unexpected exception: " + ioe.getMessage());
+        TESTLOG.error("Got unexpected exception: {}", ioe.getMessage());
         fail();
       }
     }

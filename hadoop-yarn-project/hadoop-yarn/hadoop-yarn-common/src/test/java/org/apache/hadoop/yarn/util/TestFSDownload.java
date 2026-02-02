@@ -132,7 +132,7 @@ public class TestFSDownload {
 
   static LocalResource createJar(FileContext files, Path p,
       LocalResourceVisibility vis) throws IOException {
-    LOG.info("Create jar file " + p);
+    LOG.info("Create jar file {}", p);
     File jarFile = new File((files.makeQualified(p)).toUri());
     FileOutputStream stream = new FileOutputStream(jarFile);
     LOG.info("Create jar out stream ");

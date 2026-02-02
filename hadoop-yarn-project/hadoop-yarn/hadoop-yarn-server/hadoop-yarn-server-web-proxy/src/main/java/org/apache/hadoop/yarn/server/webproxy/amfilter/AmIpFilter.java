@@ -228,7 +228,7 @@ public class AmIpFilter implements Filter {
         return isValid;
       }
     } catch (Exception e) {
-      LOG.warn("Failed to connect to " + url + ": " + e.toString());
+      LOG.warn("Failed to connect to {}", url + ": " + e.toString());
     }
     return isValid;
   }

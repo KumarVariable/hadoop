@@ -115,7 +115,7 @@ public class TestDFSUpgradeFromImage {
     if ( dfsDir.exists() && !FileUtil.fullyDelete(dfsDir) ) {
       throw new IOException("Could not delete dfs directory '" + dfsDir + "'");
     }
-    LOG.info("Unpacking " + tarFile);
+    LOG.info("Unpacking {}", tarFile);
     FileUtil.unTar(new File(tarFile), dataDir);
     //Now read the reference info
     
@@ -154,7 +154,7 @@ public class TestDFSUpgradeFromImage {
     }
     
     if ( printChecksum ) {
-      LOG.info("CRC info for reference file : " + path + " \t " + checksum);
+      LOG.info("CRC info for reference file : {}", path + " \t " + checksum);
     } else {
       if ( !refIter.hasNext() ) {
         throw new IOException("Checking checksum for " + path +
@@ -187,7 +187,7 @@ public class TestDFSUpgradeFromImage {
         throw exc;
       }
       try {
-        LOG.info("Open failed. " + tries + " times. Retrying.");
+        LOG.info("Open failed. {}", tries + " times. Retrying.");
         Thread.sleep(1000);
       } catch (InterruptedException ignored) {}
     }

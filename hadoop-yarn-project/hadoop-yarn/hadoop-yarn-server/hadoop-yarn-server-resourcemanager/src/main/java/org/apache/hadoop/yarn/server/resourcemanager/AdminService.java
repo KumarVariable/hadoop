@@ -684,13 +684,13 @@ public class AdminService extends CompositeService implements
       RMNode node = this.rm.getRMContext().getRMNodes().get(nodeId);
 
       if (node == null) {
-        LOG.warn("Resource update get failed on an unrecognized node: " + nodeId);
+        LOG.warn("Resource update get failed on an unrecognized node: {}", nodeId);
         allSuccess = false;
       } else {
         // update resource to RMNode
         this.rm.getRMContext().getDispatcher().getEventHandler()
           .handle(new RMNodeResourceUpdateEvent(nodeId, newResourceOption));
-        LOG.info("Update resource on node(" + node.getNodeID()
+        LOG.info("Update resource on node({}", node.getNodeID()
             + ") with resource(" + newResourceOption.toString() + ")");
 
       }

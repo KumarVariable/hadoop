@@ -232,7 +232,7 @@ public class ContainerScheduler extends AbstractService implements
       if (event instanceof UpdateContainerSchedulerEvent) {
         onUpdateContainer((UpdateContainerSchedulerEvent) event);
       } else {
-        LOG.error("Unknown event type on UpdateCOntainer: " + event.getType());
+        LOG.error("Unknown event type on UpdateCOntainer: {}", event.getType());
       }
       break;
     case SHED_QUEUED_CONTAINERS:
@@ -539,7 +539,7 @@ public class ContainerScheduler extends AbstractService implements
         this.context.getNMStateStore().storeContainerQueued(
             container.getContainerId());
       } catch (IOException e) {
-        LOG.warn("Could not store container [" + container.getContainerId()
+        LOG.warn("Could not store container [{}", container.getContainerId()
             + "] state. The Container has been queued.", e);
       }
     }
@@ -616,7 +616,7 @@ public class ContainerScheduler extends AbstractService implements
   }
 
   private void startContainer(Container container) {
-    LOG.info("Starting container [" + container.getContainerId()+ "]");
+    LOG.info("Starting container [{}", container.getContainerId()+ "]");
     // Skip to put into runningContainers and addUtilization when recover
     if (!runningContainers.containsKey(container.getContainerId())) {
       runningContainers.put(container.getContainerId(), container);

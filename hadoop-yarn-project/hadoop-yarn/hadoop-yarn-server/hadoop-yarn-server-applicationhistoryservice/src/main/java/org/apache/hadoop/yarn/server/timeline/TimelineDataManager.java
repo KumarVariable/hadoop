@@ -373,7 +373,7 @@ public class TimelineDataManager extends AbstractService {
         }
       } catch (Exception e) {
         // Skip the entity which already exists and was put by others
-        LOG.warn("Skip the timeline entity: { id: " + entity.getEntityId()
+        LOG.warn("Skip the timeline entity: { id: {}", entity.getEntityId()
             + ", type: "+ entity.getEntityType() + " }", e);
         TimelinePutResponse.TimelinePutError error =
             new TimelinePutResponse.TimelinePutError();

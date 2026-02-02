@@ -232,7 +232,7 @@ public class DtUtilShell extends CommandShell {
         return false;
       }
       if (url.indexOf("://") == -1) {
-        LOG.error("URL does not contain a service specification: " + url);
+        LOG.error("URL does not contain a service specification: {}", url);
         return false;
       }
       return true;

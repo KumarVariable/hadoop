@@ -144,7 +144,7 @@ public final class MiniJournalCluster implements Closeable {
     for (int i = 0; i < b.numJournalNodes; i++) {
       if (b.format) {
         File dir = getStorageDir(i);
-        LOG.debug("Fully deleting JN directory " + dir);
+        LOG.debug("Fully deleting JN directory {}", dir);
         FileUtil.fullyDelete(dir);
       }
       JournalNode jn = new JournalNode();
@@ -164,7 +164,7 @@ public final class MiniJournalCluster implements Closeable {
       addrs.add("127.0.0.1:" + info.ipcAddr.getPort());
     }
     String addrsVal = Joiner.on(";").join(addrs);
-    LOG.debug("Setting logger addresses to: " + addrsVal);
+    LOG.debug("Setting logger addresses to: {}", addrsVal);
     try {
       return new URI("qjournal://" + addrsVal + "/" + jid);
     } catch (URISyntaxException e) {

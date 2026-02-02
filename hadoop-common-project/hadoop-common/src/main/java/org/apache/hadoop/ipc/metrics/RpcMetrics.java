@@ -107,7 +107,7 @@ public class RpcMetrics {
             "latency", interval);
       }
     }
-    LOG.debug("Initialized " + registry);
+    LOG.debug("Initialized {}", registry);
   }
 
   public String name() { return name; }

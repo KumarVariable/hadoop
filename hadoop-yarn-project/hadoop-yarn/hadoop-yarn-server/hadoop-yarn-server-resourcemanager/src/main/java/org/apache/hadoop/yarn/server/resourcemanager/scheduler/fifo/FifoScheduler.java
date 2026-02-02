@@ -445,7 +445,7 @@ public class FifoScheduler extends
     SchedulerApplication<FifoAppAttempt> application =
         applications.get(applicationId);
     if (application == null){
-      LOG.warn("Couldn't find application " + applicationId);
+      LOG.warn("Couldn't find application {}", applicationId);
       return;
     }
 
@@ -474,7 +474,7 @@ public class FifoScheduler extends
           && container.getState().equals(RMContainerState.RUNNING)) {
         // do not kill the running container in the case of work-preserving AM
         // restart.
-        LOG.info("Skip killing " + container.getContainerId());
+        LOG.info("Skip killing {}", container.getContainerId());
         continue;
       }
       super.completedContainer(container,
@@ -831,7 +831,7 @@ public class FifoScheduler extends
     }
     break;
     default:
-      LOG.error("Invalid eventtype " + event.getType() + ". Ignoring!");
+      LOG.error("Invalid eventtype {}", event.getType() + ". Ignoring!");
     }
   }
 
@@ -869,7 +869,7 @@ public class FifoScheduler extends
     // Update total usage
     Resources.subtractFrom(usedResource, container.getResource());
 
-    LOG.info("Application attempt " + application.getApplicationAttemptId() + 
+    LOG.info("Application attempt {}", application.getApplicationAttemptId() + 
         " released container " + container.getId() +
         " on node: " + node + 
         " with event: " + event);
@@ -971,12 +971,12 @@ public class FifoScheduler extends
     if (node != null &&
         Resources.greaterThanOrEqual(resourceCalculator, getClusterResource(),
             node.getUnallocatedResource(), minimumAllocation)) {
-      LOG.debug("Node heartbeat " + nm.getNodeID() +
+      LOG.debug("Node heartbeat {}", nm.getNodeID() +
           " available resource = " + node.getUnallocatedResource());
 
       assignContainers(node);
 
-      LOG.debug("Node after allocation " + nm.getNodeID() + " resource = "
+      LOG.debug("Node after allocation {}", nm.getNodeID() + " resource = "
           + node.getUnallocatedResource());
     }
 
@@ -989,7 +989,7 @@ public class FifoScheduler extends
     ContainerStatus status = SchedulerUtils.createKilledContainerStatus(
         container.getContainerId(),
         "Killed by RM to simulate an AM container failure");
-    LOG.info("Killing container " + container);
+    LOG.info("Killing container {}", container);
     completedContainer(container, status, RMContainerEventType.KILL);
   }
 

@@ -194,7 +194,7 @@ public class TestDataNodeMXBean extends SaslDataTransferTestCase {
       String bpActorInfo = (String)mbs.getAttribute(mxbeanName,
           "BPServiceActorInfo");
       assertEquals(dn.getBPServiceActorInfo(), bpActorInfo);
-      LOG.info("bpActorInfo is " + bpActorInfo);
+      LOG.info("bpActorInfo is {}", bpActorInfo);
       TypeReference<ArrayList<Map<String, String>>> typeRef
           = new TypeReference<ArrayList<Map<String, String>>>() {};
       ArrayList<Map<String, String>> bpActorInfoList =
@@ -206,8 +206,8 @@ public class TestDataNodeMXBean extends SaslDataTransferTestCase {
           CommonConfigurationKeys.IPC_MAXIMUM_DATA_LENGTH_DEFAULT);
       int maxBlockReportSize =
           Integer.valueOf(bpActorInfoList.get(0).get("maxBlockReportSize"));
-      LOG.info("maxDataLength is " + maxDataLength);
-      LOG.info("maxBlockReportSize is " + maxBlockReportSize);
+      LOG.info("maxDataLength is {}", maxDataLength);
+      LOG.info("maxBlockReportSize is {}", maxBlockReportSize);
       assertTrue(maxBlockReportSize > 0,
           "maxBlockReportSize should be greater than zero");
       assertEquals(confMaxDataLength, maxDataLength, "maxDataLength should be exactly "

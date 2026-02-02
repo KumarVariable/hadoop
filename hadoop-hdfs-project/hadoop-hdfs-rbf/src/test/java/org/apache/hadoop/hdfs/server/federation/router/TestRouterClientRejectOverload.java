@@ -493,7 +493,7 @@ public class TestRouterClientRejectOverload {
           // "total" is dynamic
           return total >= 1 && total <= 4;
         } catch (Exception e) {
-          LOG.error("Not able to parse metrics result: " + e);
+          LOG.error("Not able to parse metrics result: {}", e);
         }
         return false;
       }, 100, 2000);

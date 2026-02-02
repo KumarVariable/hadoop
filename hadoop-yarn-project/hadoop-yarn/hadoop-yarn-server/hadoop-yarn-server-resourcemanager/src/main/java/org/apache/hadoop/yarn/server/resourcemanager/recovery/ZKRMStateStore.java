@@ -605,7 +605,7 @@ public class ZKRMStateStore extends RMStateStore {
       byte[] childData = getData(childNodePath);
 
       if (childData == null) {
-        LOG.warn("Content of " + childNodePath + " is broken.");
+        LOG.warn("Content of {}", childNodePath + " is broken.");
         continue;
       }
 
@@ -680,7 +680,7 @@ public class ZKRMStateStore extends RMStateStore {
       throws Exception {
     byte[] data = getData(path);
     if (data == null) {
-      LOG.warn("Content of " + path + " is broken.");
+      LOG.warn("Content of {}", path + " is broken.");
     } else {
       ByteArrayInputStream is = new ByteArrayInputStream(data);
       try (DataInputStream fsIn = new DataInputStream(is)) {
@@ -1458,7 +1458,7 @@ public class ZKRMStateStore extends RMStateStore {
       zkManager.safeDelete(path, fencingACL, fencingPath);
     } catch (KeeperException.NoNodeException nne) {
       if(!exists(path)){
-        LOG.info("Node " + path + " doesn't exist to delete");
+        LOG.info("Node {}", path + " doesn't exist to delete");
       } else {
         throw new KeeperException.NodeExistsException("Node " + path + " should not exist");
       }

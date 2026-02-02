@@ -76,7 +76,7 @@ public class TestSignalContainer {
     List<Container> conts = new ArrayList<>(request);
     int waitCount = 0;
     while (conts.size() < request && waitCount++ < 200) {
-      LOG.info("Got " + conts.size() + " containers. Waiting to get "
+      LOG.info("Got {}", conts.size() + " containers. Waiting to get "
            + request);
       Thread.sleep(100);
       List<Container> allocation = am.allocate(new ArrayList<ResourceRequest>(),

@@ -741,13 +741,13 @@ public class TestOpenFilesWithSnapshot {
               }
               hbaseOutputStream = null;
             } else if (i % 5000 == 0) {
-              LOG.info("Write pos: " + flumeOutputStream.getPos()
+              LOG.info("Write pos: {}", flumeOutputStream.getPos()
                   + ", size: " + fs.getFileStatus(flumeFile).getLen()
                   + ", loop: " + (i + 1));
             }
           }
         } catch (Exception e) {
-          LOG.warn("Writer error: " + e);
+          LOG.warn("Writer error: {}", e);
           writerError.set(true);
         }
       }
@@ -758,17 +758,17 @@ public class TestOpenFilesWithSnapshot {
     final Path snap1Dir = SnapshotTestHelper.createSnapshot(
         fs, snapRootDir, snap1Name);
     final Path flumeS1Path = new Path(snap1Dir, flumeFileName);
-    LOG.info("Snap1 file status: " + fs.getFileStatus(flumeS1Path));
-    LOG.info("Current file status: " + fs.getFileStatus(flumeFile));
+    LOG.info("Snap1 file status: {}", fs.getFileStatus(flumeS1Path));
+    LOG.info("Current file status: {}", fs.getFileStatus(flumeFile));
 
     deleteLatch.await();
-    LOG.info("Snap1 file status: " + fs.getFileStatus(flumeS1Path));
-    LOG.info("Current file status: " + fs.getFileStatus(flumeFile));
+    LOG.info("Snap1 file status: {}", fs.getFileStatus(flumeS1Path));
+    LOG.info("Current file status: {}", fs.getFileStatus(flumeFile));
 
     // Verify deletion of snapshot which had the under construction file
     // captured is not truncating the under construction file and the thread
     // writing to the same file not crashing on newer block allocations.
-    LOG.info("Deleting " + snap1Name);
+    LOG.info("Deleting {}", snap1Name);
     fs.deleteSnapshot(snapRootDir, snap1Name);
 
     // Verify creation and deletion of snapshot newer than the oldest

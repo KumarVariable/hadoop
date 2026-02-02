@@ -109,7 +109,7 @@ public class TestDFSStorageStateRecovery {
    */
   void log(String label, int numDirs, int testCaseNum, boolean[] state) {
     LOG.info("============================================================");
-    LOG.info("***TEST " + (testCounter++) + "*** " 
+    LOG.info("***TEST {}", (testCounter++) + "*** " 
              + label + ":"
              + " numDirs="+numDirs
              + " testCase="+testCaseNum

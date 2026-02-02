@@ -302,7 +302,7 @@ public class Dispatcher {
             if (chooseProxySource()) {
               movedBlocks.put(block);
               if (LOG.isDebugEnabled()) {
-                LOG.debug("Decided to move " + this);
+                LOG.debug("Decided to move {}", this);
               }
               return true;
             }
@@ -369,7 +369,7 @@ public class Dispatcher {
               " dfs.balancer.max-iteration-time is passed.");
           throw new IOException("Block move cancelled.");
         }
-        LOG.info("Start moving " + this);
+        LOG.info("Start moving {}", this);
         assert !(reportedBlock instanceof DBlockStriped);
 
         sock.connect(
@@ -404,7 +404,7 @@ public class Dispatcher {
         receiveResponse(in);
         nnc.addBytesMoved(reportedBlock.getNumBytes());
         target.getDDatanode().setHasSuccess();
-        LOG.info("Successfully moved " + this);
+        LOG.info("Successfully moved {}", this);
       } catch (IOException e) {
         LOG.warn("Failed to move " + this, e);
         nnc.getBlocksFailed().incrementAndGet();
@@ -1216,7 +1216,7 @@ public class Dispatcher {
       }
     }
     if (moveExecutor == null) {
-      LOG.warn("No mover threads available: skip moving " + p);
+      LOG.warn("No mover threads available: skip moving {}", p);
       targetDn.removePendingBlock(p);
       p.proxySource.removePendingBlock(p);
       return;
@@ -1261,7 +1261,7 @@ public class Dispatcher {
         LOG.info("Limiting threads per target to the specified max.");
       }
       moverThreadAllocator.setLotSize(threadsPerTarget);
-      LOG.info("Allocating " + threadsPerTarget + " threads per target.");
+      LOG.info("Allocating {}", threadsPerTarget + " threads per target.");
     }
 
     final Iterator<Source> i = sources.iterator();

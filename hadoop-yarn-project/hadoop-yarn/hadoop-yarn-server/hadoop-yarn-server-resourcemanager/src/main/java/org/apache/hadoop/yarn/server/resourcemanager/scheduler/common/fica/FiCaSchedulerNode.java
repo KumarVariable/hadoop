@@ -167,7 +167,7 @@ public class FiCaSchedulerNode extends SchedulerNode {
     super.allocateContainer(rmContainer, launchedOnNode);
 
     final Container container = rmContainer.getContainer();
-    LOG.info("Assigned container " + container.getId() + " of capacity "
+    LOG.info("Assigned container {}", container.getId() + " of capacity "
           + container.getResource() + " on host " + getRMNode().getNodeAddress()
           + ", which has " + getNumContainers() + " containers, "
           + getAllocatedResource() + " used and " + getUnallocatedResource()

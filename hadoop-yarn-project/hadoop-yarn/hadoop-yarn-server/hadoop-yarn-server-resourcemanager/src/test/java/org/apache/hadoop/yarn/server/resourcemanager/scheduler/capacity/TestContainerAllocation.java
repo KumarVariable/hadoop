@@ -130,7 +130,7 @@ public class TestContainerAllocation {
     int size = rm.getRMContext().getRMNodes().size();
     while ((size = rm.getRMContext().getRMNodes().size()) != 2
         && waitCount-- > 0) {
-      LOG.info("Waiting for node managers to register : " + size);
+      LOG.info("Waiting for node managers to register : {}", size);
       Thread.sleep(100);
     }
     assertEquals(2, rm.getRMContext().getRMNodes().size());

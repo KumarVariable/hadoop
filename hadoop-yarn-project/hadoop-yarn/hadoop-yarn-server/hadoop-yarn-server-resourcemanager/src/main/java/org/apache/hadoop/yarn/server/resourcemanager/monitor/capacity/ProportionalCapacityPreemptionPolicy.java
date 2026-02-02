@@ -160,7 +160,7 @@ public class ProportionalCapacityPreemptionPolicy
 
   public void init(Configuration config, RMContext context,
       ResourceScheduler sched) {
-    LOG.info("Preemption monitor:" + this.getClass().getCanonicalName());
+    LOG.info("Preemption monitor:{}", this.getClass().getCanonicalName());
     assert null == scheduler : "Unexpected duplicate call to init";
     if (!(sched instanceof CapacityScheduler)) {
       throw new YarnRuntimeException("Class " +
@@ -340,7 +340,7 @@ public class ProportionalCapacityPreemptionPolicy
     containerBasedPreemptOrKill(root, clusterResources);
 
     if (LOG.isDebugEnabled()) {
-      LOG.debug("Total time used=" + (clock.getTime() - startTs) + " ms.");
+      LOG.debug("Total time used={}", (clock.getTime() - startTs) + " ms.");
     }
   }
 

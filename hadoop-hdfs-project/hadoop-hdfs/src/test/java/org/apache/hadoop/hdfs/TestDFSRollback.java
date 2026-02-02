@@ -64,7 +64,7 @@ public class TestDFSRollback {
    */
   void log(String label, int numDirs) {
     LOG.info("============================================================");
-    LOG.info("***TEST " + (testCounter++) + "*** " 
+    LOG.info("***TEST {}", (testCounter++) + "*** " 
              + label + ":"
              + " numDirs="+numDirs);
   }

@@ -86,7 +86,7 @@ public abstract class AbstractCGroupsCpuResourceHandler implements CpuResourceHa
         cGroupsHandler.getPathForCGroup(CPU, ""));
 
     if (systemProcessors != (int) yarnProcessors) {
-      LOG.info("YARN containers restricted to " + yarnProcessors + " cores");
+      LOG.info("YARN containers restricted to {}", yarnProcessors + " cores");
       int[] limits = getOverallLimits(yarnProcessors);
       updateCgroupMaxCpuLimit("", String.valueOf(limits[1]), String.valueOf(limits[0]));
     } else if (existingCpuLimits) {

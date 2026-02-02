@@ -147,11 +147,11 @@ public class TestCGroupsHandlerImpl extends TestCGroupsHandlerBase {
         cGroupsHandler.initializeCGroupController(controller);
         verifyNoMoreInteractions(privilegedOperationExecutorMock);
       } catch (PrivilegedOperationException e) {
-        LOG.error("Caught exception: " + e);
+        LOG.error("Caught exception: {}", e);
         fail("Unexpected PrivilegedOperationException from mock!");
       }
     } catch (ResourceHandlerException e) {
-      LOG.error("Caught exception: " + e);
+      LOG.error("Caught exception: {}", e);
       fail("Unexpected ResourceHandler Exception!");
     }
   }
@@ -175,7 +175,7 @@ public class TestCGroupsHandlerImpl extends TestCGroupsHandlerBase {
           privilegedOperationExecutorMock, mtab.getAbsolutePath());
       cGroupsHandler.initializeCGroupController(controller);
     } catch (ResourceHandlerException e) {
-      LOG.error("Caught exception: " + e);
+      LOG.error("Caught exception: {}", e);
       fail("Unexpected ResourceHandlerException when mounting controller!");
     }
 
@@ -216,7 +216,7 @@ public class TestCGroupsHandlerImpl extends TestCGroupsHandlerBase {
           privilegedOperationExecutorMock, mtab.getAbsolutePath());
       cGroupsHandler.initializeCGroupController(controller);
     } catch (ResourceHandlerException e) {
-      LOG.error("Caught exception: " + e);
+      LOG.error("Caught exception: {}", e);
       assertTrue(false,
           "Unexpected ResourceHandlerException when mounting controller!");
     }
@@ -250,7 +250,7 @@ public class TestCGroupsHandlerImpl extends TestCGroupsHandlerBase {
         assertEquals(paramValue, new String(Files.readAllBytes(
             paramFile.toPath())));
       } catch (IOException e) {
-        LOG.error("Caught exception: " + e);
+        LOG.error("Caught exception: {}", e);
         fail("Unexpected IOException trying to read cgroup param!");
       }
 
@@ -266,7 +266,7 @@ public class TestCGroupsHandlerImpl extends TestCGroupsHandlerBase {
       //can be deleted using 'rmdir' if the tasks file is empty. Such a
       //deletion is not possible with a regular non-empty directory.
     } catch (ResourceHandlerException e) {
-      LOG.error("Caught exception: " + e);
+      LOG.error("Caught exception: {}", e);
       fail("Unexpected ResourceHandlerException during cgroup operations!");
     }
   }

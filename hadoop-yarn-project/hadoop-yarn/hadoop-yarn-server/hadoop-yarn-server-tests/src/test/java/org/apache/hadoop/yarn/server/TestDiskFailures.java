@@ -223,8 +223,8 @@ public class TestDiskFailures {
     List<String> list = localORLogDirs ? dirsHandler.getLocalDirs()
                                        : dirsHandler.getLogDirs();
     String seenDirs = StringUtils.join(",", list);
-    LOG.info("ExpectedDirs=" + expectedDirs);
-    LOG.info("SeenDirs=" + seenDirs);
+    LOG.info("ExpectedDirs={}", expectedDirs);
+    LOG.info("SeenDirs={}", seenDirs);
     assertEquals(expectedDirs, seenDirs);
 
     assertEquals(isHealthy, dirsHandler.areDisksHealthy(), "Node's health in terms of disks is wrong");
@@ -263,6 +263,6 @@ public class TestDiskFailures {
           file.getAbsolutePath());
     }
     file.createNewFile();
-    LOG.info("Prepared " + dir + " to fail.");
+    LOG.info("Prepared {}", dir + " to fail.");
   }
 }

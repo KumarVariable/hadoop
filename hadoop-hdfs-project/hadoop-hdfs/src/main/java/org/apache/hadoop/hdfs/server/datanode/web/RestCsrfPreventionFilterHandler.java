@@ -91,7 +91,7 @@ final class RestCsrfPreventionFilterHandler
 
   @Override
   public void exceptionCaught(ChannelHandlerContext ctx, Throwable cause) {
-    LOG.error("Exception in " + this.getClass().getSimpleName(), cause);
+    LOG.error("Exception in {}", this.getClass().getSimpleName(), cause);
     sendResponseAndClose(ctx,
         new DefaultHttpResponse(HTTP_1_1, INTERNAL_SERVER_ERROR));
   }

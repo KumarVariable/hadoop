@@ -899,7 +899,7 @@ public class TestNodeStatusUpdater extends NodeManagerTestBase {
       } else {
         NodeId nodeId = request.getNodeId();
         Resource resource = request.getResource();
-        LOG.info("Registering " + nodeId.toString());
+        LOG.info("Registering {}", nodeId.toString());
         // NOTE: this really should be checking against the config value
         InetSocketAddress expected = NetUtils.getConnectAddress(
             conf.getSocketAddr(YarnConfiguration.NM_ADDRESS, null, -1));

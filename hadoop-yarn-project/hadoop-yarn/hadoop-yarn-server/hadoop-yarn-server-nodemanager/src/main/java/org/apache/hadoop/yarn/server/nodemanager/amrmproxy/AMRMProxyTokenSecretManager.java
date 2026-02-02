@@ -219,7 +219,7 @@ public class AMRMProxyTokenSecretManager extends
       ApplicationAttemptId appAttemptId) {
     this.writeLock.lock();
     try {
-      LOG.info("Create AMRMToken for ApplicationAttempt: " + appAttemptId);
+      LOG.info("Create AMRMToken for ApplicationAttempt: {}", appAttemptId);
       AMRMTokenIdentifier identifier =
           new AMRMTokenIdentifier(appAttemptId, getMasterKey()
               .getMasterKey().getKeyId());
@@ -314,7 +314,7 @@ public class AMRMProxyTokenSecretManager extends
     try {
       ApplicationAttemptId applicationAttemptId =
           identifier.getApplicationAttemptId();
-      LOG.info("Creating password for " + applicationAttemptId);
+      LOG.info("Creating password for {}", applicationAttemptId);
       return createPassword(identifier.getBytes(), getMasterKey()
           .getSecretKey());
     } finally {

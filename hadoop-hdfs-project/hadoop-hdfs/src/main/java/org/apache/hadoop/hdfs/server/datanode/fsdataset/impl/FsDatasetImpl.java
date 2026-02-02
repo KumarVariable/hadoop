@@ -973,7 +973,7 @@ class FsDatasetImpl implements FsDatasetSpi<FsVolumeImpl> {
           + dstfile.getAbsolutePath(), e);
     }
     if (LOG.isDebugEnabled()) {
-      LOG.debug("addFinalizedBlock: Moved " + replicaInfo.getMetadataURI()
+      LOG.debug("addFinalizedBlock: Moved {}", replicaInfo.getMetadataURI()
           + " to " + dstmeta + " and " + replicaInfo.getBlockURI()
           + " to " + dstfile);
     }
@@ -1033,10 +1033,10 @@ class FsDatasetImpl implements FsDatasetSpi<FsVolumeImpl> {
     }
     if (LOG.isDebugEnabled()) {
       if (calculateChecksum) {
-        LOG.debug("Copied " + srcReplica.getMetadataURI() + " meta to "
+        LOG.debug("Copied {}", srcReplica.getMetadataURI() + " meta to "
             + dstMeta + " and calculated checksum");
       } else {
-        LOG.debug("Copied " + srcReplica.getBlockURI() + " to " + dstFile);
+        LOG.debug("Copied {}", srcReplica.getBlockURI() + " to " + dstFile);
       }
     }
     return new File[] {dstMeta, dstFile};
@@ -1415,7 +1415,7 @@ class FsDatasetImpl implements FsDatasetSpi<FsVolumeImpl> {
             " should be greater than the replica " + b + "'s generation stamp");
       }
       ReplicaInfo replicaInfo = getReplicaInfo(b);
-      LOG.info("Appending to " + replicaInfo);
+      LOG.info("Appending to {}", replicaInfo);
       if (replicaInfo.getState() != ReplicaState.FINALIZED) {
         throw new ReplicaNotFoundException(
             ReplicaNotFoundException.UNFINALIZED_REPLICA + b);
@@ -1548,7 +1548,7 @@ class FsDatasetImpl implements FsDatasetSpi<FsVolumeImpl> {
   @Override  // FsDatasetSpi
   public ReplicaHandler recoverAppend(
       ExtendedBlock b, long newGS, long expectedBlockLen) throws IOException {
-    LOG.info("Recover failed append to " + b);
+    LOG.info("Recover failed append to {}", b);
 
     while (true) {
       try {
@@ -1701,7 +1701,7 @@ class FsDatasetImpl implements FsDatasetSpi<FsVolumeImpl> {
   public ReplicaHandler recoverRbw(
       ExtendedBlock b, long newGS, long minBytesRcvd, long maxBytesRcvd)
       throws IOException {
-    LOG.info("Recover RBW replica " + b);
+    LOG.info("Recover RBW replica {}", b);
     long startTimeMs = Time.monotonicNow();
     try {
       while (true) {
@@ -1720,7 +1720,7 @@ class FsDatasetImpl implements FsDatasetSpi<FsVolumeImpl> {
             if (!rbw.attemptToSetWriter(null, Thread.currentThread())) {
               throw new MustStopExistingWriter(rbw);
             }
-            LOG.info("At " + datanode.getDisplayName() + ", Recovering " + rbw);
+            LOG.info("At {}", datanode.getDisplayName() + ", Recovering " + rbw);
             return recoverRbwImpl(rbw, b, newGS, minBytesRcvd, maxBytesRcvd);
           }
         } catch (MustStopExistingWriter e) {
@@ -2103,7 +2103,7 @@ class FsDatasetImpl implements FsDatasetSpi<FsVolumeImpl> {
 
         // delete the on-disk temp file
         if (delBlockFromDisk(replicaInfo, b.getBlockPoolId())) {
-          LOG.warn("Block " + b + " unfinalized and removed. ");
+          LOG.warn("Block {}", b + " unfinalized and removed. ");
         }
         if (replicaInfo.getVolume().isTransientStorage()) {
           ramDiskReplicaTracker.discardReplica(b.getBlockPoolId(),
@@ -2813,11 +2813,11 @@ class FsDatasetImpl implements FsDatasetSpi<FsVolumeImpl> {
               .build();
 
           volumeMap.add(bpid, diskBlockInfo);
-          LOG.warn("Added missing block to memory " + diskBlockInfo);
+          LOG.warn("Added missing block to memory {}", diskBlockInfo);
         } else {
           // replica exists in memory but not in the provided store
           volumeMap.remove(bpid, blockId);
-          LOG.warn("Deleting missing provided block " + memBlockInfo);
+          LOG.warn("Deleting missing provided block {}", memBlockInfo);
         }
         return;
       }
@@ -2880,7 +2880,7 @@ class FsDatasetImpl implements FsDatasetSpi<FsVolumeImpl> {
           ramDiskReplicaTracker.addReplica(
               bpid, blockId, (FsVolumeImpl) vol, lockedBytesReserved);
         }
-        LOG.warn("Added missing block to memory " + diskBlockInfo);
+        LOG.warn("Added missing block to memory {}", diskBlockInfo);
         return;
       }
       /*
@@ -2906,7 +2906,7 @@ class FsDatasetImpl implements FsDatasetSpi<FsVolumeImpl> {
             }
           } else {
             if (!fileIoProvider.delete(vol, diskFile)) {
-              LOG.warn("Failed to delete " + diskFile);
+              LOG.warn("Failed to delete {}", diskFile);
             }
           }
         }
@@ -3282,7 +3282,7 @@ class FsDatasetImpl implements FsDatasetSpi<FsVolumeImpl> {
   @Override
   public void addBlockPool(String bpid, Configuration conf)
       throws IOException {
-    LOG.info("Adding block pool " + bpid);
+    LOG.info("Adding block pool {}", bpid);
     AddBlockPoolException volumeExceptions = new AddBlockPoolException();
     try (AutoCloseableLock lock = lockManager.writeLock(LockLevel.BLOCK_POOl, bpid)) {
       try {
@@ -3325,7 +3325,7 @@ class FsDatasetImpl implements FsDatasetSpi<FsVolumeImpl> {
   @Override
   public void shutdownBlockPool(String bpid) {
     try (AutoCloseableLock lock = lockManager.writeLock(LockLevel.BLOCK_POOl, bpid)) {
-      LOG.info("Removing block pool " + bpid);
+      LOG.info("Removing block pool {}", bpid);
       Map<DatanodeStorage, BlockListAsLongs> blocksPerVolume
           = getBlockReports(bpid);
       volumeMap.cleanUpBlockPool(bpid);
@@ -3509,7 +3509,7 @@ class FsDatasetImpl implements FsDatasetSpi<FsVolumeImpl> {
     RamDiskReplica block = null;
     block = ramDiskReplicaTracker.getReplica(bpId, blockId);
     if (block != null) {
-      LOG.warn("Failed to save replica " + block + ". re-enqueueing it.");
+      LOG.warn("Failed to save replica {}", block + ". re-enqueueing it.");
       ramDiskReplicaTracker.reenqueueReplicaNotPersisted(block);
     }
   }
@@ -3654,7 +3654,7 @@ class FsDatasetImpl implements FsDatasetSpi<FsVolumeImpl> {
         LOG.warn("Exception saving replica " + block, ioe);
       } finally {
         if (!succeeded && block != null) {
-          LOG.warn("Failed to save replica " + block + ". re-enqueueing it.");
+          LOG.warn("Failed to save replica {}", block + ". re-enqueueing it.");
           onFailLazyPersist(block.getBlockPoolId(), block.getBlockId());
         }
       }
@@ -3679,7 +3679,7 @@ class FsDatasetImpl implements FsDatasetSpi<FsVolumeImpl> {
         }
 
         if (LOG.isDebugEnabled()) {
-          LOG.debug("Evicting block " + replicaState);
+          LOG.debug("Evicting block {}", replicaState);
         }
 
         ReplicaInfo replicaInfo, newReplicaInfo;

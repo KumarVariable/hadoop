@@ -166,7 +166,7 @@ public abstract class AbstractJavaKeyStoreProvider extends CredentialProvider {
       throws IOException {
     path = ProviderUtils.unnestUri(keystoreUri);
     if (LOG.isDebugEnabled()) {
-      LOG.debug("backing jks path initialized to " + path);
+      LOG.debug("backing jks path initialized to {}", path);
     }
   }
 

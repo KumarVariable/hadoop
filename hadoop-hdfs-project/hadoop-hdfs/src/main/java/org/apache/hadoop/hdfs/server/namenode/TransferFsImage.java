@@ -121,7 +121,7 @@ public class TransferFsImage {
     }
     
     MD5Hash hash = getFileClient(fsName, fileid, dstFiles, dstStorage, needDigest);
-    LOG.info("Downloaded file " + dstFiles.get(0).getName() + " size " +
+    LOG.info("Downloaded file {}", dstFiles.get(0).getName() + " size " +
         dstFiles.get(0).length() + " bytes.");
     return hash;
   }
@@ -140,7 +140,7 @@ public class TransferFsImage {
     MD5Hash advertisedDigest = parseMD5Header(request);
     MD5Hash hash = Util.receiveFile(fileName, dstFiles, dstStorage, true,
         advertisedSize, advertisedDigest, fileName, stream, throttler);
-    LOG.info("Downloaded file " + dstFiles.get(0).getName() + " size "
+    LOG.info("Downloaded file {}", dstFiles.get(0).getName() + " size "
         + dstFiles.get(0).length() + " bytes.");
     return hash;
   }
@@ -164,7 +164,7 @@ public class TransferFsImage {
             log + " since it already is stored locally at " + f);
         return;
       } else if (LOG.isDebugEnabled()) {
-        LOG.debug("Dest file: " + f);
+        LOG.debug("Dest file: {}", f);
       }
     }
 
@@ -174,7 +174,7 @@ public class TransferFsImage {
     List<File> tmpFiles = dstStorage.getFiles(NameNodeDirType.EDITS,
         tmpFileName);
     getFileClient(fsName, fileid, tmpFiles, dstStorage, false);
-    LOG.info("Downloaded file " + tmpFiles.get(0).getName() + " size " +
+    LOG.info("Downloaded file {}", tmpFiles.get(0).getName() + " size " +
         finalFiles.get(0).length() + " bytes.");
 
     CheckpointFaultInjector.getInstance().beforeEditsRename();
@@ -185,7 +185,7 @@ public class TransferFsImage {
       File finalizedFile = NNStorage.getFinalizedEditsFile(sd,
           log.getStartTxId(), log.getEndTxId());
       if (LOG.isDebugEnabled()) {
-        LOG.debug("Renaming " + tmpFile + " to " + finalizedFile);
+        LOG.debug("Renaming {}", tmpFile + " to " + finalizedFile);
       }
       boolean success = tmpFile.renameTo(finalizedFile);
       if (!success) {
@@ -207,7 +207,7 @@ public class TransferFsImage {
     String paramString = ImageServlet.getParamStringForAliasMap(
         isBootstrapStandby);
     getFileClient(fsName, paramString, Arrays.asList(aliasMap), null, false);
-    LOG.info("Downloaded file " + aliasMap.getName() + " size " +
+    LOG.info("Downloaded file {}", aliasMap.getName() + " size " +
         aliasMap.length() + " bytes.");
     InMemoryAliasMap.completeBootstrapTransfer(aliasMap);
   }
@@ -434,7 +434,7 @@ public class TransferFsImage {
       String queryString, List<File> localPaths,
       Storage dstStorage, boolean getChecksum) throws IOException {
     URL url = new URL(infoServer, ImageServlet.PATH_SPEC + "?" + queryString);
-    LOG.info("Opening connection to " + url);
+    LOG.info("Opening connection to {}", url);
     return doGetUrl(url, localPaths, dstStorage, getChecksum);
   }
   

@@ -76,7 +76,7 @@ class FSImageTransactionalStorageInspector extends FSImageStorageInspector {
   public void inspectDirectory(StorageDirectory sd) throws IOException {
     // Was the directory just formatted?
     if (!sd.getVersionFile().exists()) {
-      LOG.info("No version file in " + sd.getRoot());
+      LOG.info("No version file in {}", sd.getRoot());
       needToSave |= true;
       return;
     }
@@ -101,7 +101,7 @@ class FSImageTransactionalStorageInspector extends FSImageStorageInspector {
     }
 
     for (File f : filesInStorage) {
-      LOG.debug("Checking file " + f);
+      LOG.debug("Checking file {}", f);
       String name = f.getName();
       
       // Check for fsimage_*

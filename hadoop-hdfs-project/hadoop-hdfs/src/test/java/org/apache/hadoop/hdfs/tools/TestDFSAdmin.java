@@ -707,7 +707,7 @@ public class TestDFSAdmin {
       assertTrue(lbs.get(0) instanceof LocatedBlock, "Unexpected block type: " + lbs.get(0));
       LocatedBlock locatedBlock = lbs.get(0);
       DatanodeInfo locatedDataNode = locatedBlock.getLocations()[0];
-      LOG.info("Replica block located on: " + locatedDataNode);
+      LOG.info("Replica block located on: {}", locatedDataNode);
 
       Path ecDir = new Path(baseDir, "ec");
       fs.mkdirs(ecDir);
@@ -738,7 +738,7 @@ public class TestDFSAdmin {
       }
       assertTrue(dataNodeToShutdown != null, "Unable to choose a DataNode to shutdown!");
       // Shut down the DataNode not hosting the replicated block
-      LOG.info("Shutting down: " + dataNodeToShutdown);
+      LOG.info("Shutting down: {}", dataNodeToShutdown);
       dataNodeToShutdown.shutdown();
       miniCluster.setDataNodeDead(dataNodeToShutdown.getDatanodeId());
 
@@ -930,7 +930,7 @@ public class TestDFSAdmin {
   private void verifyOpenFilesListing(HashSet<Path> closedFileSet,
       HashMap<Path, FSDataOutputStream> openFilesMap) {
     final String outStr = scanIntoString(out);
-    LOG.info("dfsadmin -listOpenFiles output: \n" + out);
+    LOG.info("dfsadmin -listOpenFiles output: \n{}", out);
     if (closedFileSet != null) {
       for (Path closedFilePath : closedFileSet) {
         assertThat(outStr).doesNotContain(closedFilePath.toString() +

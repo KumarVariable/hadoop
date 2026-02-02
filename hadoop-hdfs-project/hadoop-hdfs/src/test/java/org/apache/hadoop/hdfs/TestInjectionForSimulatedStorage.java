@@ -61,24 +61,24 @@ public class TestInjectionForSimulatedStorage {
     long start = Time.monotonicNow();
     
     //wait for all the blocks to be replicated;
-    LOG.info("Checking for block replication for " + filename);
+    LOG.info("Checking for block replication for {}", filename);
     
     LocatedBlocks blocks = namenode.getBlockLocations(filename, 0, Long.MAX_VALUE);
     assertEquals(numBlocks, blocks.locatedBlockCount());
     
     for (int i = 0; i < numBlocks; ++i) {
-      LOG.info("Checking for block:" + (i+1));
+      LOG.info("Checking for block:{}", (i+1));
       while (true) { // Loop to check for block i (usually when 0 is done all will be done
         blocks = namenode.getBlockLocations(filename, 0, Long.MAX_VALUE);
         assertEquals(numBlocks, blocks.locatedBlockCount());
         LocatedBlock block = blocks.get(i);
         int actual = block.getLocations().length;
         if ( actual == expected ) {
-          LOG.info("Got enough replicas for " + (i+1) + "th block " + block.getBlock() +
+          LOG.info("Got enough replicas for {}", (i+1) + "th block " + block.getBlock() +
               ", got " + actual + ".");
           break;
         }
-        LOG.info("Not enough replicas for " + (i+1) + "th block " + block.getBlock() +
+        LOG.info("Not enough replicas for {}", (i+1) + "th block " + block.getBlock() +
                                " yet. Expecting " + expected + ", got " + 
                                actual + ".");
       
@@ -166,7 +166,7 @@ public class TestInjectionForSimulatedStorage {
       }
       // Insert all the blocks in the first data node
       
-      LOG.info("Inserting " + uniqueBlocks.size() + " blocks");
+      LOG.info("Inserting {}", uniqueBlocks.size() + " blocks");
       cluster.injectBlocks(0, uniqueBlocks, null);
       
       dfsClient = new DFSClient(new InetSocketAddress("localhost",

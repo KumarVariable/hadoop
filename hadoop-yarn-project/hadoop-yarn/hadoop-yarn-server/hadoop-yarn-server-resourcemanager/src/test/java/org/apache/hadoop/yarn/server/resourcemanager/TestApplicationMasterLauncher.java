@@ -125,7 +125,7 @@ public class TestApplicationMasterLauncher {
         startContainers(StartContainersRequest requests)
             throws YarnException {
       StartContainerRequest request = requests.getStartContainerRequests().get(0);
-      LOG.info("Container started by MyContainerManager: " + request);
+      LOG.info("Container started by MyContainerManager: {}", request);
       launched = true;
       Map<String, String> env =
           request.getContainerLaunchContext().getEnvironment();

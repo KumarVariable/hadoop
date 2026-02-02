@@ -159,7 +159,7 @@ public class ApplicationMasterService extends AbstractService implements
       for (ApplicationMasterServiceProcessor p : processors) {
         // Ensure only single instance of PlacementProcessor is included
         if (p instanceof AbstractPlacementProcessor) {
-          LOG.warn("Found PlacementProcessor=" + p.getClass().getCanonicalName()
+          LOG.warn("Found PlacementProcessor={}", p.getClass().getCanonicalName()
               + " defined in "
               + YarnConfiguration.RM_APPLICATION_MASTER_SERVICE_PROCESSORS
               + ", however PlacementProcessor handler should be configured "
@@ -478,7 +478,7 @@ public class ApplicationMasterService extends AbstractService implements
     // set response id to -1 before application master for the following
     // attemptID get registered
     response.setResponseId(AMRMClientUtils.PRE_REGISTER_RESPONSE_ID);
-    LOG.info("Registering app attempt : " + attemptId);
+    LOG.info("Registering app attempt : {}", attemptId);
     responseMap.put(attemptId, new AllocateResponseLock(response));
     rmContext.getNMTokenSecretManager().registerApplicationAttempt(attemptId);
   }
@@ -495,7 +495,7 @@ public class ApplicationMasterService extends AbstractService implements
   }
 
   public void unregisterAttempt(ApplicationAttemptId attemptId) {
-    LOG.info("Unregistering app attempt : " + attemptId);
+    LOG.info("Unregistering app attempt : {}", attemptId);
     responseMap.remove(attemptId);
     finishedAttemptCache.remove(attemptId);
     rmContext.getNMTokenSecretManager().unregisterApplicationAttempt(attemptId);

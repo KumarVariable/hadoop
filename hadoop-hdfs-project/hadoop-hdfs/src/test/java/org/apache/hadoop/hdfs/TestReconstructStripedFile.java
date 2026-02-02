@@ -315,12 +315,12 @@ public class TestReconstructStripedFile {
       if (stoppedDNs == 0 || type != ReconstructionType.DataOnly
           || random.nextBoolean()) {
         // stop at least one DN to trigger reconstruction
-        LOG.info("Note: stop DataNode " + target.getValue().getDisplayName()
+        LOG.info("Note: stop DataNode {}", target.getValue().getDisplayName()
             + " with internal block " + target.getKey());
         shutdownDataNode(target.getValue());
         stoppedDNs++;
       } else { // corrupt the data on the DN
-        LOG.info("Note: corrupt data on " + target.getValue().getDisplayName()
+        LOG.info("Note: corrupt data on {}", target.getValue().getDisplayName()
             + " with internal block " + target.getKey());
         cluster.corruptReplica(target.getValue(), target.getKey());
       }
@@ -369,7 +369,7 @@ public class TestReconstructStripedFile {
     }
 
     int[] dead = generateDeadDnIndices(type, toRecoverBlockNum, indices);
-    LOG.info("Note: indices == " + Arrays.toString(indices)
+    LOG.info("Note: indices == {}", Arrays.toString(indices)
         + ". Generate errors on datanodes: " + Arrays.toString(dead));
 
     DatanodeInfo[] dataDNs = new DatanodeInfo[toRecoverBlockNum];
@@ -397,7 +397,7 @@ public class TestReconstructStripedFile {
               indices[dead[i]]));
       assertTrue(metadatas[i].getName().
           endsWith(blocks[i].getGenerationStamp() + ".meta"));
-      LOG.info("replica " + i + " locates in file: " + replicas[i]);
+      LOG.info("replica {}", i + " locates in file: " + replicas[i]);
       replicaContents[i] = DFSTestUtil.readFileAsBytes(replicas[i]);
     }
 
@@ -430,11 +430,11 @@ public class TestReconstructStripedFile {
     // Check the replica on the new target node.
     for (int i = 0; i < toRecoverBlockNum; i++) {
       File replicaAfterReconstruction = cluster.getBlockFile(targetDNs[i], blocks[i]);
-      LOG.info("replica after reconstruction " + replicaAfterReconstruction);
+      LOG.info("replica after reconstruction {}", replicaAfterReconstruction);
       File metadataAfterReconstruction =
           cluster.getBlockMetadataFile(targetDNs[i], blocks[i]);
       assertEquals(replicaLengths[i], replicaAfterReconstruction.length());
-      LOG.info("replica before " + replicas[i]);
+      LOG.info("replica before {}", replicas[i]);
       assertTrue(metadataAfterReconstruction.getName().
           endsWith(blocks[i].getGenerationStamp() + ".meta"));
       byte[] replicaContentAfterReconstruction =

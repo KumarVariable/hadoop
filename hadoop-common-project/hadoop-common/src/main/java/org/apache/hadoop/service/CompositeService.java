@@ -72,7 +72,7 @@ public class CompositeService extends AbstractService {
    */
   protected void addService(Service service) {
     if (LOG.isDebugEnabled()) {
-      LOG.debug("Adding service " + service.getName());
+      LOG.debug("Adding service {}", service.getName());
     }
     synchronized (serviceList) {
       serviceList.add(service);
@@ -151,7 +151,7 @@ public class CompositeService extends AbstractService {
     for (int i = numOfServicesStarted - 1; i >= 0; i--) {
       Service service = services.get(i);
       if (LOG.isDebugEnabled()) {
-        LOG.debug("Stopping service #" + i + ": " + service);
+        LOG.debug("Stopping service #{}", i + ": " + service);
       }
       STATE state = service.getServiceState();
       //depending on the stop police

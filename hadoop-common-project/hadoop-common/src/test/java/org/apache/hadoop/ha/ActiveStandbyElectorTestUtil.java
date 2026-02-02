@@ -53,7 +53,7 @@ public abstract class ActiveStandbyElectorTestUtil {
           return;
         }
         if (Time.now() > lastPrint + LOG_INTERVAL_MS) {
-          LOG.info("Cur data: " + StringUtils.byteToHexString(data));
+          LOG.info("Cur data: {}", StringUtils.byteToHexString(data));
           lastPrint = Time.now();
         }
       } catch (NoNodeException nne) {

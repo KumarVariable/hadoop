@@ -180,7 +180,7 @@ public class NodeResourceMonitorImpl extends AbstractService implements
                 gpuNodeResourceUpdateHandler.getTotalNodeGpuUtilization();
           }
         } catch (Exception e) {
-          LOG.error("Get Node GPU Utilization error: " + e);
+          LOG.error("Get Node GPU Utilization error: {}", e);
         }
 
         customResources.

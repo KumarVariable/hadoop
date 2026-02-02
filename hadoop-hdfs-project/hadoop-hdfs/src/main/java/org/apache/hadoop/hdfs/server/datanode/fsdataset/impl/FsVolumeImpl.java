@@ -1572,7 +1572,7 @@ public class FsVolumeImpl implements FsVolumeSpi {
 
     File lazyPersistDir  = getLazyPersistDir(bpId);
     if (!lazyPersistDir.exists() && !lazyPersistDir.mkdirs()) {
-      FsDatasetImpl.LOG.warn("LazyWriter failed to create " + lazyPersistDir);
+      FsDatasetImpl.LOG.warn("LazyWriter failed to create {}", lazyPersistDir);
       throw new IOException("LazyWriter fail to find or " +
           "create lazy persist dir: " + lazyPersistDir.toString());
     }

@@ -477,9 +477,9 @@ public class ServiceTestUtils {
         Service retrievedApp = client.getStatus(exampleApp.getName());
         int totalReadyContainers = 0;
         allContainers.clear();
-        LOG.info("Num Components " + retrievedApp.getComponents().size());
+        LOG.info("Num Components {}", retrievedApp.getComponents().size());
         for (Component component : retrievedApp.getComponents()) {
-          LOG.info("looking for  " + component.getName());
+          LOG.info("looking for  {}", component.getName());
           LOG.info(component.toString());
           if (component.getContainers() != null) {
             if (component.getContainers().size() == exampleApp

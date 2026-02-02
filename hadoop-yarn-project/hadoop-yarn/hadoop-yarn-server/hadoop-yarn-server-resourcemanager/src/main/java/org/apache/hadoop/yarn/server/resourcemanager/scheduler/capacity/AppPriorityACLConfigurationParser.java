@@ -111,7 +111,7 @@ public class AppPriorityACLConfigurationParser {
       // handle here.
       if (userPriorityACL.getMaxPriority().getPriority() > clusterMaxPriority
           .getPriority()) {
-        LOG.warn("ACL configuration for '" + userPriorityACL.getMaxPriority()
+        LOG.warn("ACL configuration for '{}", userPriorityACL.getMaxPriority()
             + "' is greater that cluster max priority. Resetting ACLs to "
             + clusterMaxPriority);
         userPriorityACL.setMaxPriority(

@@ -337,7 +337,7 @@ public class TestDeviceMappingManager {
         deviceResourceHandler.preStart(container);
         if (doCleanup) {
           int seconds = new Random().nextInt(5);
-          LOG.info("sleep " + seconds);
+          LOG.info("sleep {}", seconds);
           Thread.sleep(seconds * 1000);
           deviceResourceHandler.postComplete(getContainerId(cId));
         }

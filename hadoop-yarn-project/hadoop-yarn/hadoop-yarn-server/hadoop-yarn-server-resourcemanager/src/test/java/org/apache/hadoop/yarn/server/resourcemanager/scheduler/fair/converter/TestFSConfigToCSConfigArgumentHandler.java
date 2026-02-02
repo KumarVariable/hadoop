@@ -317,7 +317,7 @@ public class TestFSConfigToCSConfigArgumentHandler {
     // validate params
     verify(mockConverter).convert(conversionParams.capture());
     FSConfigToCSConfigConverterParams params = conversionParams.getValue();
-    LOG.info("FS config converter parameters: " + params);
+    LOG.info("FS config converter parameters: {}", params);
 
     assertEquals(FSConfigConverterTestCommons.YARN_SITE_XML,
         params.getYarnSiteXmlConfig(), "Yarn site config");
@@ -347,7 +347,7 @@ public class TestFSConfigToCSConfigArgumentHandler {
     // validate params
     verify(mockConverter).convert(conversionParams.capture());
     FSConfigToCSConfigConverterParams params = conversionParams.getValue();
-    LOG.info("FS config converter parameters: " + params);
+    LOG.info("FS config converter parameters: {}", params);
 
     assertEquals(FSConfigConverterTestCommons.YARN_SITE_XML,
         params.getYarnSiteXmlConfig(), "Yarn site config");
@@ -378,7 +378,7 @@ public class TestFSConfigToCSConfigArgumentHandler {
     // validate params
     verify(mockConverter).convert(conversionParams.capture());
     FSConfigToCSConfigConverterParams params = conversionParams.getValue();
-    LOG.info("FS config converter parameters: " + params);
+    LOG.info("FS config converter parameters: {}", params);
 
     assertEquals(FSConfigConverterTestCommons.YARN_SITE_XML,
         params.getYarnSiteXmlConfig(), "Yarn site config");

@@ -194,7 +194,7 @@ public class GpuResourceAllocator {
       // Sleep for 1 sec to ensure there are some free GPU devices which are
       // getting released.
       try {
-        LOG.info("Container : " + container.getContainerId()
+        LOG.info("Container : {}", container.getContainerId()
             + " is waiting for free GPU devices.");
         Thread.sleep(WAIT_MS_PER_LOOP);
         timeWaiting += WAIT_MS_PER_LOOP;
@@ -296,7 +296,7 @@ public class GpuResourceAllocator {
    */
   public synchronized void unassignGpus(ContainerId containerId) {
     if (LOG.isDebugEnabled()) {
-      LOG.debug("Trying to unassign GPU device from container " + containerId);
+      LOG.debug("Trying to unassign GPU device from container {}", containerId);
     }
     usedDevices.entrySet().removeIf(entry ->
         entry.getValue().equals(containerId));

@@ -80,7 +80,7 @@ class MockApplications {
       String[] appConfigComponents = appConfig.split("\t");
       String queueName = appConfigComponents[0];
       if (mulp <= 0 && appConfigComponents.length > 2 && appConfigComponents[2] != null) {
-        LOG.info("Mulp value: " + appConfigComponents[2]);
+        LOG.info("Mulp value: {}", appConfigComponents[2]);
         mulp = 100 / (Integer.parseInt(appConfigComponents[2]));
       }
 

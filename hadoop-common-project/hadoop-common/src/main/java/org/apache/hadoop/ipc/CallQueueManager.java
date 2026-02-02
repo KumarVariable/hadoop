@@ -490,7 +490,7 @@ public class CallQueueManager<E extends Schedulable>
 
     this.scheduler = newScheduler;
 
-    LOG.info("Old Queue: " + stringRepr(oldQ) + ", " +
+    LOG.info("Old Queue: {}", stringRepr(oldQ) + ", " +
       "Replacement: " + stringRepr(newQ));
   }
 

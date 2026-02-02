@@ -128,7 +128,7 @@ public class DefaultSubClusterResolverImpl extends AbstractSubClusterResolver
             this.getNodeToSubCluster().put(nodeName, subClusterId);
             loadRackToSubCluster(rackName, subClusterId);
           } else {
-            LOG.warn("Skipping malformed line in machine list: " + line);
+            LOG.warn("Skipping malformed line in machine list: {}", line);
           }
         }
       } finally {

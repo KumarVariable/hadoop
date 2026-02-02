@@ -133,7 +133,7 @@ public class TestChildQueueOrder {
         try {
           throw new Exception();
         } catch (Exception e) {
-          LOG.info("FOOBAR q.assignContainers q=" + queue.getQueuePath() +
+          LOG.info("FOOBAR q.assignContainers q={}", queue.getQueuePath() +
               " alloc=" + allocation + " node=" + node.getNodeName());
         }
         final Resource allocatedResource = Resources.createResource(allocation);
@@ -330,7 +330,7 @@ public class TestChildQueueOrder {
     verifyQueueMetrics(b, 2*GB, clusterResource);
     verifyQueueMetrics(c, 3*GB, clusterResource);
     verifyQueueMetrics(d, 4*GB, clusterResource);
-    LOG.info("status child-queues: " + ((ParentQueue)root).
+    LOG.info("status child-queues: {}", ((ParentQueue)root).
         getChildQueuesToPrint());
 
     //Release 3 x 1GB containers from D

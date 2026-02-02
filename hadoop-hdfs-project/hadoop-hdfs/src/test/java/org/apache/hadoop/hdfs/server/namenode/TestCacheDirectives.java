@@ -861,7 +861,7 @@ public class TestCacheDirectives {
       final long targetFilesNeeded, final long targetFilesCached,
       final CachePoolInfo pool, final String infoString)
             throws Exception {
-    LOG.info("Polling listCachePools " + pool.toString() + " for " +
+    LOG.info("Polling listCachePools {}", pool.toString() + " for " +
         targetBytesNeeded + " targetBytesNeeded, " +
         targetBytesCached + " targetBytesCached, " +
         targetFilesNeeded + " targetFilesNeeded, " +
@@ -939,7 +939,7 @@ public class TestCacheDirectives {
         numCachedReplicas += l.getCachedHosts().length;
       }
     }
-    LOG.info("Found " + numCachedBlocks + " of " + expectedBlocks + " blocks");
+    LOG.info("Found {}", numCachedBlocks + " of " + expectedBlocks + " blocks");
     LOG.info("Found " + numCachedReplicas + " of " + expectedReplicas
         + " replicas");
     assertEquals(expectedBlocks, numCachedBlocks,

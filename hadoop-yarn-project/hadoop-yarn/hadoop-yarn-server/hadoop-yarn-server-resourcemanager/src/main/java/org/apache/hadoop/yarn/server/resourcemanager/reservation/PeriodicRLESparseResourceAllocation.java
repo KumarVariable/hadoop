@@ -166,7 +166,7 @@ public class PeriodicRLESparseResourceAllocation
     if (startTime >= 0 && endTime > startTime && endTime <= timePeriod) {
       return super.removeInterval(interval, resource);
     } else {
-      LOG.info("Interval extends beyond the end time " + timePeriod);
+      LOG.info("Interval extends beyond the end time {}", timePeriod);
       return false;
     }
   }

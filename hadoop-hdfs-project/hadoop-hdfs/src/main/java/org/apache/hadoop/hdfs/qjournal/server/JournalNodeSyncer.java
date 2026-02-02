@@ -128,7 +128,7 @@ public class JournalNodeSyncer {
       journal.setTriedJournalSyncerStartedwithnsId(true);
     }
     if (!journalSyncerStarted && getOtherJournalNodeProxies()) {
-      LOG.info("Starting SyncJournal daemon for journal " + jid);
+      LOG.info("Starting SyncJournal daemon for journal {}", jid);
       startSyncJournalsDaemon();
       journalSyncerStarted = true;
     }
@@ -270,11 +270,11 @@ public class JournalNodeSyncer {
               storageInfoResponse, HdfsServerConstants.NodeType.JOURNAL_NODE
           );
           if (storage.getNamespaceID() == 0) {
-            LOG.error("Got invalid StorageInfo from " + jnProxy);
+            LOG.error("Got invalid StorageInfo from {}", jnProxy);
             storage = null;
             continue;
           }
-          LOG.info("Got StorageInfo " + storage + " from " + jnProxy);
+          LOG.info("Got StorageInfo {}", storage + " from " + jnProxy);
           break;
         } catch (IOException e) {
           LOG.error("Could not get StorageInfo from " + jnProxy, e);
@@ -305,7 +305,7 @@ public class JournalNodeSyncer {
     List<RemoteEditLog> otherJournalEditLogs = PBHelper.convert(
         editLogManifest.getManifest()).getLogs();
     if (otherJournalEditLogs == null || otherJournalEditLogs.isEmpty()) {
-      LOG.warn("Journal at " + journalProxy.jnAddr + " has no edit logs");
+      LOG.warn("Journal at {}", journalProxy.jnAddr + " has no edit logs");
       return false;
     }
 
@@ -313,7 +313,7 @@ public class JournalNodeSyncer {
   }
 
   private void syncWithJournalAtIndex(int index) {
-    LOG.info("Syncing Journal " + jn.getBoundIpcAddress().getAddress() + ":"
+    LOG.info("Syncing Journal {}", jn.getBoundIpcAddress().getAddress() + ":"
         + jn.getBoundIpcAddress().getPort() + " with "
         + otherJNProxies.get(index) + ", journal id: " + jid);
     final InterQJournalProtocol jnProxy = otherJNProxies.get(index).jnProxy;
@@ -389,7 +389,7 @@ public class JournalNodeSyncer {
       LOG.error("The conf property " + DFSConfigKeys
           .DFS_NAMENODE_SHARED_EDITS_DIR_KEY + " not set properly.");
     } catch (IOException e) {
-      LOG.error("Could not parse JournalNode addresses: " + uriStr);
+      LOG.error("Could not parse JournalNode addresses: {}", uriStr);
     }
     return null;
   }
@@ -421,7 +421,7 @@ public class JournalNodeSyncer {
     List<RemoteEditLog> otherJournalEditLogs = PBHelper.convert(
         response.getManifest()).getLogs();
     if (otherJournalEditLogs == null || otherJournalEditLogs.isEmpty()) {
-      LOG.warn("Journal at " + remoteJNproxy.jnAddr + " has no edit logs");
+      LOG.warn("Journal at {}", remoteJNproxy.jnAddr + " has no edit logs");
       return;
     }
     List<RemoteEditLog> missingLogs = getMissingLogList(thisJournalEditLogs,
@@ -547,7 +547,7 @@ public class JournalNodeSyncer {
         LOG.error("Download of Edit Log file for Syncing failed. Deleting temp "
             + "file: " + tmpEditsFile, e);
         if (!tmpEditsFile.delete()) {
-          LOG.warn("Deleting " + tmpEditsFile + " has failed");
+          LOG.warn("Deleting {}", tmpEditsFile + " has failed");
         }
         return false;
       }
@@ -555,7 +555,7 @@ public class JournalNodeSyncer {
     })) {
       return false;
     }
-    LOG.info("Downloaded file " + tmpEditsFile.getName() + " of size " +
+    LOG.info("Downloaded file {}", tmpEditsFile.getName() + " of size " +
         tmpEditsFile.length() + " bytes.");
 
     boolean moveSuccess = false;
@@ -566,7 +566,7 @@ public class JournalNodeSyncer {
       LOG.info("Could not move {} to current directory.", tmpEditsFile);
     } finally {
       if (tmpEditsFile.exists() && !tmpEditsFile.delete()) {
-        LOG.warn("Deleting " + tmpEditsFile + " has failed");
+        LOG.warn("Deleting {}", tmpEditsFile + " has failed");
       }
     }
     if (moveSuccess) {

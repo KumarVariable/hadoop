@@ -701,7 +701,7 @@ public class RawLocalFileSystem extends FileSystem {
 
     // The fallback behavior accomplishes the rename by a full copy.
     if (LOG.isDebugEnabled()) {
-      LOG.debug("Falling through to a copy of " + src + " to " + dst);
+      LOG.debug("Falling through to a copy of {}", src + " to " + dst);
     }
     return FileUtil.copy(this, src, this, dst, true, getConf());
   }

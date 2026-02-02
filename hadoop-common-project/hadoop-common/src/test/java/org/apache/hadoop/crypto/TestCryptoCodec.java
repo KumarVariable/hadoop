@@ -191,7 +191,7 @@ public class TestCryptoCodec {
     } catch (ClassNotFoundException cnfe) {
       throw new IOException("Illegal crypto codec!");
     }
-    LOG.info("Created a Codec object of type: " + encCodecClass);
+    LOG.info("Created a Codec object of type: {}", encCodecClass);
     
     // Generate data
     DataOutputBuffer data = new DataOutputBuffer();
@@ -204,7 +204,7 @@ public class TestCryptoCodec {
       key.write(data);
       value.write(data);
     }
-    LOG.info("Generated " + count + " records");
+    LOG.info("Generated {}", count + " records");
     
     // Encrypt data
     DataOutputBuffer encryptedDataBuffer = new DataOutputBuffer();
@@ -222,7 +222,7 @@ public class TestCryptoCodec {
     } catch (ClassNotFoundException cnfe) {
       throw new IOException("Illegal crypto codec!");
     }
-    LOG.info("Created a Codec object of type: " + decCodecClass);
+    LOG.info("Created a Codec object of type: {}", decCodecClass);
     
     // Decrypt data
     DataInputBuffer decryptedDataBuffer = new DataInputBuffer();
@@ -296,7 +296,7 @@ public class TestCryptoCodec {
           "Decrypted stream read by byte does not match");
     } while (expected != -1);
 
-    LOG.info("SUCCESS! Completed checking " + count + " records");
+    LOG.info("SUCCESS! Completed checking {}", count + " records");
     
     // Check secure random generator
     testSecureRandom(encCodec);

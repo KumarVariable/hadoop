@@ -141,7 +141,7 @@ class LocalResourcesTrackerImpl implements LocalResourcesTracker {
       break;
     case REQUEST:
       if (rsrc != null && (!isResourcePresent(rsrc))) {
-        LOG.info("Resource " + rsrc.getLocalPath()
+        LOG.info("Resource {}", rsrc.getLocalPath()
             + " is missing, localizing it again");
         removeResource(req);
         rsrc = null;
@@ -157,7 +157,7 @@ class LocalResourcesTrackerImpl implements LocalResourcesTracker {
         // 1) Failed
         // 2) Removed for some reason (ex. disk is no longer accessible)
         ResourceReleaseEvent relEvent = (ResourceReleaseEvent) event;
-        LOG.info("Container " + relEvent.getContainer()
+        LOG.info("Container {}", relEvent.getContainer()
             + " sent RELEASE event on a resource request " + req
             + " not present in cache.");
         return;
@@ -172,7 +172,7 @@ class LocalResourcesTrackerImpl implements LocalResourcesTracker {
       break;
     case RECOVERED:
       if (rsrc != null) {
-        LOG.warn("Ignoring attempt to recover existing resource " + rsrc);
+        LOG.warn("Ignoring attempt to recover existing resource {}", rsrc);
         return;
       }
       rsrc = recoverResource(req, (ResourceRecoveredEvent) event);
@@ -181,7 +181,7 @@ class LocalResourcesTrackerImpl implements LocalResourcesTracker {
     }
 
     if (rsrc == null) {
-      LOG.warn("Received " + event.getType() + " event for request " + req
+      LOG.warn("Received {}", event.getType() + " event for request " + req
           + " but localized resource is missing");
       return;
     }
@@ -209,7 +209,7 @@ class LocalResourcesTrackerImpl implements LocalResourcesTracker {
           LOG.error("Error storing resource state for " + rsrc, ioe);
         }
       } else {
-        LOG.warn("Resource " + rsrc + " localized without a location");
+        LOG.warn("Resource {}", rsrc + " localized without a location");
       }
     }
   }
@@ -383,7 +383,7 @@ class LocalResourcesTrackerImpl implements LocalResourcesTracker {
  // current synchronization guaranteed by crude RLS event for cleanup
     LocalizedResource rsrc = localrsrc.get(rem.getRequest());
     if (null == rsrc) {
-      LOG.error("Attempt to remove absent resource: " + rem.getRequest()
+      LOG.error("Attempt to remove absent resource: {}", rem.getRequest()
           + " from " + getUser());
       return true;
     }
@@ -400,7 +400,7 @@ class LocalResourcesTrackerImpl implements LocalResourcesTracker {
         delService.delete(deletionTask);
       }
       removeResource(rem.getRequest());
-      LOG.info("Removed " + rsrc.getLocalPath() + " from localized cache");
+      LOG.info("Removed {}", rsrc.getLocalPath() + " from localized cache");
       return true;
     }
   }

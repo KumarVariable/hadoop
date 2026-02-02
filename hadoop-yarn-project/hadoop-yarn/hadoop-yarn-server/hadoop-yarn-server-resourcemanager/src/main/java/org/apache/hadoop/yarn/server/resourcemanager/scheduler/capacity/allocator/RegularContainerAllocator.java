@@ -202,7 +202,7 @@ public class RegularContainerAllocator extends AbstractContainerAllocator {
       if (missedNonPartitionedRequestSchedulingOpportunity < rmContext
           .getScheduler().getNumClusterNodes()) {
         if (LOG.isDebugEnabled()) {
-          LOG.debug("Skip app_attempt=" + application.getApplicationAttemptId()
+          LOG.debug("Skip app_attempt={}", application.getApplicationAttemptId()
               + " priority=" + schedulerKey.getPriority()
               + " because missed-non-partitioned-resource-request"
               + " opportunity under required:" + " Now="
@@ -524,7 +524,7 @@ public class RegularContainerAllocator extends AbstractContainerAllocator {
       SchedulingMode schedulingMode, ResourceLimits currentResourceLimits) {
 
     if (LOG.isDebugEnabled()) {
-      LOG.debug("assignContainers: node=" + node.getNodeName()
+      LOG.debug("assignContainers: node={}", node.getNodeName()
           + " application=" + application.getApplicationId()
           + " priority=" + schedulerKey.getPriority()
           + " pendingAsk=" + pendingAsk + " type=" + type);
@@ -535,7 +535,7 @@ public class RegularContainerAllocator extends AbstractContainerAllocator {
     Resource totalResource = node.getTotalResource();
 
     if (!Resources.fitsIn(rc, capability, totalResource)) {
-      LOG.warn("Node : " + node.getNodeID()
+      LOG.warn("Node : {}", node.getNodeID()
           + " does not have sufficient resource for ask : " + pendingAsk
           + " node total capability : " + node.getTotalResource());
       // Skip this locality request
@@ -787,7 +787,7 @@ public class RegularContainerAllocator extends AbstractContainerAllocator {
             application.getAppSchedulingInfo()
                 .getAppPlacementAllocator(schedulerKey);
         if (null == ps) {
-          LOG.warn("Failed to get " + AppPlacementAllocator.class.getName()
+          LOG.warn("Failed to get {}", AppPlacementAllocator.class.getName()
               + " for application=" + application.getApplicationId()
               + " schedulerRequestKey=" + schedulerKey);
           ActivitiesLogger.APP
@@ -957,7 +957,7 @@ public class RegularContainerAllocator extends AbstractContainerAllocator {
       if (!application.hasPendingResourceRequest(candidates.getPartition(),
           schedulingMode)) {
         if (LOG.isDebugEnabled()) {
-          LOG.debug("Skip app_attempt=" + application.getApplicationAttemptId()
+          LOG.debug("Skip app_attempt={}", application.getApplicationAttemptId()
               + ", because it doesn't need more resource, schedulingMode="
               + schedulingMode.name() + " node-label=" + candidates
               .getPartition());

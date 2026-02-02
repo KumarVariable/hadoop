@@ -171,7 +171,7 @@ public class IntelFpgaOpenclPlugin implements AbstractFpgaVendorPlugin {
       } catch (IOException e) {
         LOG.warn("Failed to get major-minor number from reading /dev/" +
             devName);
-        LOG.warn("Command output:" + shexec.getOutput() + ", exit code: " +
+        LOG.warn("Command output:{}", shexec.getOutput() + ", exit code: " +
             shexec.getExitCode(), e);
       }
       return output;
@@ -288,7 +288,7 @@ public class IntelFpgaOpenclPlugin implements AbstractFpgaVendorPlugin {
     } catch (IOException e) {
       LOG.error("Intel aocl program " + ipPath + " to " +
           aclName + " failed!", e);
-      LOG.error("Aocl output: " + shexec.getOutput());
+      LOG.error("Aocl output: {}", shexec.getOutput());
       return false;
     }
     return true;

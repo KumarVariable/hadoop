@@ -132,7 +132,7 @@ public class AMRMTokenSecretManager extends
   public void applicationMasterFinished(ApplicationAttemptId appAttemptId) {
     this.writeLock.lock();
     try {
-      LOG.info("Application finished, removing password for " + appAttemptId);
+      LOG.info("Application finished, removing password for {}", appAttemptId);
       this.appAttemptSet.remove(appAttemptId);
     } finally {
       this.writeLock.unlock();
@@ -203,7 +203,7 @@ public class AMRMTokenSecretManager extends
       ApplicationAttemptId appAttemptId) {
     this.writeLock.lock();
     try {
-      LOG.info("Create AMRMToken for ApplicationAttempt: " + appAttemptId);
+      LOG.info("Create AMRMToken for ApplicationAttempt: {}", appAttemptId);
       AMRMTokenIdentifier identifier =
           new AMRMTokenIdentifier(appAttemptId, getMasterKey().getMasterKey()
             .getKeyId());
@@ -238,7 +238,7 @@ public class AMRMTokenSecretManager extends
     this.writeLock.lock();
     try {
       AMRMTokenIdentifier identifier = token.decodeIdentifier();
-      LOG.debug("Adding password for " + identifier.getApplicationAttemptId());
+      LOG.debug("Adding password for {}", identifier.getApplicationAttemptId());
       appAttemptSet.add(identifier.getApplicationAttemptId());
     } finally {
       this.writeLock.unlock();
@@ -315,7 +315,7 @@ public class AMRMTokenSecretManager extends
     try {
       ApplicationAttemptId applicationAttemptId =
           identifier.getApplicationAttemptId();
-      LOG.info("Creating password for " + applicationAttemptId);
+      LOG.info("Creating password for {}", applicationAttemptId);
       return createPassword(identifier.getBytes(), getMasterKey()
         .getSecretKey());
     } finally {

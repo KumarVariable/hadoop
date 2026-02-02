@@ -123,7 +123,7 @@ public class RouterSecurityManager {
    */
   public Token<DelegationTokenIdentifier> getDelegationToken(Text renewer)
       throws IOException {
-    LOG.debug("Generate delegation token with renewer " + renewer);
+    LOG.debug("Generate delegation token with renewer {}", renewer);
     final String operationName = "getDelegationToken";
     boolean success = false;
     String tokenId = "";
@@ -203,7 +203,7 @@ public class RouterSecurityManager {
     String tokenId = "";
     try {
       String canceller = getRemoteUser().getUserName();
-      LOG.info("Cancel request by " + canceller);
+      LOG.info("Cancel request by {}", canceller);
       DelegationTokenIdentifier id =
           dtSecretManager.cancelToken(token, canceller);
       tokenId = id.toStringStable();

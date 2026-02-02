@@ -1713,7 +1713,7 @@ public class TestAppManager extends AppManagerTestBase{
     RMAppManager.ApplicationSummary.SummaryBuilder summary =
         new RMAppManager.ApplicationSummary().createAppSummary(app);
     String msg = summary.toString();
-    LOG.info("summary: " + msg);
+    LOG.info("summary: {}", msg);
     assertFalse(msg.contains("\n"));
     assertFalse(msg.contains("\r"));
 

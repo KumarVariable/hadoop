@@ -121,7 +121,7 @@ public class ApplicationTableRW extends BaseTableRW<ApplicationTable> {
         TimelineHBaseSchemaConstants.USERNAME_SPLIT_KEY_PREFIX_LENGTH);
     admin.createTable(applicationTableDescp,
         TimelineHBaseSchemaConstants.getUsernameSplits());
-    LOG.info("Status of table creation for " + table.getNameAsString() + "="
+    LOG.info("Status of table creation for {}", table.getNameAsString() + "="
         + admin.tableExists(table));
   }
 

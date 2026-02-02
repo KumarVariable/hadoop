@@ -262,9 +262,9 @@ class BPServiceActor implements Runnable {
         LOG.debug("{} received versionRequest response: {}", this, nsInfo);
         break;
       } catch(SocketTimeoutException e) {  // namenode is busy
-        LOG.warn("Problem connecting to server: " + nnAddr);
+        LOG.warn("Problem connecting to server: {}", nnAddr);
       } catch(IOException e ) {  // namenode is not available
-        LOG.warn("Problem connecting to server: " + nnAddr);
+        LOG.warn("Problem connecting to server: {}", nnAddr);
       }
       
       // try again in a second
@@ -500,7 +500,7 @@ class BPServiceActor implements Runnable {
     final long startTime = monotonicNow();
     if (startTime - lastCacheReport > dnConf.cacheReportInterval) {
       if (LOG.isDebugEnabled()) {
-        LOG.debug("Sending cacheReport from service actor: " + this);
+        LOG.debug("Sending cacheReport from service actor: {}", this);
       }
       lastCacheReport = startTime;
 
@@ -518,7 +518,7 @@ class BPServiceActor implements Runnable {
       long sendCost = sendTime - createTime;
       dn.getMetrics().addCacheReport(sendCost);
       if (LOG.isDebugEnabled()) {
-        LOG.debug("CacheReport of " + blockIds.size()
+        LOG.debug("CacheReport of {}", blockIds.size()
             + " block(s) took " + createCost + " msecs to generate and "
             + sendCost + " msecs for RPC and NN processing");
       }
@@ -755,7 +755,7 @@ class BPServiceActor implements Runnable {
         boolean forceFullBr =
             scheduler.forceFullBlockReport.getAndSet(false);
         if (forceFullBr) {
-          LOG.info("Forcing a full block report to " + nnAddr);
+          LOG.info("Forcing a full block report to {}", nnAddr);
         }
         if ((fullBlockReportLeaseId != 0) || forceFullBr) {
           cmds = blockReport(fullBlockReportLeaseId);
@@ -872,7 +872,7 @@ class BPServiceActor implements Runnable {
     try {
       Thread.sleep(millis);
     } catch (InterruptedException ie) {
-      LOG.info("BPOfferService " + this + " interrupted while " + stateString);
+      LOG.info("BPOfferService {}", this + " interrupted while " + stateString);
     }
   }
 
@@ -929,7 +929,7 @@ class BPServiceActor implements Runnable {
       LOG.warn("Unexpected exception in block pool " + this, ex);
       runningState = RunningState.FAILED;
     } finally {
-      LOG.warn("Ending block pool service for: " + this);
+      LOG.warn("Ending block pool service for: {}", this);
       cleanUp();
     }
   }
@@ -1075,7 +1075,7 @@ class BPServiceActor implements Runnable {
         }
       }
 
-      LOG.info("LifelineSender for " + BPServiceActor.this + " exiting.");
+      LOG.info("LifelineSender for {}", BPServiceActor.this + " exiting.");
     }
 
     public void start() {
@@ -1404,7 +1404,7 @@ class BPServiceActor implements Runnable {
         LOG.error("{} encountered fatal exception and exit.", getName(), t);
         runningState = RunningState.FAILED;
       } finally {
-        LOG.warn("Ending command processor service for: " + this);
+        LOG.warn("Ending command processor service for: {}", this);
         shouldServiceRun = false;
       }
     }

@@ -1035,7 +1035,7 @@ public class TestContainerLaunch extends BaseContainerManagerTest {
         ContainerExitEvent exitEvent = (ContainerExitEvent) event;
         assertEquals(ContainerEventType.CONTAINER_EXITED_WITH_FAILURE,
             exitEvent.getType());
-        LOG.info("Diagnostic Info : " + exitEvent.getDiagnosticInfo());
+        LOG.info("Diagnostic Info : {}", exitEvent.getDiagnosticInfo());
         if (testForMultiFile) {
           assertTrue(exitEvent.getDiagnosticInfo().contains("Error files: "),
               "Should contain the Multi file information");
@@ -2359,7 +2359,7 @@ public class TestContainerLaunch extends BaseContainerManagerTest {
         combination.put(key, value);
         try {
           if (nbItems == 0) {
-            //LOG.info("Combo : " + combination);
+            //LOG.info("Combo : {}", combination);
             assertOrderEnvByDependencies(combination, sb);
             return;
           }

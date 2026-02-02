@@ -62,7 +62,7 @@ public class ZStandardCompressor implements Compressor {
         initIDs();
         nativeZStandardLoaded = true;
       } catch (Throwable t) {
-        LOG.warn("Error loading zstandard native libraries: " + t);
+        LOG.warn("Error loading zstandard native libraries: {}", t);
       }
     }
   }

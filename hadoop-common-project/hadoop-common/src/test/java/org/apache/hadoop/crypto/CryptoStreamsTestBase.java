@@ -81,7 +81,7 @@ public abstract class CryptoStreamsTestBase {
       key.write(dataBuf);
       value.write(dataBuf);
     }
-    LOG.info("Generated " + count + " records");
+    LOG.info("Generated {}", count + " records");
     data = dataBuf.getData();
     dataLen = dataBuf.getLength();
   }

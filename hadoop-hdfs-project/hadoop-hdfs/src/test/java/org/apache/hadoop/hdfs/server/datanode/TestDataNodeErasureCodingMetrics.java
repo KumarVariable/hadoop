@@ -199,7 +199,7 @@ public class TestDataNodeErasureCodingMetrics {
 
     final DataNode toCorruptDn = cluster.getDataNode(
         lastBlock.getLocations()[deadNodeIndex].getIpcPort());
-    LOG.info("Datanode to be corrupted: " + toCorruptDn);
+    LOG.info("Datanode to be corrupted: {}", toCorruptDn);
     assertNotNull(toCorruptDn, "Failed to find a datanode to be corrupted");
     toCorruptDn.shutdown();
     setDataNodeDead(toCorruptDn.getDatanodeId());

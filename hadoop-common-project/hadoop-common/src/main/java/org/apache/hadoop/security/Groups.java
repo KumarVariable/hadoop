@@ -147,7 +147,7 @@ public class Groups {
     }
 
     if(LOG.isDebugEnabled())
-      LOG.debug("Group mapping impl=" + impl.getClass().getName() + 
+      LOG.debug("Group mapping impl={}", impl.getClass().getName() + 
           "; cacheTimeout=" + cacheTimeout + "; warningDeltaMs=" +
           warningDeltaMs);
   }
@@ -417,7 +417,7 @@ public class Groups {
       long deltaMs = endMs - startMs ;
       UserGroupInformation.metrics.addGetGroups(deltaMs);
       if (deltaMs > warningDeltaMs) {
-        LOG.warn("Potential performance problem: getGroups(user=" + user +") " +
+        LOG.warn("Potential performance problem: getGroups(user={}", user +") " +
           "took " + deltaMs + " milliseconds.");
       }
       return groups;

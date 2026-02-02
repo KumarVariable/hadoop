@@ -136,7 +136,7 @@ public class TestNamenodeCapacityReport {
       bpUsed = namesystem.getBlockPoolUsedSpace();
       percentBpUsed = namesystem.getPercentBlockPoolUsed();
       
-      LOG.info("Data node directory " + cluster.getDataDirectory());
+      LOG.info("Data node directory {}", cluster.getDataDirectory());
            
       LOG.info("Name node diskCapacity " + diskCapacity + " configCapacity "
           + configCapacity + " reserved " + reserved + " used " + used 

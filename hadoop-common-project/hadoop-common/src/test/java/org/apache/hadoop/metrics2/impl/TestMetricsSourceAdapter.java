@@ -308,13 +308,13 @@ public class TestMetricsSourceAdapter {
         for (MBeanAttributeInfo mBeanAttributeInfo : info.getAttributes()) {
           // Found the new key, update the metric source and move on.
           if (mBeanAttributeInfo.getName().equals(key)) {
-            LOG.info("found key/val=" + cnt + "/" + cnt);
+            LOG.info("found key/val={}", cnt + "/" + cnt);
             cnt++;
             src.setKV("key" + cnt, cnt);
             return;
           }
         }
-        LOG.error("key=" + key + " not found. Stopping now.");
+        LOG.error("key={}", key + " not found. Stopping now.");
         hasError.set(true);
       } catch (Exception e) {
         // catch other errors

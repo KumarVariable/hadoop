@@ -107,7 +107,7 @@ final class AoclDiagnosticOutputParser {
 
         if (section == null) {
           LOG.warn("Unsupported diagnose output");
-          LOG.warn("aocl output is: " + output);
+          LOG.warn("aocl output is: {}", output);
           return Collections.emptyList();
         }
 
@@ -126,7 +126,7 @@ final class AoclDiagnosticOutputParser {
           Matcher fieldMatcher = Pattern.compile(fieldRegexes[i])
               .matcher(section);
           if (!fieldMatcher.find()) {
-            LOG.warn("Couldn't find " + fieldRegexes[i] + " pattern");
+            LOG.warn("Couldn't find {}", fieldRegexes[i] + " pattern");
             fields[i] = "";
             continue;
           }
@@ -158,7 +158,7 @@ final class AoclDiagnosticOutputParser {
       return devices;
     } else {
       LOG.warn("The diagnostic has failed");
-      LOG.warn("Output of aocl is: " + output);
+      LOG.warn("Output of aocl is: {}", output);
       return Collections.emptyList();
     }
   }

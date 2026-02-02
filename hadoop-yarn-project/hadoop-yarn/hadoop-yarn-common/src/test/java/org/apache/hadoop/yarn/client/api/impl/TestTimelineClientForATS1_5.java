@@ -72,7 +72,7 @@ public class TestTimelineClientForATS1_5 {
             .getAbsoluteFile();
     localFS.delete(new Path(localActiveDir.getAbsolutePath()), true);
     localActiveDir.mkdir();
-    LOG.info("Created activeDir in " + localActiveDir.getAbsolutePath());
+    LOG.info("Created activeDir in {}", localActiveDir.getAbsolutePath());
     authUgi = UserGroupInformation.getCurrentUser();
   }
 

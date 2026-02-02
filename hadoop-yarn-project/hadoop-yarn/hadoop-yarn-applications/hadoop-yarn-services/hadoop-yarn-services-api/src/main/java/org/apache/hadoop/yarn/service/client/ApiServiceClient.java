@@ -342,7 +342,7 @@ public class ApiServiceClient extends AppAdminClient {
           fileName);
     }
     Path filePath = new Path(file.getAbsolutePath());
-    LOG.info("Loading service definition from local FS: " + filePath);
+    LOG.info("Loading service definition from local FS: {}", filePath);
     Service service = jsonSerDeser
         .load(FileSystem.getLocal(getConfig()), filePath);
     if (!StringUtils.isEmpty(serviceName)) {

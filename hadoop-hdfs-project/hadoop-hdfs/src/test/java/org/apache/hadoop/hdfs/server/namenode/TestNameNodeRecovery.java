@@ -123,7 +123,7 @@ public class TestNameNodeRecovery {
           if (op == null) {
             break;
           }
-          LOG.debug("read txid " + op.txid);
+          LOG.debug("read txid {}", op.txid);
           if (!validTxIds.contains(op.getTransactionId())) {
             fail("read txid " + op.getTransactionId() +
                 ", which we did not expect to find.");
@@ -595,7 +595,7 @@ public class TestNameNodeRecovery {
     assertTrue(editFile.exists(), "Should exist: " + editFile);
 
     // Corrupt the edit log
-    LOG.info("corrupting edit log file '" + editFile + "'");
+    LOG.info("corrupting edit log file '{}", editFile + "'");
     corruptor.corrupt(editFile);
 
     // If needRecovery == true, make sure that we can't start the
@@ -612,7 +612,7 @@ public class TestNameNodeRecovery {
       }
     } catch (IOException e) {
       if (!needRecovery) {
-        LOG.error("Got unexpected failure with " + corruptor.getName() +
+        LOG.error("Got unexpected failure with {}", corruptor.getName() +
             corruptor, e);
         fail("got unexpected exception " + e.getMessage());
       }
@@ -647,7 +647,7 @@ public class TestNameNodeRecovery {
       LOG.debug("starting cluster normally after recovery...");
       cluster = new MiniDFSCluster.Builder(conf).numDataNodes(0)
           .enableManagedDfsDirsRedundancy(false).format(false).build();
-      LOG.debug("successfully recovered the " + corruptor.getName() +
+      LOG.debug("successfully recovered the {}", corruptor.getName() +
           " corrupted edit log");
       cluster.waitActive();
       assertTrue(cluster.getFileSystem().exists(new Path(TEST_PATH)));

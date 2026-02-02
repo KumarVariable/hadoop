@@ -54,14 +54,14 @@ public class TestFilterFs {
       
       try {
         DontCheck.class.getMethod(m.getName(), m.getParameterTypes());
-        LOG.info("Skipping " + m);
+        LOG.info("Skipping {}", m);
       } catch (NoSuchMethodException exc) {
-        LOG.info("Testing " + m);
+        LOG.info("Testing {}", m);
         try{
           FilterFs.class.getDeclaredMethod(m.getName(), m.getParameterTypes());
         }
         catch(NoSuchMethodException exc2){
-          LOG.error("FilterFileSystem doesn't implement " + m);
+          LOG.error("FilterFileSystem doesn't implement {}", m);
           throw exc2;
         }
       }

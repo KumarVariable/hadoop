@@ -1021,9 +1021,9 @@ public class DFSInputStream extends FSInputStream
 
     DatanodeInfo[] nodes = block.getLocations();
     if (nodes == null || nodes.length == 0) {
-      DFSClient.LOG.info("No node available for " + blockInfo);
+      DFSClient.LOG.info("No node available for {}", blockInfo);
     }
-    DFSClient.LOG.info("Could not obtain " + block.getBlock()
+    DFSClient.LOG.info("Could not obtain {}", block.getBlock()
         + " from any node: " + errMsg
         + ". Will get new block locations from namenode and retry...");
     try {
@@ -1042,7 +1042,7 @@ public class DFSInputStream extends FSInputStream
           // expanding time window for each failure
           timeWindow * (failures + 1) *
           ThreadLocalRandom.current().nextDouble();
-      DFSClient.LOG.warn("DFS chooseDataNode: got # " + (failures + 1) +
+      DFSClient.LOG.warn("DFS chooseDataNode: got # {}", (failures + 1) +
           " IOException, will wait for " + waitTime + " msec.");
       Thread.sleep((long)waitTime);
     } catch (InterruptedException e) {
@@ -1124,7 +1124,7 @@ public class DFSInputStream extends FSInputStream
   protected void reportLostBlock(LocatedBlock lostBlock,
       Collection<DatanodeInfo> ignoredNodes) {
     DatanodeInfo[] nodes = lostBlock.getLocations();
-    DFSClient.LOG.warn("No live nodes contain block " + lostBlock.getBlock() +
+    DFSClient.LOG.warn("No live nodes contain block {}", lostBlock.getBlock() +
         " after checking nodes = " + Arrays.toString(nodes) +
         ", ignoredNodes = " + ignoredNodes);
   }

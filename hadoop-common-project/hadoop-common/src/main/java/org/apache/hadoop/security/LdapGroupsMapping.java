@@ -605,7 +605,7 @@ public class LdapGroupsMapping
         .append(dn).append(")");
     }
     filter.append("))");
-    LOG.debug("Ldap group query string: " + filter.toString());
+    LOG.debug("Ldap group query string: {}", filter.toString());
     NamingEnumeration<SearchResult> groupResults =
         context.search(groupbaseDN,
            filter.toString(),

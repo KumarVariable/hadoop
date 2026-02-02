@@ -408,7 +408,7 @@ public final class FSImageFormatPBINode {
       INodeSection s = INodeSection.parseDelimitedFrom(in);
       fsn.dir.resetLastInodeId(s.getLastInodeId());
       long numInodes = s.getNumInodes();
-      LOG.info("Loading " + numInodes + " INodes.");
+      LOG.info("Loading {}", numInodes + " INodes.");
       prog.setTotal(Phase.LOADING_FSIMAGE, currentStep, numInodes);
       return numInodes;
     }
@@ -831,7 +831,7 @@ public final class FSImageFormatPBINode {
       for (Long id : filesWithUC) {
         INode inode = fsn.getFSDirectory().getInode(id);
         if (inode == null) {
-          LOG.warn("Fail to find inode " + id + " when saving the leases.");
+          LOG.warn("Fail to find inode {}", id + " when saving the leases.");
           continue;
         }
         INodeFile file = inode.asFile();

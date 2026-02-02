@@ -250,7 +250,7 @@ public class TestDecommissionWithStriped {
         DataNode dn = cluster.getDataNode(liveDn.getIpcPort());
         stoppedDns.add(cluster.stopDataNode(liveDn.getXferAddr()));
         cluster.setDataNodeDead(dn.getDatanodeId());
-        LOG.info("stop datanode " + dn.getDatanodeId().getHostName());
+        LOG.info("stop datanode {}", dn.getDatanodeId().getHostName());
       }
     }
     DataNode dn = cluster.getDataNode(dnLocs[stopNodeIndex].getIpcPort());
@@ -466,8 +466,8 @@ public class TestDecommissionWithStriped {
 
     // verify checksum
     FileChecksum fileChecksum2 = dfs.getFileChecksum(ecFile, writeBytes);
-    LOG.info("fileChecksum1:" + fileChecksum1);
-    LOG.info("fileChecksum2:" + fileChecksum2);
+    LOG.info("fileChecksum1:{}", fileChecksum1);
+    LOG.info("fileChecksum2:{}", fileChecksum2);
 
     assertTrue(fileChecksum1.equals(fileChecksum2),
         "Checksum mismatches!");
@@ -691,7 +691,7 @@ public class TestDecommissionWithStriped {
       }
       assertTrue(nodeExists, "Datanode: " + dn + " is not LIVE");
       excludeNodes.add(dn.getName());
-      LOG.info("Decommissioning node: " + dn.getName());
+      LOG.info("Decommissioning node: {}", dn.getName());
     }
     writeConfigFile(excludeFile, excludeNodes);
     refreshNodes(cluster.getNamesystem(nnIndex), conf);
@@ -722,7 +722,7 @@ public class TestDecommissionWithStriped {
       }
       done = state == node.getAdminState();
     }
-    LOG.info("node " + node + " reached the state " + state);
+    LOG.info("node {}", node + " reached the state " + state);
   }
 
   /**
@@ -770,7 +770,7 @@ public class TestDecommissionWithStriped {
                   + nodes.length;
             }
             // should only be last node in list.
-            LOG.info("Block " + blk.getBlock() + " replica on " + nodes[j]
+            LOG.info("Block {}", blk.getBlock() + " replica on " + nodes[j]
                 + " is decommissioned.");
           }
         }
@@ -781,7 +781,7 @@ public class TestDecommissionWithStriped {
         }
       }
 
-      LOG.info("Block " + blk.getBlock() + " has " + hasdown
+      LOG.info("Block {}", blk.getBlock() + " has " + hasdown
           + " decommissioned replica.");
       if (Math.min(numDatanodes, repl + hasdown) != nodes.length) {
         return "Wrong number of replicas for block " + blk.getBlock() + ": "

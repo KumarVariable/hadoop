@@ -617,7 +617,7 @@ public class TestPread {
       @Override
       public Void answer(InvocationOnMock invocation) throws Throwable {
         if (count[0] < ioExceptions) {
-          LOG.info("-------------- throw IOException " + count[0]);
+          LOG.info("-------------- throw IOException {}", count[0]);
           count[0]++;
           throw new IOException("IOException test");
         }
@@ -920,7 +920,7 @@ public class TestPread {
             List<DatanodeInfo> locations = Arrays.asList(lb.getLocations());
             DFSClient.LOG
                 .info("Source :" + source + ", destination: " + destination);
-            DFSClient.LOG.info("Got updated locations :" + locations);
+            DFSClient.LOG.info("Got updated locations :{}", locations);
             return locations.contains(destination)
                 && !locations.contains(source);
           } catch (IOException e) {

@@ -68,7 +68,7 @@ public class DocumentStoreTimelineWriterImpl extends AbstractService
   @Override
   public void serviceInit(Configuration conf) throws Exception {
     storeType = DocumentStoreUtils.getStoreVendor(conf);
-    LOG.info("Initializing Document Store Writer for : " + storeType);
+    LOG.info("Initializing Document Store Writer for : {}", storeType);
     super.serviceInit(conf);
 
     this.appCollWriter = new TimelineCollectionWriter<>(

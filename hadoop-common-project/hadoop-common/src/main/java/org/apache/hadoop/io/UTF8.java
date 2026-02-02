@@ -95,7 +95,7 @@ public class UTF8 implements WritableComparable<UTF8> {
    */
   public void set(String string) {
     if (string.length() > 0xffff/3) {             // maybe too long
-      LOG.warn("truncating long string: " + string.length()
+      LOG.warn("truncating long string: {}", string.length()
                + " chars, starting with " + string.substring(0, 20));
       string = string.substring(0, 0xffff/3);
     }
@@ -350,7 +350,7 @@ public class UTF8 implements WritableComparable<UTF8> {
    */
   public static int writeString(DataOutput out, String s) throws IOException {
     if (s.length() > 0xffff/3) {         // maybe too long
-      LOG.warn("truncating long string: " + s.length()
+      LOG.warn("truncating long string: {}", s.length()
                + " chars, starting with " + s.substring(0, 20));
       s = s.substring(0, 0xffff/3);
     }

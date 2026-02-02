@@ -94,9 +94,9 @@ public class TestProcfsBasedProcessTree {
             + " expected as we are killing the subprocesses of the"
             + " task intentionally. " + ee);
       } catch (IOException ioe) {
-        LOG.info("Error executing shell command " + ioe);
+        LOG.info("Error executing shell command {}", ioe);
       } finally {
-        LOG.info("Exit code: " + shexec.getExitCode());
+        LOG.info("Exit code: {}", shexec.getExitCode());
       }
     }
   }
@@ -166,10 +166,10 @@ public class TestProcfsBasedProcessTree {
     Thread t = new RogueTaskThread();
     t.start();
     String pid = getRogueTaskPID();
-    LOG.info("Root process pid: " + pid);
+    LOG.info("Root process pid: {}", pid);
     ProcfsBasedProcessTree p = createProcessTree(pid);
     p.updateProcessTree(); // initialize
-    LOG.info("ProcessTree: " + p);
+    LOG.info("ProcessTree: {}", p);
 
     File leaf = new File(lowestDescendant);
     // wait till lowest descendant process of Rougue Task starts execution
@@ -182,11 +182,11 @@ public class TestProcfsBasedProcessTree {
     }
 
     p.updateProcessTree(); // reconstruct
-    LOG.info("ProcessTree: " + p);
+    LOG.info("ProcessTree: {}", p);
 
     // Verify the orphaned pid is In process tree
     String lostpid = getPidFromPidFile(lostDescendant);
-    LOG.info("Orphaned pid: " + lostpid);
+    LOG.info("Orphaned pid: {}", lostpid);
     assertTrue(p.contains(lostpid),
         "Child process owned by init escaped process tree.");
 
@@ -212,7 +212,7 @@ public class TestProcfsBasedProcessTree {
       fail("ProcessTree shouldn't be alive");
     }
 
-    LOG.info("Process-tree dump follows: \n" + processTreeDump);
+    LOG.info("Process-tree dump follows: \n{}", processTreeDump);
     assertTrue(processTreeDump.startsWith("\t|- PID PPID PGRPID SESSID CMD_NAME "
             + "USER_MODE_TIME(MILLIS) SYSTEM_TIME(MILLIS) VMEM_USAGE(BYTES) "
             + "RSSMEM_USAGE(PAGES) FULL_CMD_LINE\n"),
@@ -283,7 +283,7 @@ public class TestProcfsBasedProcessTree {
     try {
       pid = pidFile.readLine();
     } catch (IOException i) {
-      LOG.error("Failed to read from " + pidFileName);
+      LOG.error("Failed to read from {}", pidFileName);
     } finally {
       try {
         if (fReader != null) {
@@ -294,10 +294,10 @@ public class TestProcfsBasedProcessTree {
             pidFile.close();
           }
         } catch (IOException i) {
-          LOG.warn("Error closing the stream " + pidFile);
+          LOG.warn("Error closing the stream {}", pidFile);
         }
       } catch (IOException i) {
-        LOG.warn("Error closing the stream " + fReader);
+        LOG.warn("Error closing the stream {}", fReader);
       }
     }
     return pid;
@@ -787,7 +787,7 @@ public class TestProcfsBasedProcessTree {
       // Get the process-tree dump
       String processTreeDump = processTree.getProcessTreeDump();
 
-      LOG.info("Process-tree dump follows: \n" + processTreeDump);
+      LOG.info("Process-tree dump follows: \n{}", processTreeDump);
       assertTrue(processTreeDump.startsWith("\t|- PID PPID PGRPID SESSID CMD_NAME "
               + "USER_MODE_TIME(MILLIS) SYSTEM_TIME(MILLIS) VMEM_USAGE(BYTES) "
               + "RSSMEM_USAGE(PAGES) FULL_CMD_LINE\n"),
@@ -827,7 +827,7 @@ public class TestProcfsBasedProcessTree {
       LOG.warn("setsid is not available on this machine. So not using it.");
       setsidSupported = false;
     } finally { // handle the exit code
-      LOG.info("setsid exited with exit code " + shexec.getExitCode());
+      LOG.info("setsid exited with exit code {}", shexec.getExitCode());
     }
     return setsidSupported;
   }
@@ -907,7 +907,7 @@ public class TestProcfsBasedProcessTree {
     for (String pid : pids) {
       File pidDir = new File(procfsRootDir, pid);
       FileUtils.forceMkdir(pidDir);
-      LOG.info("created pid dir: " + pidDir);
+      LOG.info("created pid dir: {}", pidDir);
     }
   }
 

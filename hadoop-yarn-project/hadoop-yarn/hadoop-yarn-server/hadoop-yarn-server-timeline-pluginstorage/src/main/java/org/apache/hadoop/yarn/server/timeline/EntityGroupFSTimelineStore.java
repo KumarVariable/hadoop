@@ -1024,7 +1024,7 @@ public class EntityGroupFSTimelineStore extends CompositeService
         if (t instanceof InterruptedException) {
           LOG.info("Log parser interrupted");
         } else {
-          LOG.error("Error processing logs for " + appLogs.getAppId(), t);
+          LOG.error("Error processing logs for {}", appLogs.getAppId(), t);
         }
       }
     }
@@ -1096,9 +1096,9 @@ public class EntityGroupFSTimelineStore extends CompositeService
       Set<TimelineEntityGroupId> idsFromPlugin
           = cacheIdPlugin.getTimelineEntityGroupId(entityId, entityType);
       if (idsFromPlugin == null) {
-        LOG.debug("Plugin returned null " + cacheIdPlugin.getClass().getName());
+        LOG.debug("Plugin returned null {}", cacheIdPlugin.getClass().getName());
       } else {
-        LOG.debug("Plugin returned ids: " + idsFromPlugin);
+        LOG.debug("Plugin returned ids: {}", idsFromPlugin);
       }
 
       if (idsFromPlugin != null) {

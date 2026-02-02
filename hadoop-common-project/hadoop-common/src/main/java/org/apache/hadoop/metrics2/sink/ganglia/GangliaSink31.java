@@ -53,7 +53,7 @@ public class GangliaSink31 extends GangliaSink30 {
       LOG.warn("Metric was emitted with no name.");
       return;
     } else if (value == null) {
-      LOG.warn("Metric name " + name +" was emitted with a null value.");
+      LOG.warn("Metric name {}", name +" was emitted with a null value.");
       return;
     } else if (type == null) {
       LOG.warn("Metric name " + name + ", value " + value + " has no type.");

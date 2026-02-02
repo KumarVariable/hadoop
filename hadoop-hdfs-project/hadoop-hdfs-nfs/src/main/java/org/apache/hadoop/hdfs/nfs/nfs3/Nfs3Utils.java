@@ -153,7 +153,7 @@ public class Nfs3Utils {
   
   public static void writeChannelCommit(Channel channel, XDR out, int xid) {
     if (RpcProgramNfs3.LOG.isDebugEnabled()) {
-      RpcProgramNfs3.LOG.debug("Commit done:" + xid);
+      RpcProgramNfs3.LOG.debug("Commit done:{}", xid);
     }
     ByteBuf outBuf = XDR.writeMessageTcp(out, true);
     channel.writeAndFlush(outBuf);

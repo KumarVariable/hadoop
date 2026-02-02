@@ -1370,7 +1370,7 @@ public class NMLeveldbStateStoreService extends NMStateStoreService {
         try {
           appId = ApplicationId.fromString(appIdStr);
         } catch (IllegalArgumentException e) {
-          LOG.warn("Skipping unknown log deleter key " + fullKey);
+          LOG.warn("Skipping unknown log deleter key {}", fullKey);
           continue;
         }
 
@@ -1678,13 +1678,13 @@ public class NMLeveldbStateStoreService extends NMStateStoreService {
     Path storeRoot = createStorageDir(conf);
     Options options = new Options();
     options.createIfMissing(false);
-    LOG.info("Using state database at " + storeRoot + " for recovery");
+    LOG.info("Using state database at {}", storeRoot + " for recovery");
     File dbfile = new File(storeRoot.toString());
     try {
       db = JniDBFactory.factory.open(dbfile, options);
     } catch (NativeDB.DBException e) {
       if (e.isNotFound() || e.getMessage().contains(" does not exist ")) {
-        LOG.info("Creating state database at " + dbfile);
+        LOG.info("Creating state database at {}", dbfile);
         isNewlyCreated = true;
         options.createIfMissing(true);
         try {
@@ -1738,7 +1738,7 @@ public class NMLeveldbStateStoreService extends NMStateStoreService {
         LOG.error("Error compacting database", e);
       }
       long duration = Time.monotonicNow() - start;
-      LOG.info("Full compaction cycle completed in " + duration + " msec");
+      LOG.info("Full compaction cycle completed in {}", duration + " msec");
     }
   }
 
@@ -1800,12 +1800,12 @@ public class NMLeveldbStateStoreService extends NMStateStoreService {
    */
   protected void checkVersion() throws IOException {
     Version loadedVersion = loadVersion();
-    LOG.info("Loaded NM state version info " + loadedVersion);
+    LOG.info("Loaded NM state version info {}", loadedVersion);
     if (loadedVersion.equals(getCurrentVersion())) {
       return;
     }
     if (loadedVersion.isCompatibleTo(getCurrentVersion())) {
-      LOG.info("Storing NM state version info " + getCurrentVersion());
+      LOG.info("Storing NM state version info {}", getCurrentVersion());
       storeVersion();
     } else {
       throw new IOException(

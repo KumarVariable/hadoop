@@ -1790,7 +1790,7 @@ public class TestRouterRpc {
     policies = checkErasureCodingPolicies();
     boolean found = false;
     for (ErasureCodingPolicyInfo policy : policies) {
-      LOG.info("  {}" + policy);
+      LOG.info("  {}{}", policy);
       if (policy.getPolicy().getName().equals(newPolicyName)) {
         found = true;
         assertEquals(ErasureCodingPolicyState.DISABLED, policy.getState());

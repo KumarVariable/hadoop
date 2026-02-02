@@ -116,7 +116,7 @@ public class CrossOriginFilter implements Filter {
 
     if (!areOriginsAllowed(originsList)) {
       if(LOG.isDebugEnabled()) {
-        LOG.debug("Header origins '" + originsList + "' not allowed. Returning");
+        LOG.debug("Header origins '{}", originsList + "' not allowed. Returning");
       }
       return;
     }
@@ -170,7 +170,7 @@ public class CrossOriginFilter implements Filter {
     }
     allowedMethods.addAll(
         Arrays.asList(allowedMethodsConfig.trim().split("\\s*,\\s*")));
-    LOG.info("Allowed Methods: " + getAllowedMethodsHeader());
+    LOG.info("Allowed Methods: {}", getAllowedMethodsHeader());
   }
 
   private void initializeAllowedHeaders(FilterConfig filterConfig) {
@@ -181,7 +181,7 @@ public class CrossOriginFilter implements Filter {
     }
     allowedHeaders.addAll(
         Arrays.asList(allowedHeadersConfig.trim().split("\\s*,\\s*")));
-    LOG.info("Allowed Headers: " + getAllowedHeadersHeader());
+    LOG.info("Allowed Headers: {}", getAllowedHeadersHeader());
   }
 
   private void initializeAllowedOrigins(FilterConfig filterConfig) {
@@ -194,7 +194,7 @@ public class CrossOriginFilter implements Filter {
         Arrays.asList(allowedOriginsConfig.trim().split("\\s*,\\s*")));
     allowAllOrigins = allowedOrigins.contains("*");
     LOG.info("Allowed Origins: " + StringUtils.join(allowedOrigins, ','));
-    LOG.info("Allow All Origins: " + allowAllOrigins);
+    LOG.info("Allow All Origins: {}", allowAllOrigins);
     List<String> discouragedAllowedOrigins = allowedOrigins.stream()
             .filter(s -> s.length() > 1 && s.contains("*") && !(s.startsWith(ALLOWED_ORIGINS_REGEX_PREFIX)))
             .collect(Collectors.toList());
@@ -208,7 +208,7 @@ public class CrossOriginFilter implements Filter {
     if (maxAge == null) {
       maxAge = MAX_AGE_DEFAULT;
     }
-    LOG.info("Max Age: " + maxAge);
+    LOG.info("Max Age: {}", maxAge);
   }
 
   static String encodeHeader(final String header) {

@@ -148,7 +148,7 @@ public class TestHASafeMode {
       public void work() {
         try {
           boolean mkdir = fs.mkdirs(test);
-          LOG.info("mkdir finished, result is " + mkdir);
+          LOG.info("mkdir finished, result is {}", mkdir);
           synchronized (TestHASafeMode.this) {
             results.put(test, mkdir);
             TestHASafeMode.this.notifyAll();

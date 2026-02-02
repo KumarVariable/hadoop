@@ -143,7 +143,7 @@ public class NMTokenSecretManagerInRM extends BaseNMTokenSecretManager {
     try {
       HashSet<NodeId> nodeSet = this.appAttemptToNodeKeyMap.get(attemptId);
       if (nodeSet != null) {
-        LOG.info("Clear node set for " + attemptId);
+        LOG.info("Clear node set for {}", attemptId);
         nodeSet.clear();
       }
     } finally {

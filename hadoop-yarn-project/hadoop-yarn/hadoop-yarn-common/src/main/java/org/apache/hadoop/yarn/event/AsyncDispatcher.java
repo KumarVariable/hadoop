@@ -299,7 +299,7 @@ public class AsyncDispatcher extends AbstractService implements Dispatcher {
     /* check to see if we have a listener registered */
     EventHandler<Event> registeredHandler = (EventHandler<Event>)
     eventDispatchers.get(eventType);
-    LOG.info("Registering " + eventType + " for " + handler.getClass());
+    LOG.info("Registering {}", eventType + " for " + handler.getClass());
     if (registeredHandler == null) {
       eventDispatchers.put(eventType, handler);
     } else if (!(registeredHandler instanceof MultiListenerHandler)){
@@ -334,7 +334,7 @@ public class AsyncDispatcher extends AbstractService implements Dispatcher {
       }
       for (Map.Entry<Enum, Long> entry : counterMap.entrySet()) {
         long num = entry.getValue();
-        LOG.info("Event type: " + entry.getKey()
+        LOG.info("Event type: {}", entry.getKey()
                 + ", Event record counter: " + num);
       }
     }
@@ -349,7 +349,7 @@ public class AsyncDispatcher extends AbstractService implements Dispatcher {
       if (qSize != 0 && qSize % 1000 == 0
           && lastEventQueueSizeLogged != qSize) {
         lastEventQueueSizeLogged = qSize;
-        LOG.info("Size of event-queue is " + qSize);
+        LOG.info("Size of event-queue is {}", qSize);
       }
       if (qSize != 0 && qSize % detailsInterval == 0
               && lastEventDetailsQueueSizeLogged != qSize) {

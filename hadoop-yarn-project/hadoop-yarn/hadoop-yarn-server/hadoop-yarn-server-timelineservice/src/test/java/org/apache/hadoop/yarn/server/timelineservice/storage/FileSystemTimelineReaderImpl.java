@@ -415,7 +415,7 @@ public class FileSystemTimelineReaderImpl extends AbstractService
       return createEntityToBeReturned(
           entity, dataToRetrieve.getFieldsToRetrieve());
     } catch (FileNotFoundException e) {
-      LOG.info("Cannot find entity {id:" + context.getEntityId() + " , type:" +
+      LOG.info("Cannot find entity {id:{}", context.getEntityId() + " , type:" +
           context.getEntityType() + "}. Will send HTTP 404 in response.");
       return null;
     }

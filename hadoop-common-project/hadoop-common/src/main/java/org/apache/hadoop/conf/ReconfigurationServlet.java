@@ -61,7 +61,7 @@ public class ReconfigurationServlet extends HttpServlet {
   }
 
   private Reconfigurable getReconfigurable(HttpServletRequest req) {
-    LOG.info("servlet path: " + req.getServletPath());
+    LOG.info("servlet path: {}", req.getServletPath());
     LOG.info("getting attribute: " + CONF_SERVLET_RECONFIGURABLE_PREFIX +
              req.getServletPath());
     return (Reconfigurable)
@@ -181,7 +181,7 @@ public class ReconfigurationServlet extends HttpServlet {
               }
               reconf.reconfigureProperty(param, value);
             } else {
-              LOG.info("property " + param + " unchanged");
+              LOG.info("property {}", param + " unchanged");
             }
           } else {
             // parameter value != newConf value

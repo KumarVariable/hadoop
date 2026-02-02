@@ -42,7 +42,7 @@ public class TestDSFailedAppMaster extends ApplicationMaster {
       // attempt.
       if (numAllocatedContainers.get() != 1
           || numRequestedContainers.get() != numTotalContainers) {
-        LOG.info("NumAllocatedContainers is " + numAllocatedContainers.get()
+        LOG.info("NumAllocatedContainers is {}", numAllocatedContainers.get()
             + " and NumRequestedContainers is " + numAllocatedContainers.get()
             + ".Application Master failed. exiting");
         System.exit(200);

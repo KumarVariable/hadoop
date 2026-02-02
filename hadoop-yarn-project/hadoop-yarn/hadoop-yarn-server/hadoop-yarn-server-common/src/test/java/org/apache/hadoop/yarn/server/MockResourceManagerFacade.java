@@ -282,7 +282,7 @@ public class MockResourceManagerFacade implements ApplicationClientProtocol,
 
     validateRunning();
     ApplicationAttemptId attemptId = getAppIdentifier();
-    LOG.info("Registering application attempt: " + attemptId);
+    LOG.info("Registering application attempt: {}", attemptId);
     ApplicationId appId = attemptId.getApplicationId();
 
     List<Container> containersFromPreviousAttempt = null;
@@ -337,7 +337,7 @@ public class MockResourceManagerFacade implements ApplicationClientProtocol,
     validateRunning();
 
     ApplicationAttemptId attemptId = getAppIdentifier();
-    LOG.info("Finishing application attempt: " + attemptId);
+    LOG.info("Finishing application attempt: {}", attemptId);
     ApplicationId appId = attemptId.getApplicationId();
 
     if (shouldReRegisterNext) {
@@ -372,7 +372,7 @@ public class MockResourceManagerFacade implements ApplicationClientProtocol,
     validateRunning();
 
     ApplicationAttemptId attemptId = getAppIdentifier();
-    LOG.info("Allocate from application attempt: " + attemptId);
+    LOG.info("Allocate from application attempt: {}", attemptId);
     ApplicationId appId = attemptId.getApplicationId();
 
     if (shouldReRegisterNext) {
@@ -430,7 +430,7 @@ public class MockResourceManagerFacade implements ApplicationClientProtocol,
     List<ContainerStatus> completedList = new ArrayList<>();
     if (request.getReleaseList() != null
         && request.getReleaseList().size() > 0) {
-      LOG.info("Releasing containers: " + request.getReleaseList().size());
+      LOG.info("Releasing containers: {}", request.getReleaseList().size());
       synchronized (applicationContainerIdMap) {
         assertTrue(applicationContainerIdMap.containsKey(appId),
             "The application id is not registered before allocate(): " + appId);
@@ -455,7 +455,7 @@ public class MockResourceManagerFacade implements ApplicationClientProtocol,
       }
     }
 
-    LOG.info("Allocating containers: " + containerList.size()
+    LOG.info("Allocating containers: {}", containerList.size()
         + " for application attempt: " + attemptId);
 
     // Always issue a new AMRMToken as if RM rolled master key
@@ -529,7 +529,7 @@ public class MockResourceManagerFacade implements ApplicationClientProtocol,
     if (request.getApplicationSubmissionContext() != null) {
       appId = request.getApplicationSubmissionContext().getApplicationId();
     }
-    LOG.info("Application submitted: " + appId);
+    LOG.info("Application submitted: {}", appId);
     applicationMap.add(appId);
 
     if (request.getApplicationSubmissionContext().getUnmanagedAM()
@@ -554,7 +554,7 @@ public class MockResourceManagerFacade implements ApplicationClientProtocol,
             "Trying to kill an absent application: " + appId);
       }
     }
-    LOG.info("Force killing application: " + appId);
+    LOG.info("Force killing application: {}", appId);
     return KillApplicationResponse.newInstance(true);
   }
 

@@ -286,7 +286,7 @@ public class SysInfoLinux extends SysInfo {
         str = in.readLine();
       }
     } catch (IOException io) {
-      LOG.warn("Error reading the stream " + io);
+      LOG.warn("Error reading the stream {}", io);
     } finally {
       // Close the streams
       try {
@@ -294,10 +294,10 @@ public class SysInfoLinux extends SysInfo {
         try {
           in.close();
         } catch (IOException i) {
-          LOG.warn("Error closing the stream " + in);
+          LOG.warn("Error closing the stream {}", in);
         }
       } catch (IOException i) {
-        LOG.warn("Error closing the stream " + fReader);
+        LOG.warn("Error closing the stream {}", fReader);
       }
     }
 
@@ -323,7 +323,7 @@ public class SysInfoLinux extends SysInfo {
       in = new BufferedReader(fReader);
     } catch (IOException f) {
       // shouldn't happen....
-      LOG.warn("Couldn't read " + procfsCpuFile + "; can't determine cpu info");
+      LOG.warn("Couldn't read {}", procfsCpuFile + "; can't determine cpu info");
       return;
     }
     Matcher mat;
@@ -353,7 +353,7 @@ public class SysInfoLinux extends SysInfo {
         str = in.readLine();
       }
     } catch (IOException io) {
-      LOG.warn("Error reading the stream " + io);
+      LOG.warn("Error reading the stream {}", io);
     } finally {
       // Close the streams
       try {
@@ -361,10 +361,10 @@ public class SysInfoLinux extends SysInfo {
         try {
           in.close();
         } catch (IOException i) {
-          LOG.warn("Error closing the stream " + in);
+          LOG.warn("Error closing the stream {}", in);
         }
       } catch (IOException i) {
-        LOG.warn("Error closing the stream " + fReader);
+        LOG.warn("Error closing the stream {}", fReader);
       }
     }
     readCpuInfoFile = true;
@@ -404,7 +404,7 @@ public class SysInfoLinux extends SysInfo {
         str = in.readLine();
       }
     } catch (IOException io) {
-      LOG.warn("Error reading the stream " + io);
+      LOG.warn("Error reading the stream {}", io);
     } finally {
       // Close the streams
       try {
@@ -412,10 +412,10 @@ public class SysInfoLinux extends SysInfo {
         try {
           in.close();
         } catch (IOException i) {
-          LOG.warn("Error closing the stream " + in);
+          LOG.warn("Error closing the stream {}", in);
         }
       } catch (IOException i) {
-        LOG.warn("Error closing the stream " + fReader);
+        LOG.warn("Error closing the stream {}", fReader);
       }
     }
   }
@@ -460,7 +460,7 @@ public class SysInfoLinux extends SysInfo {
         str = in.readLine();
       }
     } catch (IOException io) {
-      LOG.warn("Error reading the stream " + io);
+      LOG.warn("Error reading the stream {}", io);
     } finally {
       // Close the streams
       try {
@@ -468,10 +468,10 @@ public class SysInfoLinux extends SysInfo {
         try {
           in.close();
         } catch (IOException i) {
-          LOG.warn("Error closing the stream " + in);
+          LOG.warn("Error closing the stream {}", in);
         }
       } catch (IOException i) {
-        LOG.warn("Error closing the stream " + fReader);
+        LOG.warn("Error closing the stream {}", fReader);
       }
     }
   }

@@ -269,7 +269,7 @@ public final class PmemVolumeManager {
     try {
       FileUtils.cleanDirectory(realPmemDir);
     } catch (IOException e) {
-      LOG.error("Failed to clean up " + realPmemDir.getPath(), e);
+      LOG.error("Failed to clean up {}", realPmemDir.getPath(), e);
     }
   }
 

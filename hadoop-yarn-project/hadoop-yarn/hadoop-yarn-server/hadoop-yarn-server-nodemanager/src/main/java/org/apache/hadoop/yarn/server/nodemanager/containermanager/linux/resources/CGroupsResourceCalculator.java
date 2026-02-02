@@ -126,7 +126,7 @@ public class CGroupsResourceCalculator extends AbstractCGroupsResourceCalculator
         result.add(Paths.get(cpuDir.getAbsolutePath(), CPU_STAT));
       }
     } catch (IOException e) {
-      LOG.debug("Exception while looking for CPUACCT controller for pid: " + getPid(), e);
+      LOG.debug("Exception while looking for CPUACCT controller for pid: {}", getPid(), e);
     }
 
     try {
@@ -138,7 +138,7 @@ public class CGroupsResourceCalculator extends AbstractCGroupsResourceCalculator
         result.add(Paths.get(memDir.getAbsolutePath(), MEMSW_STAT));
       }
     } catch (IOException e) {
-      LOG.debug("Exception while looking for MEMORY controller for pid: " + getPid(), e);
+      LOG.debug("Exception while looking for MEMORY controller for pid: {}", getPid(), e);
     }
 
     return result;

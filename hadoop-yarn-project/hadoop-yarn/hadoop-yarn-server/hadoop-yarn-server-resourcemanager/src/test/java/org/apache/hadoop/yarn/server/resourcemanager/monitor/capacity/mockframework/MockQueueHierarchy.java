@@ -175,7 +175,7 @@ class MockQueueHierarchy {
 
   private void setupQueue(CSQueue queue, String q, String[] queueExprArray,
       int idx) {
-    LOG.debug("*** Setup queue, source=" + q);
+    LOG.debug("*** Setup queue, source={}", q);
     String queuePath = null;
 
     int myLevel = getLevel(q);
@@ -207,7 +207,7 @@ class MockQueueHierarchy {
     when(queue.getQueueResourceUsage()).thenReturn(ru);
     when(queue.getQueueResourceQuotas()).thenReturn(qr);
 
-    LOG.debug("Setup queue, short name=" + queue.getQueueName() + " path="
+    LOG.debug("Setup queue, short name={}", queue.getQueueName() + " path="
         + queue.getQueuePath());
     LOG.debug("Parent=" + (parentQueue == null ? "null" : parentQueue
         .getQueuePath()));

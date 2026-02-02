@@ -206,7 +206,7 @@ public class AppSchedulingInfo {
   private void clearRequests() {
     schedulerKeys.clear();
     schedulerKeyToAppPlacementAllocator.clear();
-    LOG.info("Application " + applicationId + " requests cleared");
+    LOG.info("Application {}", applicationId + " requests cleared");
   }
 
   public ContainerUpdateContext getUpdateContext() {

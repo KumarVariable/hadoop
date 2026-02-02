@@ -328,9 +328,9 @@ public class FSLeafQueue extends FSQueue {
     // Cap demand to maxShare to limit allocation to maxShare
     demand = Resources.componentwiseMin(tmpDemand, getMaxShare());
     if (LOG.isDebugEnabled()) {
-      LOG.debug("The updated demand for " + getName() + " is " + demand
+      LOG.debug("The updated demand for {}", getName() + " is " + demand
           + "; the max is " + getMaxShare());
-      LOG.debug("The updated fairshare for " + getName() + " is "
+      LOG.debug("The updated fairshare for {}", getName() + " is "
           + getFairShare());
     }
   }
@@ -339,7 +339,7 @@ public class FSLeafQueue extends FSQueue {
   public Resource assignContainer(FSSchedulerNode node) {
     Resource assigned = none();
     if (LOG.isDebugEnabled()) {
-      LOG.debug("Node " + node.getNodeName() + " offered to queue: " +
+      LOG.debug("Node {}", node.getNodeName() + " offered to queue: " +
           getName() + " fairShare: " + getFairShare());
     }
 

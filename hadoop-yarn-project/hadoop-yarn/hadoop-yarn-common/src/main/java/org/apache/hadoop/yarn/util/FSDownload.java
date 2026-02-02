@@ -361,7 +361,7 @@ public class FSDownload implements Callable<Path> {
             lowerDst.endsWith(".tar")) {
           FileUtil.unTar(inputStream, dst, lowerDst.endsWith("gz"));
         } else {
-          LOG.warn("Cannot unpack " + source);
+          LOG.warn("Cannot unpack {}", source);
           try (OutputStream outputStream =
                    destinationFileSystem.create(destination, true)) {
             IOUtils.copy(inputStream, outputStream);
@@ -387,7 +387,7 @@ public class FSDownload implements Callable<Path> {
               "was specified as PATTERN");
           FileUtil.unTar(inputStream, dst, lowerDst.endsWith("gz"));
         } else {
-          LOG.warn("Cannot unpack " + source);
+          LOG.warn("Cannot unpack {}", source);
           try (OutputStream outputStream =
                    destinationFileSystem.create(destination, true)) {
             IOUtils.copy(inputStream, outputStream);

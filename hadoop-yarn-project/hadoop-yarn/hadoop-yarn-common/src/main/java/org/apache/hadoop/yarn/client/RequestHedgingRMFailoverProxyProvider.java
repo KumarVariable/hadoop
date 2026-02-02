@@ -86,7 +86,7 @@ public class RequestHedgingRMFailoverProxyProvider<T>
         new RMRequestHedgingInvocationHandler(retriableProxies));
     String combinedInfo = Arrays.toString(rmServiceIds);
     wrappedProxy = new ProxyInfo<T>(proxyInstance, combinedInfo);
-    LOG.info("Created wrapped proxy for " + combinedInfo);
+    LOG.info("Created wrapped proxy for {}", combinedInfo);
   }
 
   @SuppressWarnings("unchecked")
@@ -144,7 +144,7 @@ public class RequestHedgingRMFailoverProxyProvider<T>
             args);
       }
 
-      LOG.info("Looking for the active RM in " + Arrays.toString(rmServiceIds)
+      LOG.info("Looking for the active RM in {}", Arrays.toString(rmServiceIds)
           + "...");
       ExecutorService executor = null;
       CompletionService<Object> completionService;
@@ -168,13 +168,13 @@ public class RequestHedgingRMFailoverProxyProvider<T>
         Object retVal;
         try {
           retVal = callResultFuture.get();
-          LOG.info("Found active RM [" + pInfo + "]");
+          LOG.info("Found active RM [{}", pInfo + "]");
           return retVal;
         } catch (Exception ex) {
           // Throw exception from first responding RM so that clients can handle
           // appropriately
           Throwable rootCause = extraRootException(ex);
-          LOG.warn("Invocation returned exception: " + rootCause.toString()
+          LOG.warn("Invocation returned exception: {}", rootCause.toString()
               + " on " + "[" + pInfo + "], so propagating back to caller.");
           throw rootCause;
         }

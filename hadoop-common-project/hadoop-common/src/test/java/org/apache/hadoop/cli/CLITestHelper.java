@@ -155,8 +155,8 @@ public class CLITestHelper {
       // Display the details only if there is a failure
       if (!testResult) {
         LOG.info("-------------------------------------------");
-        LOG.info("                    Test ID: [" + (i + 1) + "]");
-        LOG.info("           Test Description: [" + td.getTestDesc() + "]");
+        LOG.info("                    Test ID: [{}", (i + 1) + "]");
+        LOG.info("           Test Description: [{}", td.getTestDesc() + "]");
         LOG.info("");
 
         ArrayList<CLICommand> testCommands = td.getTestCommands();
@@ -210,13 +210,13 @@ public class CLITestHelper {
     }
     
     
-    LOG.info("               Testing mode: " + testMode);
+    LOG.info("               Testing mode: {}", testMode);
     LOG.info("");
     LOG.info("             Overall result: " + 
     		(overallResults ? "+++ PASS +++" : "--- FAIL ---"));
     if ((totalPass + totalFail) == 0) {
-      LOG.info("               # Tests pass: " + 0);
-      LOG.info("               # Tests fail: " + 0);
+      LOG.info("               # Tests pass: {}", 0);
+      LOG.info("               # Tests fail: {}", 0);
     }
     else 
     {
@@ -292,7 +292,7 @@ public class CLITestHelper {
         compareOutput = comp.compare(cmdResult.getCommandOutput(), 
           expandCommand(compdata.getExpectedOutput()));
       } catch (Exception e) {
-        LOG.info("Error in instantiating the comparator" + e);
+        LOG.info("Error in instantiating the comparator{}", e);
       }
     }
     

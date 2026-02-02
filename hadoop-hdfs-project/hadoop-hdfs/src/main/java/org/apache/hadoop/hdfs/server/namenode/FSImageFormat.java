@@ -385,7 +385,7 @@ public class FSImageFormat {
           long lastInodeId = in.readLong();
           namesystem.dir.resetLastInodeId(lastInodeId);
           if (LOG.isDebugEnabled()) {
-            LOG.debug("load last allocated InodeId from fsimage:" + lastInodeId);
+            LOG.debug("load last allocated InodeId from fsimage:{}", lastInodeId);
           }
         } else {
           if (LOG.isDebugEnabled()) {
@@ -408,10 +408,10 @@ public class FSImageFormat {
         }
         in = compression.unwrapInputStream(fin);
 
-        LOG.info("Loading image file " + curFile + " using " + compression);
+        LOG.info("Loading image file {}", curFile + " using " + compression);
         
         // load all inodes
-        LOG.info("Number of files = " + numFiles);
+        LOG.info("Number of files = {}", numFiles);
         prog.setTotal(Phase.LOADING_FSIMAGE, step, numFiles);
         Counter counter = prog.getCounter(Phase.LOADING_FSIMAGE, step);
         if (NameNodeLayoutVersion.supports(
@@ -445,7 +445,7 @@ public class FSImageFormat {
       imgDigest = new MD5Hash(digester.digest());
       loaded = true;
       
-      LOG.info("Image file " + curFile + " of size " + curFile.length()
+      LOG.info("Image file {}", curFile + " of size " + curFile.length()
           + " bytes loaded in " + (monotonicNow() - startTime) / 1000
           + " seconds.");
     }
@@ -628,7 +628,7 @@ public class FSImageFormat {
           String oldPath = DFSUtil.byteArray2PathString(pathComponents);
           pathComponents[j] = newComponent;
           String newPath = DFSUtil.byteArray2PathString(pathComponents);
-          LOG.info("Renaming reserved path " + oldPath + " to " + newPath);
+          LOG.info("Renaming reserved path {}", oldPath + " to " + newPath);
         }
       }
       final INode newNode = loadINode(
@@ -934,7 +934,7 @@ public class FSImageFormat {
       FSDirectory fsDir = namesystem.dir;
       int size = in.readInt();
 
-      LOG.info("Number of files under construction = " + size);
+      LOG.info("Number of files under construction = {}", size);
 
       for (int i = 0; i < size; i++) {
         INodeFile cons = FSImageSerialization.readINodeUnderConstruction(in,
@@ -1083,7 +1083,7 @@ public class FSImageFormat {
           "Unknown reserved path " + key);
       Preconditions.checkArgument(DFSUtil.isValidNameForComponent(value),
           "Invalid rename path for " + key + ": " + value);
-      LOG.info("Will rename reserved path " + key + " to " + value);
+      LOG.info("Will rename reserved path {}", key + " to " + value);
       renameReservedMap.put(key, value);
     }
   }
@@ -1320,7 +1320,7 @@ public class FSImageFormat {
       // set md5 of the saved image
       savedDigest = new MD5Hash(digester.digest());
 
-      LOG.info("Image file " + newFile + " of size " + newFile.length()
+      LOG.info("Image file {}", newFile + " of size " + newFile.length()
           + " bytes saved in " + (monotonicNow() - startTime) / 1000
           + " seconds.");
     }

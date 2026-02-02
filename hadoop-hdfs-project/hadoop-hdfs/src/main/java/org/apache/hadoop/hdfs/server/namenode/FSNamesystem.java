@@ -842,7 +842,7 @@ public class FSNamesystem implements Namesystem, FSNamesystemMBean,
       throw ioe;
     }
     long timeTakenToLoadFSImage = monotonicNow() - loadStart;
-    LOG.info("Finished loading FSImage in " + timeTakenToLoadFSImage + " msecs");
+    LOG.info("Finished loading FSImage in {}", timeTakenToLoadFSImage + " msecs");
     NameNodeMetrics nnMetrics = NameNode.getNameNodeMetrics();
     if (nnMetrics != null) {
       nnMetrics.setFsImageLoadTime((int) timeTakenToLoadFSImage);
@@ -870,7 +870,7 @@ public class FSNamesystem implements Namesystem, FSNamesystemMBean,
   FSNamesystem(Configuration conf, FSImage fsImage, boolean ignoreRetryCache)
       throws IOException {
     provider = DFSUtil.createKeyProviderCryptoExtension(conf);
-    LOG.info("KeyProvider: " + provider);
+    LOG.info("KeyProvider: {}", provider);
     checkForAsyncLogEnabledByOldConfigs(conf);
     auditLogWithRemotePort =
         conf.getBoolean(DFS_NAMENODE_AUDIT_LOG_WITH_REMOTE_PORT_KEY,
@@ -907,10 +907,10 @@ public class FSNamesystem implements Namesystem, FSNamesystemMBean,
           conf.getInt(DFS_NAMENODE_SNAPSHOT_DIFF_LISTING_LIMIT,
               DFS_NAMENODE_SNAPSHOT_DIFF_LISTING_LIMIT_DEFAULT);
 
-      LOG.info("fsOwner                = " + fsOwner);
-      LOG.info("supergroup             = " + supergroup);
-      LOG.info("isPermissionEnabled    = " + isPermissionEnabled);
-      LOG.info("isStoragePolicyEnabled = " + isStoragePolicyEnabled);
+      LOG.info("fsOwner                = {}", fsOwner);
+      LOG.info("supergroup             = {}", supergroup);
+      LOG.info("isPermissionEnabled    = {}", isPermissionEnabled);
+      LOG.info("isStoragePolicyEnabled = {}", isStoragePolicyEnabled);
 
       // block allocation has to be persisted in HA using a shared edits directory
       // so that the standby has up-to-date namespace information
@@ -919,11 +919,11 @@ public class FSNamesystem implements Namesystem, FSNamesystemMBean,
       
       // Sanity check the HA-related config.
       if (nameserviceId != null) {
-        LOG.info("Determined nameservice ID: " + nameserviceId);
+        LOG.info("Determined nameservice ID: {}", nameserviceId);
       }
-      LOG.info("HA Enabled: " + haEnabled);
+      LOG.info("HA Enabled: {}", haEnabled);
       if (!haEnabled && HAUtil.usesSharedEditsDir(conf)) {
-        LOG.warn("Configured NNs:\n" + DFSUtil.nnAddressesAsString(conf));
+        LOG.warn("Configured NNs:\n{}", DFSUtil.nnAddressesAsString(conf));
         throw new IOException("Invalid configuration: a shared edits dir " +
             "must not be specified if HA is not enabled.");
       }
@@ -1062,7 +1062,7 @@ public class FSNamesystem implements Namesystem, FSNamesystemMBean,
           null, INodeAttributeProvider.class);
       if (klass != null) {
         inodeAttributeProvider = ReflectionUtils.newInstance(klass, conf);
-        LOG.info("Using INode attribute provider: " + klass.getName());
+        LOG.info("Using INode attribute provider: {}", klass.getName());
       }
       this.maxListOpenFilesResponses = conf.getInt(
           DFSConfigKeys.DFS_NAMENODE_LIST_OPENFILES_NUM_RESPONSES,
@@ -1176,7 +1176,7 @@ public class FSNamesystem implements Namesystem, FSNamesystemMBean,
   static RetryCache initRetryCache(Configuration conf) {
     boolean enable = conf.getBoolean(DFS_NAMENODE_ENABLE_RETRY_CACHE_KEY,
                                      DFS_NAMENODE_ENABLE_RETRY_CACHE_DEFAULT);
-    LOG.info("Retry cache on namenode is " + (enable ? "enabled" : "disabled"));
+    LOG.info("Retry cache on namenode is {}", (enable ? "enabled" : "disabled"));
     if (enable) {
       float heapPercent = conf.getFloat(
           DFS_NAMENODE_RETRY_CACHE_HEAP_PERCENT_KEY,
@@ -4181,7 +4181,7 @@ public class FSNamesystem implements Namesystem, FSNamesystemMBean,
           + ", newlength=" + newlength
           + ", newtargets=" + Arrays.asList(newtargets) + ") successful");
     } else {
-      LOG.info("commitBlockSynchronization(" + oldBlock + ") successful");
+      LOG.info("commitBlockSynchronization({}", oldBlock + ") successful");
     }
   }
 
@@ -4688,7 +4688,7 @@ public class FSNamesystem implements Namesystem, FSNamesystemMBean,
           Block b = it.next();
           BlockInfo blockInfo = blockManager.getStoredBlock(b);
           if (blockInfo == null || blockInfo.isDeleted()) {
-            LOG.info("Cannot find block info for block " + b);
+            LOG.info("Cannot find block info for block {}", b);
           } else {
             BlockCollection bc = getBlockCollection(blockInfo);
             if (bc.getStoragePolicyID() == lpPolicy.getId()) {
@@ -4698,7 +4698,7 @@ public class FSNamesystem implements Namesystem, FSNamesystemMBean,
         }
 
         for (BlockCollection bc : filesToDelete) {
-          LOG.warn("Removing lazyPersist file " + bc.getName() + " with no replicas.");
+          LOG.warn("Removing lazyPersist file {}", bc.getName() + " with no replicas.");
           BlocksMapUpdateInfo toRemoveBlocks =
               FSDirDeleteOp.deleteInternal(
                   FSNamesystem.this,
@@ -5364,7 +5364,7 @@ public class FSNamesystem implements Namesystem, FSNamesystemMBean,
       checkOperation(OperationCategory.JOURNAL);
       checkNameNodeSafeMode("Log not rolled");
       if (Server.isRpcInvocation()) {
-        LOG.info("Roll Edit Log from " + Server.getRemoteAddress());
+        LOG.info("Roll Edit Log from {}", Server.getRemoteAddress());
       }
       result = getFSImage().rollEditLog(getEffectiveLayoutVersion());
     } finally {
@@ -5382,7 +5382,7 @@ public class FSNamesystem implements Namesystem, FSNamesystemMBean,
       checkOperation(OperationCategory.CHECKPOINT);
       checkNameNodeSafeMode("Checkpoint not started");
       
-      LOG.info("Start checkpoint for " + backupNode.getAddress());
+      LOG.info("Start checkpoint for {}", backupNode.getAddress());
       NamenodeCommand cmd = getFSImage().startCheckpoint(backupNode,
           activeNamenode, getEffectiveLayoutVersion());
       getEditLog().logSync();
@@ -5413,7 +5413,7 @@ public class FSNamesystem implements Namesystem, FSNamesystemMBean,
     try {
       checkOperation(OperationCategory.CHECKPOINT);
       checkNameNodeSafeMode("Checkpoint not ended");
-      LOG.info("End checkpoint for " + registration.getAddress());
+      LOG.info("End checkpoint for {}", registration.getAddress());
       getFSImage().endCheckpoint(sig);
     } finally {
       readUnlock(RwLockMode.GLOBAL, "endCheckpoint");
@@ -6104,7 +6104,7 @@ public class FSNamesystem implements Namesystem, FSNamesystemMBean,
       DatanodeID[] newNodes, String[] newStorageIDs, boolean logRetryCache)
       throws IOException {
     checkOperation(OperationCategory.WRITE);
-    LOG.info("updatePipeline(" + oldBlock.getLocalBlock()
+    LOG.info("updatePipeline({}", oldBlock.getLocalBlock()
              + ", newGS=" + newBlock.getGenerationStamp()
              + ", newLength=" + newBlock.getNumBytes()
              + ", newNodes=" + Arrays.asList(newNodes)
@@ -6122,7 +6122,7 @@ public class FSNamesystem implements Namesystem, FSNamesystemMBean,
       writeUnlock(RwLockMode.GLOBAL, "updatePipeline");
     }
     getEditLog().logSync();
-    LOG.info("updatePipeline(" + oldBlock.getLocalBlock() + " => "
+    LOG.info("updatePipeline({}", oldBlock.getLocalBlock() + " => "
         + newBlock.getLocalBlock() + ") success");
   }
 

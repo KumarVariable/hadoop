@@ -194,7 +194,7 @@ public class DeviceResourceDockerRuntimePluginImpl
     if (deviceRuntimeSpec == null) {
       Set<Device> allocated = getAllocatedDevices(container);
       if (allocated == null || allocated.size() == 0) {
-        LOG.error("Cannot get allocation for container:" + containerId);
+        LOG.error("Cannot get allocation for container:{}", containerId);
         return null;
       }
       try {

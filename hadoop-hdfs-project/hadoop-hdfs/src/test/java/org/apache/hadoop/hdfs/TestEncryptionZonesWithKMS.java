@@ -102,7 +102,7 @@ public class TestEncryptionZonesWithKMS extends TestEncryptionZones {
 
     Credentials creds = new Credentials();
     Token<?> tokens[] = fs.addDelegationTokens(renewer, creds);
-    LOG.debug("Delegation tokens: " + Arrays.asList(tokens));
+    LOG.debug("Delegation tokens: {}", Arrays.asList(tokens));
     assertEquals(2, tokens.length);
     assertEquals(2, creds.numberOfTokens());
     

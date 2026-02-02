@@ -144,7 +144,7 @@ public class InMemorySCMStore extends SCMStore {
 
   @Override
   protected void serviceStop() throws Exception {
-    LOG.info("Stopping the " + InMemorySCMStore.class.getSimpleName()
+    LOG.info("Stopping the {}", InMemorySCMStore.class.getSimpleName()
         + " service.");
     if (scheduler != null) {
       LOG.info("Shutting down the background thread.");
@@ -166,7 +166,7 @@ public class InMemorySCMStore extends SCMStore {
   private void bootstrap(Configuration conf) throws IOException {
     Map<String, String> initialCachedResources =
         getInitialCachedResources(FileSystem.get(conf), conf);
-    LOG.info("Bootstrapping from " + initialCachedResources.size()
+    LOG.info("Bootstrapping from {}", initialCachedResources.size()
         + " cache resources located in the file system");
     Iterator<Map.Entry<String, String>> it =
         initialCachedResources.entrySet().iterator();
@@ -237,7 +237,7 @@ public class InMemorySCMStore extends SCMStore {
         }
       }
     }
-    LOG.info("A total of " + initialCachedEntries.size()
+    LOG.info("A total of {}", initialCachedEntries.size()
         + " files are now mapped");
     return initialCachedEntries;
   }
@@ -494,7 +494,7 @@ public class InMemorySCMStore extends SCMStore {
             // we're fine, no-op; there are no active apps that were running at
             // the time of the service start
           } else {
-            LOG.info("Looking into " + initialApps.size()
+            LOG.info("Looking into {}", initialApps.size()
                 + " apps to see if they are still active");
             Iterator<ApplicationId> it = initialApps.iterator();
             while (it.hasNext()) {
@@ -511,7 +511,7 @@ public class InMemorySCMStore extends SCMStore {
               }
             }
           }
-          LOG.info("There are now " + initialApps.size()
+          LOG.info("There are now {}", initialApps.size()
               + " entries in the list");
         }
       } catch (Throwable e) {

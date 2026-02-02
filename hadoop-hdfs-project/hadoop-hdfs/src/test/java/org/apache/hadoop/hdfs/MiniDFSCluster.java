@@ -1504,7 +1504,7 @@ public class MiniDFSCluster implements AutoCloseable {
   public void waitNameNodeUp(int nnIndex) {
     while (!isNameNodeUp(nnIndex)) {
       try {
-        LOG.warn("Waiting for namenode at " + nnIndex + " to start...");
+        LOG.warn("Waiting for namenode at {}", nnIndex + " to start...");
         Thread.sleep(1000);
       } catch (InterruptedException e) {
       }
@@ -2227,7 +2227,7 @@ public class MiniDFSCluster implements AutoCloseable {
    * Shutdown the datanode at a given index.
    */
   public void shutdownDataNode(int dnIndex) {
-    LOG.info("Shutting down DataNode " + dnIndex);
+    LOG.info("Shutting down DataNode {}", dnIndex);
     DataNode dn = dataNodes.remove(dnIndex).datanode;
     dn.shutdown();
     numDataNodes--;
@@ -2680,7 +2680,7 @@ public class MiniDFSCluster implements AutoCloseable {
     for (int i = dataNodes.size() - 1; i >= 0; i--) {
       if (!restartDataNode(i, keepPort))
         return false;
-      LOG.info("Restarted DataNode " + i);
+      LOG.info("Restarted DataNode {}", i);
     }
     return true;
   }
@@ -2925,7 +2925,7 @@ public class MiniDFSCluster implements AutoCloseable {
   public void printNNs() {
     for (int i = 0; i < namenodes.size(); i++) {
       LOG.info("Have namenode " + i + ", info:" + getNN(i));
-      LOG.info(" has namenode: " + getNN(i).nameNode);
+      LOG.info(" has namenode: {}", getNN(i).nameNode);
     }
   }
 
@@ -2959,7 +2959,7 @@ public class MiniDFSCluster implements AutoCloseable {
     // using (capacity == 0) as proxy.
     for (DatanodeInfo dn : dnInfo) {
       if (dn.getCapacity() == 0 || dn.getLastUpdate() <= 0) {
-        LOG.info("No heartbeat from DataNode: " + dn.toString());
+        LOG.info("No heartbeat from DataNode: {}", dn.toString());
         return true;
       }
     }
@@ -3465,7 +3465,7 @@ public class MiniDFSCluster implements AutoCloseable {
         conf.set(DFS_DATANODE_ADDRESS_KEY, address);
       }
       addToFile(hostsFile, address);
-      LOG.info("Adding datanode " + address + " to hosts file " + hostsFile);
+      LOG.info("Adding datanode {}", address + " to hosts file " + hostsFile);
     } else {
       if (checkDataNodeAddrConfig) {
         conf.setIfUnset(DFS_DATANODE_ADDRESS_KEY, "127.0.0.1:0");

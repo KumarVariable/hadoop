@@ -185,7 +185,7 @@ public class FSImage implements Closeable {
         "FSImage.format should be called with an uninitialized namesystem, has " +
         fileCount + " files");
     NamespaceInfo ns = NNStorage.newNamespaceInfo();
-    LOG.info("Allocated new BlockPoolId: " + ns.getBlockPoolID());
+    LOG.info("Allocated new BlockPoolId: {}", ns.getBlockPoolID());
     ns.clusterID = clusterId;
     
     storage.format(ns);
@@ -301,7 +301,7 @@ public class FSImage implements Closeable {
         // the storage state uptodate along with a new VERSION file.
         // If HA is enabled, NNs start up as standby so saveNamespace is not
         // triggered.
-        LOG.info("Storage directory " + sd.getRoot() + " is not formatted.");
+        LOG.info("Storage directory {}", sd.getRoot() + " is not formatted.");
         LOG.info("Formatting ...");
         sd.clearDirectory(); // create empty current dir
         // For non-HA, no further action is needed here, as saveNamespace will
@@ -351,7 +351,7 @@ public class FSImage implements Closeable {
     for (StorageDirectory sd : newDirs) {
       try {
         storage.writeProperties(sd);
-        LOG.info("Wrote VERSION in the new storage, " + sd.getCurrentDir());
+        LOG.info("Wrote VERSION in the new storage, {}", sd.getCurrentDir());
       } catch (IOException e) {
         // Failed to create a VERSION file. Report the error.
         storage.reportErrorOnFile(sd.getVersionFile());
@@ -532,7 +532,7 @@ public class FSImage implements Closeable {
             storage.getServiceLayoutVersion())) {
           continue;
         }
-        LOG.info("Can perform rollback for " + sd);
+        LOG.info("Can perform rollback for {}", sd);
         canRollback = true;
       }
       
@@ -555,7 +555,7 @@ public class FSImage implements Closeable {
       // Do rollback for each directory containing previous state
       for (Iterator<StorageDirectory> it = storage.dirIterator(false); it.hasNext();) {
         StorageDirectory sd = it.next();
-        LOG.info("Rolling back storage directory " + sd.getRoot()
+        LOG.info("Rolling back storage directory {}", sd.getRoot()
                  + ".\n   new LV = " + prevState.getStorage().getLayoutVersion()
                  + "; new CTime = " + prevState.getStorage().getCTime());
         NNUpgradeUtil.doRollBack(sd);
@@ -799,7 +799,7 @@ public class FSImage implements Closeable {
 
   void loadFSImageFile(FSNamesystem target, MetaRecoveryContext recovery,
       FSImageFile imageFile, StartupOption startupOption) throws IOException {
-    LOG.info("Planning to load image: " + imageFile);
+    LOG.info("Planning to load image: {}", imageFile);
     StorageDirectory sdForProperties = imageFile.sd;
     storage.readProperties(sdForProperties, startupOption);
 
@@ -979,7 +979,7 @@ public class FSImage implements Closeable {
     }
 
     final long txId = setLastAppliedTxId(loader);
-    LOG.info("Loaded image for txid " + txId + " from " + curFile);
+    LOG.info("Loaded image for txid {}", txId + " from " + curFile);
     storage.setMostRecentCheckpointInfo(txId, curFile.lastModified());
   }
 
@@ -1071,11 +1071,11 @@ public class FSImage implements Closeable {
       try {
         saveFSImage(context, sd, nnf);
       } catch (SaveNamespaceCancelledException snce) {
-        LOG.info("Cancelled image saving for " + sd.getRoot() +
+        LOG.info("Cancelled image saving for {}", sd.getRoot() +
             ": " + snce.getMessage());
         // don't report an error on the storage dir!
       } catch (Throwable t) {
-        LOG.error("Unable to save image for " + sd.getRoot(), t);
+        LOG.error("Unable to save image for {}", sd.getRoot(), t);
         context.reportErrorOnStorageDirectory(sd);
         try {
           deleteCancelledCheckpoint(context.getTxId());
@@ -1292,7 +1292,7 @@ public class FSImage implements Closeable {
     try {
       archivalManager.purgeOldStorage(nnf);
     } catch (Exception e) {
-      LOG.warn("Unable to purge old storage " + nnf.getName(), e);
+      LOG.warn("Unable to purge old storage {}", nnf.getName(), e);
     }
   }
 
@@ -1353,7 +1353,7 @@ public class FSImage implements Closeable {
     for (StorageDirectory sd : storage.dirIterable(NameNodeDirType.IMAGE)) {
       File ckpt = NNStorage.getStorageFile(sd, NameNodeFile.IMAGE_NEW, txid);
       if (ckpt.exists() && !ckpt.delete()) {
-        LOG.warn("Unable to delete cancelled checkpoint in " + sd);
+        LOG.warn("Unable to delete cancelled checkpoint in {}", sd);
         al.add(sd);            
       }
     }
@@ -1411,7 +1411,7 @@ public class FSImage implements Closeable {
                                   NamenodeRegistration nnReg,
                                   int layoutVersion) // active name-node
   throws IOException {
-    LOG.info("Start checkpoint at txid " + getEditLog().getLastWrittenTxId());
+    LOG.info("Start checkpoint at txid {}", getEditLog().getLastWrittenTxId());
     String msg = null;
     // Verify that checkpoint is allowed
     if(bnReg.getNamespaceID() != storage.getNamespaceID())
@@ -1451,7 +1451,7 @@ public class FSImage implements Closeable {
    * @throws IOException if the checkpoint fields are inconsistent
    */
   void endCheckpoint(CheckpointSignature sig) throws IOException {
-    LOG.info("End checkpoint at txid " + getEditLog().getLastWrittenTxId());
+    LOG.info("End checkpoint at txid {}", getEditLog().getLastWrittenTxId());
     sig.validateStorageInfo(this);
   }
 

@@ -1595,7 +1595,7 @@ public class TestWebHDFS {
     conn.setInstanceFollowRedirects(false);
     String response =
         IOUtils.toString(conn.getInputStream(), StandardCharsets.UTF_8);
-    LOG.info("Response was : " + response);
+    LOG.info("Response was : {}", response);
     assertEquals(HttpURLConnection.HTTP_OK, conn.getResponseCode(),
         "Response wasn't " + HttpURLConnection.HTTP_OK);
 
@@ -1629,7 +1629,7 @@ public class TestWebHDFS {
         WebHdfsFileSystem.PATH_PREFIX + "/testWebHdfsNoRedirectCreate"
             + "?op=CREATE"
             + Param.toSortedString("&", new NoRedirectParam(true)));
-    LOG.info("Sending create request " + url);
+    LOG.info("Sending create request {}", url);
     checkResponseContainsLocation(url, "PUT");
 
     // Write a file that we can read
@@ -1644,20 +1644,20 @@ public class TestWebHDFS {
     url = new URL("http", addr.getHostString(), addr.getPort(),
         WebHdfsFileSystem.PATH_PREFIX + "/testWebHdfsNoRedirect" + "?op=OPEN"
             + Param.toSortedString("&", new NoRedirectParam(true)));
-    LOG.info("Sending open request " + url);
+    LOG.info("Sending open request {}", url);
     checkResponseContainsLocation(url, "GET");
 
     url = new URL("http", addr.getHostString(), addr.getPort(),
         WebHdfsFileSystem.PATH_PREFIX + "/testWebHdfsNoRedirect"
             + "?op=GETFILECHECKSUM"
             + Param.toSortedString("&", new NoRedirectParam(true)));
-    LOG.info("Sending getfilechecksum request " + url);
+    LOG.info("Sending getfilechecksum request {}", url);
     checkResponseContainsLocation(url, "GET");
 
     url = new URL("http", addr.getHostString(), addr.getPort(),
         WebHdfsFileSystem.PATH_PREFIX + "/testWebHdfsNoRedirect" + "?op=APPEND"
             + Param.toSortedString("&", new NoRedirectParam(true)));
-    LOG.info("Sending append request " + url);
+    LOG.info("Sending append request {}", url);
     checkResponseContainsLocation(url, "POST");
   }
 

@@ -340,7 +340,7 @@ public abstract class AbstractCGroupsHandler implements CGroupsHandler {
     File yarnHierarchy = new File(rootHierarchy, cGroupPrefix);
     String subsystemName = controller.getName();
 
-    LOG.info("Initializing mounted controller " + controller.getName() + " " +
+    LOG.info("Initializing mounted controller {}", controller.getName() + " " +
         "at " + yarnHierarchy);
 
     if (!rootHierarchy.exists()) {
@@ -456,7 +456,7 @@ public abstract class AbstractCGroupsHandler implements CGroupsHandler {
           Thread.sleep(deleteCGroupDelay);
           deleted = cgf.delete();
           if (!deleted) {
-            LOG.warn("Failed attempt to delete cgroup: " + cgf);
+            LOG.warn("Failed attempt to delete cgroup: {}", cgf);
           }
         } else {
           logLineFromProcsFile(cgf);

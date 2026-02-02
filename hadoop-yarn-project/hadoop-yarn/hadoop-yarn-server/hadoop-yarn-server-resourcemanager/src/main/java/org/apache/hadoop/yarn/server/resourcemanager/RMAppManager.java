@@ -716,7 +716,7 @@ public class RMAppManager implements EventHandler<RMAppManagerEvent>,
     // recover applications
     Map<ApplicationId, ApplicationStateData> appStates =
         state.getApplicationState();
-    LOG.info("Recovering " + appStates.size() + " applications");
+    LOG.info("Recovering {}", appStates.size() + " applications");
 
     int count = 0;
 
@@ -750,11 +750,11 @@ public class RMAppManager implements EventHandler<RMAppManagerEvent>,
         moveApplicationAcrossQueue(applicationId,
             event.getTargetQueueForMove());
       } catch (YarnException e) {
-        LOG.warn("Move Application has failed: " + e.getMessage());
+        LOG.warn("Move Application has failed: {}", e.getMessage());
       }
       break;
     default :
-      LOG.error("Invalid eventtype " + event.getType() + ". Ignoring!");
+      LOG.error("Invalid eventtype {}", event.getType() + ". Ignoring!");
     }
   }
 
@@ -1072,7 +1072,7 @@ public class RMAppManager implements EventHandler<RMAppManagerEvent>,
     // Placement rule are only considered for new applications
     if (placementContext != null && !StringUtils.equalsIgnoreCase(
         context.getQueue(), placementContext.getQueue())) {
-      LOG.info("Placed application with ID " + context.getApplicationId() +
+      LOG.info("Placed application with ID {}", context.getApplicationId() +
           " in queue: " + placementContext.getQueue() +
           ", original submission queue was: " + context.getQueue());
       context.setQueue(placementContext.getFullQueuePath());

@@ -167,10 +167,10 @@ public class TestAMRMProxyService extends BaseAMRMProxyTest {
   private ArrayList<String> CreateTestRequestIdentifiers(
       int numberOfRequests) {
     ArrayList<String> testContexts = new ArrayList<>();
-    LOG.info("Creating " + numberOfRequests + " contexts for testing");
+    LOG.info("Creating {}", numberOfRequests + " contexts for testing");
     for (int ep = 0; ep < numberOfRequests; ep++) {
       testContexts.add("test-endpoint-" + ep);
-      LOG.info("Created test context: " + testContexts.get(ep));
+      LOG.info("Created test context: {}", testContexts.get(ep));
     }
     return testContexts;
   }
@@ -278,7 +278,7 @@ public class TestAMRMProxyService extends BaseAMRMProxyTest {
     LOG.info("Creating {} contexts for testing", numberOfRequests);
     for (int i = 0; i < numberOfRequests; i++) {
       testContexts.add("test-endpoint-" + i);
-      LOG.info("Created test context: " + testContexts.get(i));
+      LOG.info("Created test context: {}", testContexts.get(i));
 
       RegisterApplicationMasterResponse registerResponse =
           registerApplicationMaster(i);

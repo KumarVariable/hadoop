@@ -791,7 +791,7 @@ public class TimelineReaderWebServices {
       LOG.info("Processed URL {} (Took {} ms.)", url, latency);
     }
     if (entity == null) {
-      LOG.info("Processed URL {} but entity not found" + " (Took {} ms.)",
+      LOG.info("Processed URL {} but entity not found{}", " (Took {} ms.)",
           url, (Time.monotonicNow() - startTime));
       throw new NotFoundException("Timeline entity with uid: " + uId +
           "is not found");

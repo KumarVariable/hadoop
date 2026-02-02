@@ -105,7 +105,7 @@ class WriteCtx {
   public void trimWrite(int delta) {
     Preconditions.checkState(delta < count);
     if (LOG.isDebugEnabled()) {
-      LOG.debug("Trim write request by delta:" + delta + " " + toString());
+      LOG.debug("Trim write request by delta:{}", delta + " " + toString());
     }
     synchronized(this) {
       trimDelta = delta;
@@ -164,7 +164,7 @@ class WriteCtx {
     dumpFileOffset = dumpOut.getChannel().position();
     dumpOut.write(data.array(), 0, count);
     if (LOG.isDebugEnabled()) {
-      LOG.debug("After dump, new dumpFileOffset:" + dumpFileOffset);
+      LOG.debug("After dump, new dumpFileOffset:{}", dumpFileOffset);
     }
     // it is possible that while we dump the data, the data is also being
     // written back to HDFS. After dump, if the writing back has not finished
@@ -260,7 +260,7 @@ class WriteCtx {
     try {
       dataBuffer = getData();
     } catch (Exception e1) {
-      LOG.error("Failed to get request data offset:" + getPlainOffset() + " " +
+      LOG.error("Failed to get request data offset:{}", getPlainOffset() + " " +
           "count:" + count + " error:" + e1);
       throw new IOException("Can't get WriteCtx.data");
     }

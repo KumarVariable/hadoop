@@ -736,7 +736,7 @@ public class TestEditLog {
       assertTrue(editFile.exists());
   
       long fileLen = editFile.length();
-      LOG.debug("Corrupting Log File: " + editFile + " len: " + fileLen);
+      LOG.debug("Corrupting Log File: {}", editFile + " len: " + fileLen);
       RandomAccessFile rwf = new RandomAccessFile(editFile, "rw");
       rwf.seek(fileLen-4); // seek to checksum bytes
       int b = rwf.readInt();
@@ -1366,7 +1366,7 @@ public class TestEditLog {
       FSEditLogLoader.EditLogValidation val =
           FSEditLogLoader.scanEditLog(edits, Long.MAX_VALUE);
       long read = (val.getEndTxId() - edits.getFirstTxId()) + 1;
-      LOG.info("Loading edits " + edits + " read " + read);
+      LOG.info("Loading edits {}", edits + " read " + read);
       assertEquals(startTxId, edits.getFirstTxId());
       startTxId += read;
       totaltxnread += read;
@@ -1581,7 +1581,7 @@ public class TestEditLog {
     assertEquals(1, files.length);
 
     long fileLen = files[0].length();
-    LOG.debug("Corrupting Log File: " + files[0] + " len: " + fileLen);
+    LOG.debug("Corrupting Log File: {}", files[0] + " len: " + fileLen);
     RandomAccessFile rwf = new RandomAccessFile(files[0], "rw");
     rwf.seek(fileLen-4); // seek to checksum bytes
     int b = rwf.readInt();

@@ -71,7 +71,7 @@ public class TestAllowFormat {
     // Format should not really prompt us if one of the directories exist,
     // but is empty. So in case the test hangs on an input, it means something
     // could be wrong in the format prompting code. (HDFS-1636)
-    LOG.info("hdfsdir is " + DFS_BASE_DIR.getAbsolutePath());
+    LOG.info("hdfsdir is {}", DFS_BASE_DIR.getAbsolutePath());
     File nameDir1 = new File(DFS_BASE_DIR, "name1");
     File nameDir2 = new File(DFS_BASE_DIR, "name2");
 
@@ -140,7 +140,7 @@ public class TestAllowFormat {
           e.getMessage().startsWith("The option " + 
               DFS_NAMENODE_SUPPORT_ALLOW_FORMAT_KEY),
           "Exception was not about formatting Namenode");
-      LOG.info("Expected failure: " + StringUtils.stringifyException(e));
+      LOG.info("Expected failure: {}", StringUtils.stringifyException(e));
       LOG.info("Done verifying format will fail with allowformat false");
     }
     // 3. Try formatting DFS with allowformat true

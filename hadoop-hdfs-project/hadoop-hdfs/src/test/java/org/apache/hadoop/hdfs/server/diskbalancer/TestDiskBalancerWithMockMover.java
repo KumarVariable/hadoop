@@ -464,7 +464,7 @@ public class TestDiskBalancerWithMockMover {
 
     public int getRunCount() {
       synchronized (this) {
-        LOG.info("Run count : " + runCount);
+        LOG.info("Run count : {}", runCount);
         return runCount;
       }
     }

@@ -454,7 +454,7 @@ public class UserGroupInformation {
       }
       return (Class<? extends Principal>) cl.loadClass(principalClass);
     } catch (ClassNotFoundException e) {
-      LOG.error("Unable to find JAAS classes:" + e.getMessage());
+      LOG.error("Unable to find JAAS classes:{}", e.getMessage());
     }
     return null;
   }
@@ -1184,7 +1184,7 @@ public class UserGroupInformation {
       throw kae;
     }
 
-    LOG.info("Logout successful for user " + getUserName()
+    LOG.info("Logout successful for user {}", getUserName()
         + " using keytab file " + keytabFile);
   }
   

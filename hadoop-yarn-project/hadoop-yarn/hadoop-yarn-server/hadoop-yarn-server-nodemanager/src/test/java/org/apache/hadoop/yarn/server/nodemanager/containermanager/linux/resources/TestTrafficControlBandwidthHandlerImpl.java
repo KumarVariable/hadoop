@@ -110,7 +110,7 @@ public class TestTrafficControlBandwidthHandlerImpl {
           eq(YARN_BANDWIDTH_MBIT));
       verifyNoMoreInteractions(trafficControllerMock);
     } catch (ResourceHandlerException e) {
-      LOG.error("Unexpected exception: " + e);
+      LOG.error("Unexpected exception: {}", e);
       fail("Caught unexpected ResourceHandlerException!");
     }
   }
@@ -128,7 +128,7 @@ public class TestTrafficControlBandwidthHandlerImpl {
       testPreStart(trafficControllerSpy, handlerImpl);
       testPostComplete(trafficControllerSpy, handlerImpl);
     } catch (ResourceHandlerException e) {
-      LOG.error("Unexpected exception: " + e);
+      LOG.error("Unexpected exception: {}", e);
       fail("Caught unexpected ResourceHandlerException!");
     }
   }
@@ -219,7 +219,7 @@ public class TestTrafficControlBandwidthHandlerImpl {
 
       verify(trafficControllerSpy).releaseClassId(TEST_CLASSID);
     } catch (PrivilegedOperationException e) {
-      LOG.error("Caught exception: " + e);
+      LOG.error("Caught exception: {}", e);
       fail("Unexpected PrivilegedOperationException from mock!");
     }
 

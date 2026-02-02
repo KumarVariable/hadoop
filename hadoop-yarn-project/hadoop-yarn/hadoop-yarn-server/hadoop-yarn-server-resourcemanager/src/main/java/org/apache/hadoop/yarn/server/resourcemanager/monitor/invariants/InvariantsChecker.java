@@ -54,7 +54,7 @@ public abstract class InvariantsChecker implements SchedulingEditPolicy {
     this.monitoringInterval =
         conf.getLong(InvariantsChecker.INVARIANT_MONITOR_INTERVAL, 1000L);
 
-    LOG.info("Invariant checker " + this.getPolicyName()
+    LOG.info("Invariant checker {}", this.getPolicyName()
         + " enabled. Monitoring every " + monitoringInterval
         + "ms, throwOnViolation=" + throwOnInvariantViolation);
   }

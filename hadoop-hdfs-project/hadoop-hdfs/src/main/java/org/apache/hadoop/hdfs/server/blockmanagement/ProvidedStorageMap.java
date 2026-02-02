@@ -130,7 +130,7 @@ public class ProvidedStorageMap {
         if (providedStorageInfo.getState() == State.FAILED
             && s.getState() == State.NORMAL) {
           providedStorageInfo.setState(State.NORMAL);
-          LOG.info("Provided storage transitioning to state " + State.NORMAL);
+          LOG.info("Provided storage transitioning to state {}", State.NORMAL);
         }
         if (dn.getStorageInfo(s.getStorageID()) == null) {
           dn.injectStorage(providedStorageInfo);

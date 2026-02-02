@@ -100,7 +100,7 @@ public class TestLightWeightGSet {
       sum += iter.next().getVal();
     }
     long mode = sum / set.size();
-    LOG.info("Removing all elements above " + mode);
+    LOG.info("Removing all elements above {}", mode);
     for (Iterator<TestElement> iter = set.iterator();
         iter.hasNext(); ) {
       int item = iter.next().getVal();

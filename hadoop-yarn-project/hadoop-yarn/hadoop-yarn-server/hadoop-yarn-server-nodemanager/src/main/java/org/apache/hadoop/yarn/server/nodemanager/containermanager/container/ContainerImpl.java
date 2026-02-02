@@ -1248,7 +1248,7 @@ public class ContainerImpl implements Container {
               resourcePaths.add(rsrc.getPath().toString());
             }
           }
-          LOG.info("Container " + container.getContainerId()
+          LOG.info("Container {}", container.getContainerId()
               + " is localizing: " + resourcePaths);
           return ContainerState.LOCALIZING;
         } else {
@@ -1399,7 +1399,7 @@ public class ContainerImpl implements Container {
             container.containerId.getApplicationAttemptId().getApplicationId(),
             container.containerId);
       } catch (Exception e) {
-        LOG.error("Container [" + container.getContainerId() + "]" +
+        LOG.error("Container [{}", container.getContainerId() + "]" +
             " re-initialization failure..", e);
         container.addDiagnostics("Error re-initializing due to" +
             "[" + e.getMessage() + "]");
@@ -1448,7 +1448,7 @@ public class ContainerImpl implements Container {
     protected ReInitializationContext createReInitContext(ContainerImpl
         container, ContainerEvent event) {
       container.addDiagnostics("Container upgrade will be Rolled-back.\n");
-      LOG.warn("Container [" + container.getContainerId() + "]" +
+      LOG.warn("Container [{}", container.getContainerId() + "]" +
           " about to be explicitly Rolledback !!");
       return container.reInitContext.createContextForRollback();
     }
@@ -1505,7 +1505,7 @@ public class ContainerImpl implements Container {
         try {
           String linkFile = new Path(container.workDir, link).toString();
           if (new File(linkFile).exists()) {
-            LOG.info("Symlink file already exists: " + linkFile);
+            LOG.info("Symlink file already exists: {}", linkFile);
           } else {
             container.context.getContainerExecutor()
                 .symLink(rsrcEvent.getLocation().toString(), linkFile);
@@ -1553,7 +1553,7 @@ public class ContainerImpl implements Container {
           failedEvent.getResource(), failedEvent.getDiagnosticMessage());
       container.addDiagnostics("Container aborting re-initialization.. "
           + failedEvent.getDiagnosticMessage());
-      LOG.error("Container [" + container.getContainerId() + "] Re-init" +
+      LOG.error("Container [{}", container.getContainerId() + "] Re-init" +
           " failed !! Resource [" + failedEvent.getResource() + "] could" +
           " not be localized !!");
       container.reInitContext = null;
@@ -1805,7 +1805,7 @@ public class ContainerImpl implements Container {
     @Override
     public void transition(ContainerImpl container,
         ContainerEvent event) {
-      LOG.info("Relaunching Container [" + container.getContainerId()
+      LOG.info("Relaunching Container [{}", container.getContainerId()
           + "] for re-initialization !!");
       container.wasLaunched  = false;
       container.metrics.endRunningContainer();

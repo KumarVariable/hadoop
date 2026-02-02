@@ -601,7 +601,7 @@ public class TestFileUtil {
      */
     @Override
     public boolean delete() {
-      LOG.info("Trying to delete myFile " + getAbsolutePath());
+      LOG.info("Trying to delete myFile {}", getAbsolutePath());
       boolean bool = false;
       if (getName().equals(FILE_1_NAME)) {
         bool = false;
@@ -609,9 +609,9 @@ public class TestFileUtil {
         bool = super.delete();
       }
       if (bool) {
-        LOG.info("Deleted " + getAbsolutePath() + " successfully");
+        LOG.info("Deleted {}", getAbsolutePath() + " successfully");
       } else {
-        LOG.info("Cannot delete " + getAbsolutePath());
+        LOG.info("Cannot delete {}", getAbsolutePath());
       }
       return bool;
     }

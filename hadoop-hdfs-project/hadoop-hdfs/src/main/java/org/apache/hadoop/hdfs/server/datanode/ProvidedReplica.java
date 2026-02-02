@@ -95,7 +95,7 @@ public abstract class ProvidedReplica extends ReplicaInfo {
       try {
         this.remoteFS = FileSystem.get(fileURI, this.conf);
       } catch (IOException e) {
-        LOG.warn("Failed to obtain filesystem for " + fileURI);
+        LOG.warn("Failed to obtain filesystem for {}", fileURI);
         this.remoteFS = null;
       }
     }
@@ -137,7 +137,7 @@ public abstract class ProvidedReplica extends ReplicaInfo {
       try {
         this.remoteFS = FileSystem.get(pathPrefix.toUri(), this.conf);
       } catch (IOException e) {
-        LOG.warn("Failed to obtain filesystem for " + pathPrefix);
+        LOG.warn("Failed to obtain filesystem for {}", pathPrefix);
         this.remoteFS = null;
       }
     }

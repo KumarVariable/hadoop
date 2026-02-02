@@ -93,7 +93,7 @@ public class SshFenceByTcpPort extends Configured
       return false;
     }
 
-    LOG.info("Connecting to " + host + "...");
+    LOG.info("Connecting to {}", host + "...");
     
     try {
       session.connect(getSshConnectTimeout());
@@ -102,7 +102,7 @@ public class SshFenceByTcpPort extends Configured
           + " as user " + args.user, e);
       return false;
     }
-    LOG.info("Connected to " + host);
+    LOG.info("Connected to {}", host);
 
     try {
       return doFence(session, serviceAddr);
@@ -131,7 +131,7 @@ public class SshFenceByTcpPort extends Configured
       throws JSchException {
     int port = serviceAddr.getPort();
     try {
-      LOG.info("Looking for process running on port " + port);
+      LOG.info("Looking for process running on port {}", port);
       int rc = execCommand(session,
           "PATH=$PATH:/sbin:/usr/sbin fuser -v -k -n tcp " + port);
       if (rc == 0) {
@@ -159,7 +159,7 @@ public class SshFenceByTcpPort extends Configured
       } else {
         // other 
       }
-      LOG.info("rc: " + rc);
+      LOG.info("rc: {}", rc);
       return rc == 0;
     } catch (InterruptedException e) {
       LOG.warn("Interrupted while trying to fence via ssh", e);
@@ -176,7 +176,7 @@ public class SshFenceByTcpPort extends Configured
    */
   private int execCommand(Session session, String cmd)
       throws JSchException, InterruptedException, IOException {
-    LOG.debug("Running cmd: " + cmd);
+    LOG.debug("Running cmd: {}", cmd);
     ChannelExec exec = null;
     try {
       exec = (ChannelExec)session.openChannel("exec");

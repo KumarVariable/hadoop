@@ -275,7 +275,7 @@ public class ServiceApiUtil {
     if (!StringUtils.isEmpty(dockerClientConfig)) {
       Path dockerClientConfigPath = new Path(dockerClientConfig);
       FileSystem fs = dockerClientConfigPath.getFileSystem(conf);
-      LOG.info("The supplied Docker client config is " + dockerClientConfig);
+      LOG.info("The supplied Docker client config is {}", dockerClientConfig);
       if (!fs.exists(dockerClientConfigPath)) {
         throw new IOException(
             "The supplied Docker client config does not exist: "
@@ -368,7 +368,7 @@ public class ServiceApiUtil {
   public static Service loadService(SliderFileSystem fs, String
       serviceName) throws IOException {
     Path serviceJson = getServiceJsonPath(fs, serviceName);
-    LOG.info("Loading service definition from " + serviceJson);
+    LOG.info("Loading service definition from {}", serviceJson);
     return jsonSerDeser.load(fs.getFileSystem(), serviceJson);
   }
 
@@ -382,7 +382,7 @@ public class ServiceApiUtil {
 
   public static Service loadServiceFrom(SliderFileSystem fs,
       Path appDefPath) throws IOException {
-    LOG.info("Loading service definition from " + appDefPath);
+    LOG.info("Loading service definition from {}", appDefPath);
     return jsonSerDeser.load(fs.getFileSystem(), appDefPath);
   }
 

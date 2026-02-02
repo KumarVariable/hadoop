@@ -185,7 +185,7 @@ public class TestPrivilegedOperationExecutor {
       PrivilegedOperationExecutor.squashCGroupOperations(ops);
       fail("Expected squash operation to fail with an exception!");
     } catch (PrivilegedOperationException e) {
-      LOG.info("Caught expected exception : " + e);
+      LOG.info("Caught expected exception : {}", e);
     }
 
     //Ensure that invalid strings are rejected
@@ -197,7 +197,7 @@ public class TestPrivilegedOperationExecutor {
       PrivilegedOperationExecutor.squashCGroupOperations(ops);
       fail("Expected squash operation to fail with an exception!");
     } catch (PrivilegedOperationException e) {
-      LOG.info("Caught expected exception : " + e);
+      LOG.info("Caught expected exception : {}", e);
     }
   }
 
@@ -228,7 +228,7 @@ public class TestPrivilegedOperationExecutor {
       //Squashed list of tasks files
       assertEquals(expected, op.getArguments().get(0));
     } catch (PrivilegedOperationException e) {
-      LOG.info("Caught unexpected exception : " + e);
+      LOG.info("Caught unexpected exception : {}", e);
       fail("Caught unexpected exception: " + e);
     }
   }

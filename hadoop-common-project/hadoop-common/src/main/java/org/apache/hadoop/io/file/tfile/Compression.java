@@ -99,7 +99,7 @@ public final class Compression {
           reinitCodecInTests = conf.getBoolean("test.reload.lzo.codec", false);
           clazz = getLzoCodecClass();
           try {
-            LOG.info("Trying to load Lzo codec class: " + clazz);
+            LOG.info("Trying to load Lzo codec class: {}", clazz);
             codec =
                 (CompressionCodec) ReflectionUtils.newInstance(Class
                     .forName(clazz), conf);
@@ -293,7 +293,7 @@ public final class Compression {
             LOG.warn("Compressor obtained from CodecPool already finished()");
           } else {
             if(LOG.isDebugEnabled()) {
-              LOG.debug("Got a compressor: " + compressor.hashCode());
+              LOG.debug("Got a compressor: {}", compressor.hashCode());
             }
           }
           /**
@@ -310,7 +310,7 @@ public final class Compression {
     public void returnCompressor(Compressor compressor) {
       if (compressor != null) {
         if(LOG.isDebugEnabled()) {
-          LOG.debug("Return a compressor: " + compressor.hashCode());
+          LOG.debug("Return a compressor: {}", compressor.hashCode());
         }
         CodecPool.returnCompressor(compressor);
       }
@@ -327,7 +327,7 @@ public final class Compression {
             LOG.warn("Deompressor obtained from CodecPool already finished()");
           } else {
             if(LOG.isDebugEnabled()) {
-              LOG.debug("Got a decompressor: " + decompressor.hashCode());
+              LOG.debug("Got a decompressor: {}", decompressor.hashCode());
             }
           }
           /**
@@ -345,7 +345,7 @@ public final class Compression {
     public void returnDecompressor(Decompressor decompressor) {
       if (decompressor != null) {
         if(LOG.isDebugEnabled()) {
-          LOG.debug("Returned a decompressor: " + decompressor.hashCode());
+          LOG.debug("Returned a decompressor: {}", decompressor.hashCode());
         }
         CodecPool.returnDecompressor(decompressor);
       }

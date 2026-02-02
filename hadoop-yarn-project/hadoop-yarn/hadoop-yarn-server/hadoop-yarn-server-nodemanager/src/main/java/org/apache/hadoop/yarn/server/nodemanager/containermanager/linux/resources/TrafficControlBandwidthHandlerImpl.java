@@ -245,7 +245,7 @@ public class TrafficControlBandwidthHandlerImpl
   @Override
   public List<PrivilegedOperation> postComplete(ContainerId containerId)
       throws ResourceHandlerException {
-    LOG.info("postComplete for container: " + containerId.toString());
+    LOG.info("postComplete for container: {}", containerId.toString());
     cGroupsHandler.deleteCGroup(CGroupsHandler.CGroupController.NET_CLS,
         containerId.toString());
 
@@ -260,7 +260,7 @@ public class TrafficControlBandwidthHandlerImpl
         privilegedOperationExecutor.executePrivilegedOperation(op, false);
         trafficController.releaseClassId(classId);
       } catch (PrivilegedOperationException e) {
-        LOG.warn("Failed to delete tc rule for classId: " + classId);
+        LOG.warn("Failed to delete tc rule for classId: {}", classId);
         throw new ResourceHandlerException(
             "Failed to delete tc rule for classId:" + classId);
       }

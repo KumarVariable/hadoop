@@ -95,7 +95,7 @@ public class KMSWebApp implements ServletContextListener {
       LOG.info("  Java runtime version : {}", System.getProperty(
           "java.runtime.version"));
       LOG.info("  User: {}", System.getProperty("user.name"));
-      LOG.info("  KMS Hadoop Version: " + VersionInfo.getVersion());
+      LOG.info("  KMS Hadoop Version: {}", VersionInfo.getVersion());
       LOG.info("-------------------------------------------------------------");
 
       kmsAcls = new KMSACLs();
@@ -146,7 +146,7 @@ public class KMSWebApp implements ServletContextListener {
         keyProvider = new CachingKeyProvider(keyProvider, keyTimeOutMillis,
             currKeyTimeOutMillis);
       }
-      LOG.info("Initialized KeyProvider " + keyProvider);
+      LOG.info("Initialized KeyProvider {}", keyProvider);
 
       keyProviderCryptoExtension = KeyProviderCryptoExtension.
           createKeyProviderCryptoExtension(keyProvider);

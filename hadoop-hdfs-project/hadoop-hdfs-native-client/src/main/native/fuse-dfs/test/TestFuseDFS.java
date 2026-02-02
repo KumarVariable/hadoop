@@ -153,7 +153,7 @@ public class TestFuseDFS {
         BufferedReader br = new BufferedReader(isr);
         String line=null;
         while ( (line = br.readLine()) != null) {
-          LOG.error("FUSE_LINE:" + line);
+          LOG.error("FUSE_LINE:{}", line);
         }
       } catch (IOException e) {
         e.printStackTrace();
@@ -173,7 +173,7 @@ public class TestFuseDFS {
     String arch = System.getProperty("os.arch");
     String jvm = System.getProperty("java.home") + "/lib/" + arch + "/server";
     String lp = System.getProperty("LD_LIBRARY_PATH")+":"+libHdfs+":"+jvm;
-    LOG.debug("LD_LIBRARY_PATH=" + lp);
+    LOG.debug("LD_LIBRARY_PATH={}", lp);
 
     String nameNode = 
       "dfs://" + uri.getHost() + ":" + String.valueOf(uri.getPort());
@@ -209,7 +209,7 @@ public class TestFuseDFS {
     for (String c : mountCmd) {
       cmdStr += (" " + c);
     }
-    LOG.info("now mounting with:" + cmdStr);
+    LOG.info("now mounting with:{}", cmdStr);
     Process fuseProcess = r.exec(mountCmd, env);
     RedirectToStdoutThread stdoutThread =
       new RedirectToStdoutThread(fuseProcess.getInputStream());

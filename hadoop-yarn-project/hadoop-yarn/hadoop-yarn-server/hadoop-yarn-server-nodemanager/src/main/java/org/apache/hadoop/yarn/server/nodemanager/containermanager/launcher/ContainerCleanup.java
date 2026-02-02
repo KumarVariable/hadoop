@@ -85,7 +85,7 @@ public class ContainerCleanup implements Runnable {
   public void run() {
     ContainerId containerId = container.getContainerId();
     String containerIdStr = containerId.toString();
-    LOG.info("Cleaning up container " + containerIdStr);
+    LOG.info("Cleaning up container {}", containerIdStr);
 
     try {
       context.getNMStateStore().storeContainerKilled(containerId);

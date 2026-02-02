@@ -641,7 +641,7 @@ public class TestINodeFile {
         .append(Path.SEPARATOR).append(inodeId).append(Path.SEPARATOR)
         .append(remainingPath);
     Path p = new Path(b.toString());
-    LOG.info("Inode path is " + p);
+    LOG.info("Inode path is {}", p);
     return p;
   }
   
@@ -899,7 +899,7 @@ public class TestINodeFile {
       cluster.restartNameNode();
       fail("Cluster should not have successfully started");
     } catch (Exception expected) {
-      LOG.info("Expected exception thrown " + expected);
+      LOG.info("Expected exception thrown {}", expected);
     }
     assertFalse(cluster.isClusterUp());
   }

@@ -364,11 +364,11 @@ public class TestCapacityScheduler {
     application_0.schedule();
 
     // Send a heartbeat to kick the tires on the Scheduler
-    LOG.info("Sending hb from " + nm_0.getHostName());
+    LOG.info("Sending hb from {}", nm_0.getHostName());
     // nothing new, used=4G
     nodeUpdate(resourceManager, nm_0);
 
-    LOG.info("Sending hb from " + nm_1.getHostName());
+    LOG.info("Sending hb from {}", nm_1.getHostName());
     // task_0_1 is prefer as locality, used=2G
     nodeUpdate(resourceManager, nm_1);
 

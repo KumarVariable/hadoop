@@ -492,7 +492,7 @@ public class Client implements AutoCloseable {
       this.removeMethod = removeMethod;
 
       if (LOG.isDebugEnabled()) {
-        LOG.debug("The ping interval is " + this.pingInterval + " ms.");
+        LOG.debug("The ping interval is {}", this.pingInterval + " ms.");
       }
 
       UserGroupInformation ticket = remoteId.getTicket();
@@ -654,7 +654,7 @@ public class Client implements AutoCloseable {
     
     private synchronized void setupConnection(
         UserGroupInformation ticket) throws IOException {
-      LOG.debug("Setup connection to " + server.toString());
+      LOG.debug("Setup connection to {}", server.toString());
       short ioFailures = 0;
       short timeoutFailures = 0;
       while (true) {
@@ -866,7 +866,7 @@ public class Client implements AutoCloseable {
               // for testing
               remoteId.saslQop =
                   (String)saslRpcClient.getNegotiatedProperty(Sasl.QOP);
-              LOG.debug("Negotiated QOP is :" + remoteId.saslQop);
+              LOG.debug("Negotiated QOP is :{}", remoteId.saslQop);
             }
             setFallBackToSimpleAuth(fallbackToSimpleAuth);
           }

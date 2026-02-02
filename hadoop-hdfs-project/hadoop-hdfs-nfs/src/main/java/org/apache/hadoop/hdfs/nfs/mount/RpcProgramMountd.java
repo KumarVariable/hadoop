@@ -105,7 +105,7 @@ public class RpcProgramMountd extends RpcProgram implements MountInterface {
             NfsConfigKeys.DFS_NFS_EXPORT_POINT_DEFAULT);
     for (String exportPath : exportsPath) {
       URI exportURI = Nfs3Utils.getResolvedURI(fs, exportPath);
-      LOG.info("FS:" + fs.getScheme() + " adding export Path:" + exportPath +
+      LOG.info("FS:{}", fs.getScheme() + " adding export Path:" + exportPath +
           " with URI: " + exportURI.toString());
       exports.put(exportPath, exportURI);
     }
@@ -114,7 +114,7 @@ public class RpcProgramMountd extends RpcProgram implements MountInterface {
   @Override
   public XDR nullOp(XDR out, int xid, InetAddress client) {
     if (LOG.isDebugEnabled()) {
-      LOG.debug("MOUNT NULLOP : " + " client: " + client);
+      LOG.debug("MOUNT NULLOP : {}", " client: " + client);
     }
     return RpcAcceptedReply.getAcceptInstance(xid, new VerifierNone()).write(
         out);
@@ -134,16 +134,16 @@ public class RpcProgramMountd extends RpcProgram implements MountInterface {
 
     String path = xdr.readString();
     if (LOG.isDebugEnabled()) {
-      LOG.debug("MOUNT MNT path: " + path + " client: " + client);
+      LOG.debug("MOUNT MNT path: {}", path + " client: " + client);
     }
 
     String host = client.getHostName();
     if (LOG.isDebugEnabled()) {
-      LOG.debug("Got host: " + host + " path: " + path);
+      LOG.debug("Got host: {}", host + " path: " + path);
     }
     URI exportURI = exports.get(path);
     if (exportURI == null) {
-      LOG.info("Path " + path + " is not shared.");
+      LOG.info("Path {}", path + " is not shared.");
       MountResponse.writeMNTResponse(Nfs3Status.NFS3ERR_NOENT, out, xid, null);
       return out;
     }
@@ -170,7 +170,7 @@ public class RpcProgramMountd extends RpcProgram implements MountInterface {
     }
 
     assert (handle != null);
-    LOG.info("Giving handle (fileHandle:" + handle.dumpFileHandle()
+    LOG.info("Giving handle (fileHandle:{}", handle.dumpFileHandle()
         + " file URI: " + exportURI
         + ") to client for export " + path);
     mounts.add(new MountEntry(host, path));
@@ -183,7 +183,7 @@ public class RpcProgramMountd extends RpcProgram implements MountInterface {
   @Override
   public XDR dump(XDR out, int xid, InetAddress client) {
     if (LOG.isDebugEnabled()) {
-      LOG.debug("MOUNT NULLOP : " + " client: " + client);
+      LOG.debug("MOUNT NULLOP : {}", " client: " + client);
     }
 
     List<MountEntry> copy = new ArrayList<MountEntry>(mounts);
@@ -195,7 +195,7 @@ public class RpcProgramMountd extends RpcProgram implements MountInterface {
   public XDR umnt(XDR xdr, XDR out, int xid, InetAddress client) {
     String path = xdr.readString();
     if (LOG.isDebugEnabled()) {
-      LOG.debug("MOUNT UMNT path: " + path + " client: " + client);
+      LOG.debug("MOUNT UMNT path: {}", path + " client: " + client);
     }
     
     String host = client.getHostName();
@@ -207,7 +207,7 @@ public class RpcProgramMountd extends RpcProgram implements MountInterface {
   @Override
   public XDR umntall(XDR out, int xid, InetAddress client) {
     if (LOG.isDebugEnabled()) {
-      LOG.debug("MOUNT UMNTALL : " + " client: " + client);
+      LOG.debug("MOUNT UMNTALL : {}", " client: " + client);
     }
     mounts.clear();
     return RpcAcceptedReply.getAcceptInstance(xid, new VerifierNone()).write(

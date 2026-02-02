@@ -58,7 +58,7 @@ public class DocumentStoreTimelineReaderImpl
   @Override
   public void serviceInit(Configuration conf) throws Exception {
     DocumentStoreVendor storeType = DocumentStoreUtils.getStoreVendor(conf);
-    LOG.info("Initializing Document Store Reader for : " + storeType);
+    LOG.info("Initializing Document Store Reader for : {}", storeType);
     collectionReader = new TimelineCollectionReader(conf);
   }
 

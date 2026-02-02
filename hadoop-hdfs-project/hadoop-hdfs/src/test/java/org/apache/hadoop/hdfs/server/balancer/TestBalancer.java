@@ -751,11 +751,11 @@ public class TestBalancer {
       String[] racks, long newCapacity, long newNonDfsUsed, String newRack,
       NewNodeInfo nodes, boolean useTool, boolean useFile,
       boolean useNamesystemSpy, double clusterUtilization, BalancerParameters p) throws Exception {
-    LOG.info("capacities = " +  long2String(capacities));
-    LOG.info("racks      = " +  Arrays.asList(racks));
-    LOG.info("newCapacity= " +  newCapacity);
-    LOG.info("newRack    = " +  newRack);
-    LOG.info("useTool    = " +  useTool);
+    LOG.info("capacities = {}", long2String(capacities));
+    LOG.info("racks      = {}", Arrays.asList(racks));
+    LOG.info("newCapacity= {}", newCapacity);
+    LOG.info("newRack    = {}", newRack);
+    LOG.info("useTool    = {}", useTool);
     assertEquals(capacities.length, racks.length);
     int numOfDatanodes = capacities.length;
 
@@ -901,7 +901,7 @@ public class TestBalancer {
         assertEquals(ExitStatus.NO_MOVE_PROGRESS.getExitCode(), run);
         return;
       } else if(run == ExitStatus.NO_MOVE_BLOCK.getExitCode()) {
-        LOG.error("Exit status returned: " + run);
+        LOG.error("Exit status returned: {}", run);
         throw new Exception(String.valueOf(ExitStatus.NO_MOVE_BLOCK.getExitCode()));
       } else {
         assertEquals(ExitStatus.SUCCESS.getExitCode(), run);
@@ -950,8 +950,8 @@ public class TestBalancer {
             DFSConfigKeys.DFS_NAMENODE_REDUNDANCY_INTERVAL_SECONDS_KEY,
             DFSConfigKeys.DFS_NAMENODE_REDUNDANCY_INTERVAL_SECONDS_DEFAULT)
             * 1000;
-    LOG.info("namenodes  = " + namenodes);
-    LOG.info("parameters = " + p);
+    LOG.info("namenodes  = {}", namenodes);
+    LOG.info("parameters = {}", p);
     LOG.info("Print stack trace", new Throwable());
 
     System.out.println("Time Stamp               Iteration#  Bytes Already Moved  Bytes Left To Move  Bytes Being Moved");
@@ -1773,11 +1773,11 @@ public class TestBalancer {
     String[] racks = new String[] { RACK0 };
     long newCapacity = 2 * CAPACITY;
     String newRack = RACK0;
-    LOG.info("capacities = " + long2String(capacities));
-    LOG.info("racks      = " + Arrays.asList(racks));
-    LOG.info("newCapacity= " + newCapacity);
-    LOG.info("newRack    = " + newRack);
-    LOG.info("useTool    = " + false);
+    LOG.info("capacities = {}", long2String(capacities));
+    LOG.info("racks      = {}", Arrays.asList(racks));
+    LOG.info("newCapacity= {}", newCapacity);
+    LOG.info("newRack    = {}", newRack);
+    LOG.info("useTool    = {}", false);
     assertEquals(capacities.length, racks.length);
     int numOfDatanodes = capacities.length;
     cluster = new MiniDFSCluster.Builder(conf).numDataNodes(capacities.length)

@@ -932,7 +932,7 @@ public class ContainersMonitorImpl extends AbstractService implements
                 eventDispatcher.getEventHandler().handle(
                     new ContainerKillEvent(containerId,
                         ContainerExitStatus.KILLED_FOR_EXCESS_LOGS, killMsg));
-                LOG.info("Removed ProcessTree with root " + ptInfo.getPID());
+                LOG.info("Removed ProcessTree with root {}", ptInfo.getPID());
                 break;
               }
             }

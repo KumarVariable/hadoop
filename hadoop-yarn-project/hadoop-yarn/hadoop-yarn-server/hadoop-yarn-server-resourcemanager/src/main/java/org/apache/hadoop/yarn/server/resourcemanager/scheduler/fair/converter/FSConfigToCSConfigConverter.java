@@ -180,7 +180,7 @@ public class FSConfigToCSConfigConverter {
 
   private void loadConversionRules(String rulesFile) throws IOException {
     if (rulesFile != null) {
-      LOG.info("Reading conversion rules file from: " + rulesFile);
+      LOG.info("Reading conversion rules file from: {}", rulesFile);
       ruleHandler.loadRulesFromFile(rulesFile);
     } else {
       LOG.info("Conversion rules file is not defined, " +
@@ -204,7 +204,7 @@ public class FSConfigToCSConfigConverter {
     // Don't override allocation file in conf yet, as it would ruin the second
     // condition here
     if (fairSchedulerXmlConfig != null) {
-      LOG.info("Using explicitly defined " + FAIR_SCHEDULER_XML);
+      LOG.info("Using explicitly defined {}", FAIR_SCHEDULER_XML);
     } else if (conf.get(FairSchedulerConfiguration.ALLOCATION_FILE) != null) {
       LOG.info("Using " + FAIR_SCHEDULER_XML + " defined in " +
           YARN_SITE_XML + " by key: " +

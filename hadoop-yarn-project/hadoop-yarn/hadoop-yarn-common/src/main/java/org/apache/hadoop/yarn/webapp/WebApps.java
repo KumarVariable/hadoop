@@ -373,7 +373,7 @@ public class WebApps {
             amKeystoreLoc = System.getProperty("KEYSTORE_FILE_LOCATION");
           }
           if (amKeystoreLoc != null) {
-            LOG.info("Setting keystore location to " + amKeystoreLoc);
+            LOG.info("Setting keystore location to {}", amKeystoreLoc);
             String password = System.getenv("KEYSTORE_PASSWORD");
             if (StringUtils.isBlank(password)) {
               password = System.getProperty("KEYSTORE_PASSWORD");
@@ -390,7 +390,7 @@ public class WebApps {
               amTruststoreLoc = System.getProperty("TRUSTSTORE_FILE_LOCATION");
             }
             if (amTruststoreLoc != null) {
-              LOG.info("Setting truststore location to " + amTruststoreLoc);
+              LOG.info("Setting truststore location to {}", amTruststoreLoc);
               String password = System.getenv("TRUSTSTORE_PASSWORD");
               if (StringUtils.isBlank(password)) {
                 password = System.getProperty("TRUSTSTORE_PASSWORD");

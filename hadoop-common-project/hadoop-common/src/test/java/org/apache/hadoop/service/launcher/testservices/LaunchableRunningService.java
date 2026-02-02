@@ -69,7 +69,7 @@ public class LaunchableRunningService extends RunningService implements
     }
     Configuration newConf = new Configuration(config);
     if (args.contains(ARG_FAILING)) {
-      LOG.info("CLI contains " + ARG_FAILING);
+      LOG.info("CLI contains {}", ARG_FAILING);
       failInRun = true;
       newConf.setInt(EXIT_CODE_PROP, LauncherExitCodes.EXIT_OTHER_FAILURE);
     }

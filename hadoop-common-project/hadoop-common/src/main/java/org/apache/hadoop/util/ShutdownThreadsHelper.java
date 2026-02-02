@@ -62,7 +62,7 @@ public class ShutdownThreadsHelper {
       thread.join(timeoutInMilliSeconds);
       return true;
     } catch (InterruptedException ie) {
-      LOG.warn("Interrupted while shutting down thread - " + thread.getName());
+      LOG.warn("Interrupted while shutting down thread - {}", thread.getName());
       return false;
     }
   }

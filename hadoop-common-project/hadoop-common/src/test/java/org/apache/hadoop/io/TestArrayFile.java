@@ -67,7 +67,7 @@ public class TestArrayFile {
 
   private static RandomDatum[] generate(int count) {
     if(LOG.isDebugEnabled()) {
-      LOG.debug("generating " + count + " records in debug");
+      LOG.debug("generating {}", count + " records in debug");
     }
     RandomDatum[] data = new RandomDatum[count];
     RandomDatum.Generator generator = new RandomDatum.Generator();
@@ -83,7 +83,7 @@ public class TestArrayFile {
     Configuration conf = new Configuration();
     MapFile.delete(fs, file);
     if(LOG.isDebugEnabled()) {
-      LOG.debug("creating with " + data.length + " debug");
+      LOG.debug("creating with {}", data.length + " debug");
     }
     ArrayFile.Writer writer = new ArrayFile.Writer(conf, fs, file, RandomDatum.class);
     writer.setIndexInterval(100);
@@ -96,7 +96,7 @@ public class TestArrayFile {
     throws IOException {
     RandomDatum v = new RandomDatum();
     if(LOG.isDebugEnabled()) {
-      LOG.debug("reading " + data.length + " debug");
+      LOG.debug("reading {}", data.length + " debug");
     }
     ArrayFile.Reader reader = new ArrayFile.Reader(fs, file, conf);
     try {
@@ -113,7 +113,7 @@ public class TestArrayFile {
         }
       }
       if(LOG.isDebugEnabled()) {
-        LOG.debug("done reading " + data.length + " debug");
+        LOG.debug("done reading {}", data.length + " debug");
       }
     } finally {
       reader.close();
@@ -200,10 +200,10 @@ public class TestArrayFile {
         
       fs = fpath.getFileSystem(conf);
         
-      LOG.info("count = " + count);
-      LOG.info("create = " + create);
-      LOG.info("check = " + check);
-      LOG.info("file = " + file);
+      LOG.info("count = {}", count);
+      LOG.info("create = {}", create);
+      LOG.info("check = {}", check);
+      LOG.info("file = {}", file);
 
       RandomDatum[] data = generate(count);
 

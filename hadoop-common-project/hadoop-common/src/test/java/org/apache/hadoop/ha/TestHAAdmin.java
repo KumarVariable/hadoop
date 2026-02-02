@@ -96,11 +96,11 @@ public class TestHAAdmin {
   private Object runTool(String ... args) throws Exception {
     errOutBytes.reset();
     outBytes.reset();
-    LOG.info("Running: HAAdmin " + Joiner.on(" ").join(args));
+    LOG.info("Running: HAAdmin {}", Joiner.on(" ").join(args));
     int ret = tool.run(args);
     errOutput = new String(errOutBytes.toByteArray(), StandardCharsets.UTF_8);
     output = new String(outBytes.toByteArray(), StandardCharsets.UTF_8);
-    LOG.info("Err_output:\n" + errOutput + "\nOutput:\n" + output);
+    LOG.info("Err_output:\n{}", errOutput + "\nOutput:\n" + output);
     return ret;
   }
 }

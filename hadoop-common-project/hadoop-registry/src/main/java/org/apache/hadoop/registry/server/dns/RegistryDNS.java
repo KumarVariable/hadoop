@@ -247,7 +247,7 @@ public class RegistryDNS extends AbstractService implements DNSOperations,
             check.setTimeout(Duration.ofSeconds(30));
           }
         } else {
-          LOG.error("Not simple resolver!!!?" + check);
+          LOG.error("Not simple resolver!!!?{}", check);
         }
       }
       synchronized (Lookup.class) {

@@ -270,14 +270,14 @@ public class JournalSet implements JournalManager {
             EDIT_LOG_INPUT_STREAM_COMPARATOR);
     for (JournalAndStream jas : journals) {
       if (jas.isDisabled()) {
-        LOG.info("Skipping jas " + jas + " since it's disabled");
+        LOG.info("Skipping jas {}", jas + " since it's disabled");
         continue;
       }
       try {
         jas.getManager().selectInputStreams(allStreams, fromTxId,
             inProgressOk, onlyDurableTxns);
       } catch (IOException ioe) {
-        LOG.warn("Unable to determine input streams from " + jas.getManager() +
+        LOG.warn("Unable to determine input streams from {}", jas.getManager() +
             ". Skipping.", ioe);
       }
     }
@@ -357,7 +357,7 @@ public class JournalSet implements JournalManager {
     }
  
     for (JournalAndStream j : badJournals) {
-      LOG.error("Disabling journal " + j);
+      LOG.error("Disabling journal {}", j);
       j.abort();
       j.setDisabled(true);
     }
@@ -407,7 +407,7 @@ public class JournalSet implements JournalManager {
           // to catch all code paths.
           terminate(1, msg);
         } else {
-          LOG.error("Error: " + status + " failed for (journal " + jas + ")", t);
+          LOG.error("Error: {}", status + " failed for (journal " + jas + ")", t);
           badJAS.add(jas);          
         }
       }
@@ -416,7 +416,7 @@ public class JournalSet implements JournalManager {
     if (!NameNodeResourcePolicy.areResourcesAvailable(journals,
         minimumRedundantJournals)) {
       String message = status + " failed for too many journals";
-      LOG.error("Error: " + message);
+      LOG.error("Error: {}", message);
       throw new IOException(message);
     }
   }

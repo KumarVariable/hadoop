@@ -169,7 +169,7 @@ public class KeyManager implements Closeable, DataEncryptionKeyFactory {
 
     BlockKeyUpdater(final long sleepInterval) {
       this.sleepInterval = sleepInterval;
-      LOG.info("Update block keys every " + StringUtils.formatTime(sleepInterval));
+      LOG.info("Update block keys every {}", StringUtils.formatTime(sleepInterval));
     }
 
     @Override

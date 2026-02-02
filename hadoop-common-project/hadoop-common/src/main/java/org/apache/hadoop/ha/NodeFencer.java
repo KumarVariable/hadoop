@@ -97,7 +97,7 @@ public class NodeFencer {
     LOG.info("====== Beginning Service Fencing Process... ======");
     int i = 0;
     for (FenceMethodWithArg method : methods) {
-      LOG.info("Trying method " + (++i) + "/" + methods.size() +": " + method);
+      LOG.info("Trying method {}", (++i) + "/" + methods.size() +": " + method);
       
       try {
         // only true when target node is given, AND fencing on it failed
@@ -124,7 +124,7 @@ public class NodeFencer {
         LOG.error("Fencing method " + method + " failed with an unexpected error.", t);
         continue;
       }
-      LOG.warn("Fencing method " + method + " was unsuccessful.");
+      LOG.warn("Fencing method {}", method + " was unsuccessful.");
     }
     
     LOG.error("Unable to fence service by any configured method.");

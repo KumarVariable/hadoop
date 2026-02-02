@@ -328,7 +328,7 @@ public class ActiveStandbyElector implements StatCallback, StringCallback {
     System.arraycopy(data, 0, appData, 0, data.length);
 
     if (LOG.isDebugEnabled()) {
-      LOG.debug("Attempting active election for " + this);
+      LOG.debug("Attempting active election for {}", this);
     }
     joinElectionInternal();
   }
@@ -374,7 +374,7 @@ public class ActiveStandbyElector implements StatCallback, StringCallback {
     for (int i = 1; i < pathParts.length; i++) {
       sb.append("/").append(pathParts[i]);
       String prefixPath = sb.toString();
-      LOG.debug("Ensuring existence of " + prefixPath);
+      LOG.debug("Ensuring existence of {}", prefixPath);
       try {
         createWithRetries(prefixPath, new byte[]{}, zkAcl, CreateMode.PERSISTENT);
       } catch (KeeperException e) {
@@ -392,7 +392,7 @@ public class ActiveStandbyElector implements StatCallback, StringCallback {
       }
     }
     
-    LOG.info("Successfully created " + znodeWorkingDir + " in ZK.");
+    LOG.info("Successfully created {}", znodeWorkingDir + " in ZK.");
   }
   
   /**
@@ -410,7 +410,7 @@ public class ActiveStandbyElector implements StatCallback, StringCallback {
         "clearParentZNode() may not be called while in the election");
 
     try {
-      LOG.info("Recursively deleting " + znodeWorkingDir + " from ZK...");
+      LOG.info("Recursively deleting {}", znodeWorkingDir + " from ZK...");
 
       zkDoWithRetries(new ZKAction<Void>() {
         @Override
@@ -423,7 +423,7 @@ public class ActiveStandbyElector implements StatCallback, StringCallback {
       throw new IOException("Couldn't clear parent znode " + znodeWorkingDir,
           e);
     }
-    LOG.info("Successfully deleted " + znodeWorkingDir + " from ZK.");
+    LOG.info("Successfully deleted {}", znodeWorkingDir + " from ZK.");
   }
 
 
@@ -534,7 +534,7 @@ public class ActiveStandbyElector implements StatCallback, StringCallback {
 
     if (shouldRetry(code)) {
       if (createRetryCount < maxRetryNum) {
-        LOG.debug("Retrying createNode createRetryCount: " + createRetryCount);
+        LOG.debug("Retrying createNode createRetryCount: {}", createRetryCount);
         ++createRetryCount;
         createLockNodeAsync();
         return;
@@ -700,7 +700,7 @@ public class ActiveStandbyElector implements StatCallback, StringCallback {
         break;
       default:
         if (LOG.isDebugEnabled()) {
-          LOG.debug("Unexpected node event: " + eventType + " for path: " + path);
+          LOG.debug("Unexpected node event: {}", eventType + " for path: " + path);
         }
         monitorActiveStatus();
       }
@@ -774,7 +774,7 @@ public class ActiveStandbyElector implements StatCallback, StringCallback {
   private void monitorActiveStatus() {
     assert wantToBeInElection;
     if (LOG.isDebugEnabled()) {
-      LOG.debug("Monitoring active leader for " + this);
+      LOG.debug("Monitoring active leader for {}", this);
     }
     statRetryCount = 0;
     monitorLockNodeAsync();
@@ -874,7 +874,7 @@ public class ActiveStandbyElector implements StatCallback, StringCallback {
     boolean success = false;
     while(!success && connectionRetryCount < maxRetryNum) {
       if (LOG.isDebugEnabled()) {
-        LOG.debug("Establishing zookeeper connection for " + this);
+        LOG.debug("Establishing zookeeper connection for {}", this);
       }
       try {
         createConnection();
@@ -904,7 +904,7 @@ public class ActiveStandbyElector implements StatCallback, StringCallback {
     }
     zkClient = connectToZooKeeper();
     if (LOG.isDebugEnabled()) {
-      LOG.debug("Created new connection for " + this);
+      LOG.debug("Created new connection for {}", this);
     }
   }
 
@@ -914,7 +914,7 @@ public class ActiveStandbyElector implements StatCallback, StringCallback {
       return;
     }
     if (LOG.isDebugEnabled()) {
-      LOG.debug("Terminating ZK connection for " + this);
+      LOG.debug("Terminating ZK connection for {}", this);
     }
     ZooKeeper tempZk = zkClient;
     zkClient = null;

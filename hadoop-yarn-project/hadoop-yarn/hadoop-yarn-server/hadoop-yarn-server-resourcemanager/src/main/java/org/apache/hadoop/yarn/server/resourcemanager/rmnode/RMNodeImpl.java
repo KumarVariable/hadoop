@@ -778,7 +778,7 @@ public class RMNodeImpl implements RMNode, EventHandler<RMNodeEvent> {
          stateMachine.doTransition(event.getType(), event);
       } catch (InvalidStateTransitionException e) {
         LOG.error("Can't handle this event at current state", e);
-        LOG.error("Invalid event " + event.getType() + 
+        LOG.error("Invalid event {}", event.getType() + 
             " on Node  " + this.nodeId + " oldState " + oldState);
       }
       if (oldState != getState()) {
@@ -1302,7 +1302,7 @@ public class RMNodeImpl implements RMNode, EventHandler<RMNodeEvent> {
       // Pick up possible updates on decommissioningTimeout.
       if (rmNode.getState() == NodeState.DECOMMISSIONING) {
         if (!Objects.equals(rmNode.getDecommissioningTimeout(), timeout)) {
-          LOG.info("Update " + rmNode.getNodeID() +
+          LOG.info("Update {}", rmNode.getNodeID() +
                    " DecommissioningTimeout to be " + timeout);
           rmNode.decommissioningTimeout = timeout;
         } else {
@@ -1310,7 +1310,7 @@ public class RMNodeImpl implements RMNode, EventHandler<RMNodeEvent> {
         }
         return;
       }
-      LOG.info("Put Node " + rmNode.nodeId + " in DECOMMISSIONING.");
+      LOG.info("Put Node {}", rmNode.nodeId + " in DECOMMISSIONING.");
       // Update NM metrics during graceful decommissioning.
       rmNode.updateMetricsForGracefulDecommission(initState, finalState);
       rmNode.decommissioningTimeout = timeout;

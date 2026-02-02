@@ -342,7 +342,7 @@ public class LocalDirAllocator {
                 LOG.warn(dirStrings[i] + " is not writable\n", de);
               }
             } else {
-              LOG.warn("Failed to create " + dirStrings[i]);
+              LOG.warn("Failed to create {}", dirStrings[i]);
             }
           } catch (IOException ie) { 
             LOG.warn("Failed to create " + dirStrings[i] + ": " +

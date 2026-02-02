@@ -397,7 +397,7 @@ public class TestWebHdfsTimeouts {
         } catch (SocketTimeoutException e) {
           return true;
         } catch (IOException e) {
-          LOG.debug("unexpected exception: " + e);
+          LOG.debug("unexpected exception: {}", e);
         }
         return false;
       }, 100, 10000);

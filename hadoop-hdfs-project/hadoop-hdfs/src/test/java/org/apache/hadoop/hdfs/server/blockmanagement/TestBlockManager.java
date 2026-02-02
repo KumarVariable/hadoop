@@ -1805,11 +1805,11 @@ public class TestBlockManager {
     LocatedBlock lb = DFSTestUtil.getAllBlocks(dfs, file).get(0);
     BlockInfo blockInfo =
         blockManager.getStoredBlock(lb.getBlock().getLocalBlock());
-    LOG.info("Block " + blockInfo + " storages: ");
+    LOG.info("Block {}", blockInfo + " storages: ");
     Iterator<DatanodeStorageInfo> itr = blockInfo.getStorageInfos();
     while (itr.hasNext()) {
       DatanodeStorageInfo dn = itr.next();
-      LOG.info(" Rack: " + dn.getDatanodeDescriptor().getNetworkLocation()
+      LOG.info(" Rack: {}", dn.getDatanodeDescriptor().getNetworkLocation()
           + ", DataNode: " + dn.getDatanodeDescriptor().getXferAddr());
     }
     if (isBlockPlacementSatisfied) {

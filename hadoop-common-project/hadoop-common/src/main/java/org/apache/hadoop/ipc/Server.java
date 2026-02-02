@@ -1536,14 +1536,14 @@ public abstract class Server {
       
       @Override
       public void work() {
-        LOG.info("Starting " + Thread.currentThread().getName());
+        LOG.info("Starting {}", Thread.currentThread().getName());
         try {
           doRunLoop();
         } finally {
           try {
             readSelector.close();
           } catch (IOException ioe) {
-            LOG.error("Error closing read selector in " + Thread.currentThread().getName(), ioe);
+            LOG.error("Error closing read selector in {}", Thread.currentThread().getName(), ioe);
           }
         }
       }
@@ -1647,7 +1647,7 @@ public abstract class Server {
           closeCurrentConnection(key, e);
         }
       }
-      LOG.info("Stopping " + Thread.currentThread().getName());
+      LOG.info("Stopping {}", Thread.currentThread().getName());
 
       synchronized (this) {
         try {
@@ -1780,11 +1780,11 @@ public abstract class Server {
       try {
         doRunLoop();
       } finally {
-        LOG.info("Stopping " + Thread.currentThread().getName());
+        LOG.info("Stopping {}", Thread.currentThread().getName());
         try {
           writeSelector.close();
         } catch (IOException ioe) {
-          LOG.error("Couldn't close write selector in " + Thread.currentThread().getName(), ioe);
+          LOG.error("Couldn't close write selector in {}", Thread.currentThread().getName(), ioe);
         }
       }
     }
@@ -1879,7 +1879,7 @@ public abstract class Server {
              * ever fire.
              * This warning could be removed.
              */
-            LOG.warn("Exception while changing ops : " + e);
+            LOG.warn("Exception while changing ops : {}", e);
           }
         }
       }
@@ -2942,7 +2942,7 @@ public abstract class Server {
       Class<? extends Writable> rpcRequestClass = 
           getRpcRequestWrapper(header.getRpcKind());
       if (rpcRequestClass == null) {
-        LOG.warn("Unknown rpc kind "  + header.getRpcKind() + 
+        LOG.warn("Unknown rpc kind {}", header.getRpcKind() + 
             " from client " + getHostAddress());
         final String err = "Unknown rpc kind in rpc header"  + 
             header.getRpcKind();
@@ -3775,7 +3775,7 @@ public abstract class Server {
 
   /** Stops the service.  No new calls will be handled after this is called. */
   public synchronized void stop() {
-    LOG.info("Stopping server on " + port);
+    LOG.info("Stopping server on {}", port);
     running = false;
     if (handlers != null) {
       for (int i = 0; i < handlerCount; i++) {

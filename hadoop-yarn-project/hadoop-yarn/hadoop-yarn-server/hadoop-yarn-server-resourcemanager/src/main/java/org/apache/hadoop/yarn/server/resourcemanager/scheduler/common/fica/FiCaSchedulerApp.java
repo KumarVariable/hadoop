@@ -265,7 +265,7 @@ public class FiCaSchedulerApp extends SchedulerApplicationAttempt {
       AppPlacementAllocator<FiCaSchedulerNode> ps =
           appSchedulingInfo.getAppPlacementAllocator(schedulerKey);
       if (null == ps) {
-        LOG.warn("Failed to get " + AppPlacementAllocator.class.getName()
+        LOG.warn("Failed to get {}", AppPlacementAllocator.class.getName()
             + " for application=" + getApplicationId() + " schedulerRequestKey="
             + schedulerKey);
         return null;
@@ -674,7 +674,7 @@ public class FiCaSchedulerApp extends SchedulerApplicationAttempt {
               reReservation);
 
           if (LOG.isDebugEnabled()) {
-            LOG.debug("Reserved container=" + rmContainer.getContainerId()
+            LOG.debug("Reserved container={}", rmContainer.getContainerId()
                 + ", on node=" + schedulerContainer.getSchedulerNode()
                 + " with resource=" + rmContainer
                 .getAllocatedOrReservedResource());
@@ -737,7 +737,7 @@ public class FiCaSchedulerApp extends SchedulerApplicationAttempt {
         Resource resource = reservedContainer.getReservedResource();
         this.attemptResourceUsage.decReserved(node.getPartition(), resource);
 
-        LOG.info("Application " + getApplicationId() + " unreserved "
+        LOG.info("Application {}", getApplicationId() + " unreserved "
             + " on node " + node + ", currently has "
             + reservedContainers.size()
             + " at priority " + schedulerKey.getPriority()
@@ -938,11 +938,11 @@ public class FiCaSchedulerApp extends SchedulerApplicationAttempt {
       FiCaSchedulerNode nodeToUnreserve =
           ((CapacityScheduler) scheduler).getNode(idToUnreserve);
       if (nodeToUnreserve == null) {
-        LOG.error("node to unreserve doesn't exist, nodeid: " + idToUnreserve);
+        LOG.error("node to unreserve doesn't exist, nodeid: {}", idToUnreserve);
         return null;
       }
       if (LOG.isDebugEnabled()) {
-        LOG.debug("unreserving for app: " + getApplicationId() + " on nodeId: "
+        LOG.debug("unreserving for app: {}", getApplicationId() + " on nodeId: "
             + idToUnreserve
             + " in order to replace reserved application and place it on node: "
             + node.getNodeID() + " needing: " + minimumUnreservedResource);

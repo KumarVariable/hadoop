@@ -95,8 +95,8 @@ public class ApplicationClassLoader extends URLClassLoader {
     this.systemClasses = (systemClasses == null || systemClasses.isEmpty()) ?
         Arrays.asList(StringUtils.getTrimmedStrings(SYSTEM_CLASSES_DEFAULT)) :
         systemClasses;
-    LOG.info("classpath: " + Arrays.toString(urls));
-    LOG.info("system classes: " + this.systemClasses);
+    LOG.info("classpath: {}", Arrays.toString(urls));
+    LOG.info("system classes: {}", this.systemClasses);
   }
 
   public ApplicationClassLoader(String classpath, ClassLoader parent,
@@ -133,7 +133,7 @@ public class ApplicationClassLoader extends URLClassLoader {
       url= findResource(name);
       if (url == null && name.startsWith("/")) {
         if (LOG.isDebugEnabled()) {
-          LOG.debug("Remove leading / off " + name);
+          LOG.debug("Remove leading / off {}", name);
         }
         url= findResource(name.substring(1));
       }
@@ -145,7 +145,7 @@ public class ApplicationClassLoader extends URLClassLoader {
 
     if (url != null) {
       if (LOG.isDebugEnabled()) {
-        LOG.debug("getResource("+name+")=" + url);
+        LOG.debug("getResource({}", name+")=" + url);
       }
     }
     
@@ -162,7 +162,7 @@ public class ApplicationClassLoader extends URLClassLoader {
       throws ClassNotFoundException {
     
     if (LOG.isDebugEnabled()) {
-      LOG.debug("Loading class: " + name);
+      LOG.debug("Loading class: {}", name);
     }
 
     Class<?> c = findLoadedClass(name);
@@ -175,7 +175,7 @@ public class ApplicationClassLoader extends URLClassLoader {
       try {
         c = findClass(name);
         if (LOG.isDebugEnabled() && c != null) {
-          LOG.debug("Loaded class: " + name + " ");
+          LOG.debug("Loaded class: {}", name + " ");
         }
       } catch (ClassNotFoundException e) {
         if (LOG.isDebugEnabled()) {
@@ -188,7 +188,7 @@ public class ApplicationClassLoader extends URLClassLoader {
     if (c == null) { // try parent
       c = parent.loadClass(name);
       if (LOG.isDebugEnabled() && c != null) {
-        LOG.debug("Loaded class from parent: " + name + " ");
+        LOG.debug("Loaded class from parent: {}", name + " ");
       }
     }
 

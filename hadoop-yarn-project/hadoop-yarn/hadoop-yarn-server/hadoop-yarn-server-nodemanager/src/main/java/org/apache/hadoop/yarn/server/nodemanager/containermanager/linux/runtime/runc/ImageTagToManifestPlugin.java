@@ -213,14 +213,14 @@ public class ImageTagToManifestPlugin extends AbstractService
 
       index = line.lastIndexOf(":");
       if (index == -1) {
-        LOG.warn("Malformed imageTagToManifest entry: " + line);
+        LOG.warn("Malformed imageTagToManifest entry: {}", line);
         continue;
       }
       String imageTags = line.substring(0, index);
       String[] imageTagArray = imageTags.split(",");
       String hash = line.substring(index + 1);
       if (!hash.matches(ALPHA_NUMERIC) || hash.length() != SHA256_HASH_LENGTH) {
-        LOG.warn("Malformed image hash: " + hash);
+        LOG.warn("Malformed image hash: {}", hash);
         continue;
       }
 

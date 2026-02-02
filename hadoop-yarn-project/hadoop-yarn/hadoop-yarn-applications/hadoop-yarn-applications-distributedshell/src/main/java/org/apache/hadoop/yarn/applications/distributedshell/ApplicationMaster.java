@@ -428,7 +428,7 @@ public class ApplicationMaster {
     LOG.info("Dump debug output");
     Map<String, String> envs = System.getenv();
     for (Map.Entry<String, String> env : envs.entrySet()) {
-      LOG.info("System env: key=" + env.getKey() + ", val=" + env.getValue());
+      LOG.info("System env: key={}", env.getKey() + ", val=" + env.getValue());
       System.out.println("System env: key=" + env.getKey() + ", val="
           + env.getValue());
     }
@@ -440,7 +440,7 @@ public class ApplicationMaster {
       buf = new BufferedReader(new StringReader(lines));
       String line = "";
       while ((line = buf.readLine()) != null) {
-        LOG.info("System CWD content: " + line);
+        LOG.info("System CWD content: {}", line);
         System.out.println("System CWD content: " + line);
       }
     } catch (IOException e) {
@@ -533,7 +533,7 @@ public class ApplicationMaster {
         Log4jPropertyHelper.updateLog4jConfiguration(ApplicationMaster.class,
             log4jPath);
       } catch (Exception e) {
-        LOG.warn("Can not set up custom log4j properties. " + e);
+        LOG.warn("Can not set up custom log4j properties. {}", e);
       }
     }
 
@@ -769,7 +769,7 @@ public class ApplicationMaster {
     byte[] decodedBytes = decoder.decode(
         placementSpecifications.getBytes(StandardCharsets.UTF_8));
     String decodedSpec = new String(decodedBytes, StandardCharsets.UTF_8);
-    LOG.info("Decode placement spec: " + decodedSpec);
+    LOG.info("Decode placement spec: {}", decodedSpec);
     return decodedSpec;
   }
 
@@ -887,10 +887,10 @@ public class ApplicationMaster {
     // Dump out information about cluster capability as seen by the
     // resource manager
     long maxMem = response.getMaximumResourceCapability().getMemorySize();
-    LOG.info("Max mem capability of resources in this cluster " + maxMem);
+    LOG.info("Max mem capability of resources in this cluster {}", maxMem);
     
     int maxVCores = response.getMaximumResourceCapability().getVirtualCores();
-    LOG.info("Max vcores capability of resources in this cluster " + maxVCores);
+    LOG.info("Max vcores capability of resources in this cluster {}", maxVCores);
 
     // A resource ask cannot exceed the max.
     if (containerMemory > maxMem) {
@@ -932,7 +932,7 @@ public class ApplicationMaster {
         amRMClient.addContainerRequest(containerAsk);
       }
     } else {
-      LOG.info("placementSpecs to create req:" + placementSpecs);
+      LOG.info("placementSpecs to create req:{}", placementSpecs);
       List<SchedulingRequest> schedReqs = new ArrayList<>();
       for (PlacementSpec pSpec : this.placementSpecs.values()) {
         LOG.info("placementSpec :" + pSpec + ", container:" + pSpec
@@ -1018,7 +1018,7 @@ public class ApplicationMaster {
       try {
         launchThread.join(10000);
       } catch (InterruptedException e) {
-        LOG.info("Exception thrown in thread join: " + e.getMessage());
+        LOG.info("Exception thrown in thread join: {}", e.getMessage());
         e.printStackTrace();
       }
     }
@@ -1369,12 +1369,12 @@ public class ApplicationMaster {
     @Override
     public void onGetContainerStatusError(
         ContainerId containerId, Throwable t) {
-      LOG.error("Failed to query the status of Container " + containerId);
+      LOG.error("Failed to query the status of Container {}", containerId);
     }
 
     @Override
     public void onStopContainerError(ContainerId containerId, Throwable t) {
-      LOG.error("Failed to stop Container " + containerId);
+      LOG.error("Failed to stop Container {}", containerId);
       containers.remove(containerId);
     }
 
@@ -1505,7 +1505,7 @@ public class ApplicationMaster {
                 URL.fromURI(dst.toUri()),
                 LocalResourceType.FILE, LocalResourceVisibility.APPLICATION,
                 fileStatus.getLen(), fileStatus.getModificationTime());
-            LOG.info("Setting up file for localization: " + dst);
+            LOG.info("Setting up file for localization: {}", dst);
             localResources.put(fileName, localRes);
           } catch (IOException e) {
             numCompletedContainers.incrementAndGet();
@@ -1576,7 +1576,7 @@ public class ApplicationMaster {
         return null;
       }
     });
-    LOG.info("User " + appSubmitterUgi.getUserName()
+    LOG.info("User {}", appSubmitterUgi.getUserName()
         + " added suffix(.sh/.bat) to script file as " + renamedScriptPath);
   }
 
@@ -1598,7 +1598,7 @@ public class ApplicationMaster {
         null, null, pri, 0, true, null,
         ExecutionTypeRequest.newInstance(containerType, enforceExecType),
         containerResourceProfile);
-    LOG.info("Requested container ask: " + request.toString());
+    LOG.info("Requested container ask: {}", request.toString());
     return request;
   }
 
@@ -1611,7 +1611,7 @@ public class ApplicationMaster {
         ResourceSizing.newInstance(
             getTaskResourceCapability()), null);
     sReq.setPlacementConstraint(spec.constraint);
-    LOG.info("Scheduling Request made: " + sReq.toString());
+    LOG.info("Scheduling Request made: {}", sReq.toString());
     return sReq;
   }
 

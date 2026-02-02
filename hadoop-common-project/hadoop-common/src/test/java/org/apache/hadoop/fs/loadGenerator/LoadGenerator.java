@@ -264,7 +264,7 @@ public class LoadGenerator extends Configured implements Tool {
       int i = currentIndex;
       
       if(LOG.isDebugEnabled())
-        LOG.debug("Thread " + this.id + " moving to index " + i);
+        LOG.debug("Thread {}", this.id + " moving to index " + i);
       
       if (rn < readProbs[i]) {
         read();
@@ -553,7 +553,7 @@ public class LoadGenerator extends Configured implements Tool {
           seed = Long.parseLong(args[++i]);
           r = new Random(seed);
         }  else if (args[i].equals("-flagFile")) {
-          LOG.info("got flagFile:" + flagFile);
+          LOG.info("got flagFile:{}", flagFile);
           flagFile = new Path(args[++i]);
         }else { 
           System.err.println(USAGE);

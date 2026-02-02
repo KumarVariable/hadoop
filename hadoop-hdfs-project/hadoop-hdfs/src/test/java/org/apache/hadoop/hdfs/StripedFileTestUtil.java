@@ -280,7 +280,7 @@ public class StripedFileTestUtil {
         int reported = lb.getLocations().length;
         if (reported < expected){
           success = false;
-          LOG.info("blockGroup " + lb.getBlock() + " of file " + src
+          LOG.info("blockGroup {}", lb.getBlock() + " of file " + src
               + " has reported internalBlocks " + reported
               + " (desired " + expected + "); locations "
               + Joiner.on(' ').join(lb.getLocations()));
@@ -445,7 +445,7 @@ public class StripedFileTestUtil {
           checkSet.add(i);
         }
       }
-      LOG.info("Internal blocks to check: " + checkSet);
+      LOG.info("Internal blocks to check: {}", checkSet);
 
       // check data
       final int groupPosInFile = group * blkGroupSize;

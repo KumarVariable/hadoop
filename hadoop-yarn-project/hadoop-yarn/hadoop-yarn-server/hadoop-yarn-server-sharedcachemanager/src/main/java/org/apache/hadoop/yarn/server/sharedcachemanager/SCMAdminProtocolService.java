@@ -118,7 +118,7 @@ public class SCMAdminProtocolService extends AbstractService implements
     }
 
     if (!authorizer.isAdmin(user)) {
-      LOG.warn("User " + user.getShortUserName() + " doesn't have permission" +
+      LOG.warn("User {}", user.getShortUserName() + " doesn't have permission" +
           " to call '" + method + "'");
 
       throw RPCUtil.getRemoteException(

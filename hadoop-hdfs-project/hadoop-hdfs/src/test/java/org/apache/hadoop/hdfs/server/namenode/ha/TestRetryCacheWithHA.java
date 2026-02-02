@@ -1337,7 +1337,7 @@ public class TestRetryCacheWithHA {
         try {
           op.invoke();
           Object result = op.getResult();
-          LOG.info("Operation " + op.name + " finished");
+          LOG.info("Operation {}", op.name + " finished");
           results.put(op.name, result == null ? "SUCCESS" : result);
         } catch (Exception e) {
           LOG.info("Got Exception while calling " + op.name, e);

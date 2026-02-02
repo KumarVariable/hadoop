@@ -247,7 +247,7 @@ public class TestRouterClientRMService extends BaseRouterClientRMTest {
                 ClientRequestInterceptor interceptor =
                     wrapper.getRootInterceptor();
                 assertNotNull(interceptor);
-                LOG.info("init client interceptor success for user " + user);
+                LOG.info("init client interceptor success for user {}", user);
                 return interceptor;
               }
             });

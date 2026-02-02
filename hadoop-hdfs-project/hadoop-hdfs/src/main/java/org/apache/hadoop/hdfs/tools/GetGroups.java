@@ -73,7 +73,7 @@ public class GetGroups extends GetGroupsBase {
         DFSConfigKeys.DFS_NAMENODE_KERBEROS_PRINCIPAL_KEY, "");
     
     if (LOG.isDebugEnabled()) {
-      LOG.debug("Using NN principal: " + nameNodePrincipal);
+      LOG.debug("Using NN principal: {}", nameNodePrincipal);
     }
 
     conf.set(CommonConfigurationKeys.HADOOP_SECURITY_SERVICE_USER_NAME_KEY,

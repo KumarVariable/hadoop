@@ -177,13 +177,13 @@ public class EditsDoubleBuffer {
       FSEditLogOp.Reader reader = FSEditLogOp.Reader.create(dis, tracker,
           NameNodeLayoutVersion.CURRENT_LAYOUT_VERSION);
       FSEditLogOp op;
-      LOG.warn("The edits buffer is " + size() + " bytes long with " + numTxns +
+      LOG.warn("The edits buffer is {}", size() + " bytes long with " + numTxns +
           " unflushed transactions. " +
           "Below is the list of unflushed transactions:");
       int numTransactions = 0;
       try {
         while ((op = reader.readOp(false)) != null) {
-          LOG.warn("Unflushed op [" + numTransactions + "]: " + op);
+          LOG.warn("Unflushed op [{}", numTransactions + "]: " + op);
           numTransactions++;
         }
       } catch (IOException ioe) {

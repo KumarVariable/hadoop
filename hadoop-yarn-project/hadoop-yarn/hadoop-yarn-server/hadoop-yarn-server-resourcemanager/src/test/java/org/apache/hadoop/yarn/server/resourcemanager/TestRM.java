@@ -181,7 +181,7 @@ public class TestRM extends ParameterizedSchedulerTestBase {
       conts.addAll(am.allocate(new ArrayList<ResourceRequest>(),
           new ArrayList<ContainerId>()).getAllocatedContainers());
       contReceived = conts.size();
-      LOG.info("Got " + contReceived + " containers. Waiting to get " + 3);
+      LOG.info("Got {}", contReceived + " containers. Waiting to get " + 3);
       Thread.sleep(WAIT_SLEEP_MS);
     }
     assertEquals(3, conts.size());
@@ -195,7 +195,7 @@ public class TestRM extends ParameterizedSchedulerTestBase {
       conts.addAll(am.allocate(new ArrayList<ResourceRequest>(),
           new ArrayList<ContainerId>()).getAllocatedContainers());
       contReceived = conts.size();
-      LOG.info("Got " + contReceived + " containers. Waiting to get " + 10);
+      LOG.info("Got {}", contReceived + " containers. Waiting to get " + 10);
       Thread.sleep(WAIT_SLEEP_MS);
     }
     assertEquals(10, conts.size());
@@ -345,7 +345,7 @@ public class TestRM extends ParameterizedSchedulerTestBase {
       while (nmTokenSecretManager
           .isApplicationAttemptNMTokenPresent(attempt.getAppAttemptId(),
               nm2.getNodeId()) && interval-- > 0) {
-        LOG.info("waiting for nmToken to be cleared for : " + nm2.getNodeId());
+        LOG.info("waiting for nmToken to be cleared for : {}", nm2.getNodeId());
         Thread.sleep(WAIT_SLEEP_MS);
       }
       assertTrue(nmTokenSecretManager
@@ -445,7 +445,7 @@ public class TestRM extends ParameterizedSchedulerTestBase {
           nmTokens.put(nodeId, nmToken.getToken());
         }
       }
-      LOG.info("Got " + containersReceived.size()
+      LOG.info("Got {}", containersReceived.size()
           + " containers. Waiting to get " + totalContainerRequested);
       Thread.sleep(WAIT_SLEEP_MS);
     }

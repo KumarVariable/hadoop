@@ -226,7 +226,7 @@ public final class HBaseTimelineSchemaCreator implements SchemaCreator {
     try {
       commandLine = parser.parse(options, args);
     } catch (Exception e) {
-      LOG.error("ERROR: " + e.getMessage() + "\n");
+      LOG.error("ERROR: {}", e.getMessage() + "\n");
       HelpFormatter formatter = new HelpFormatter();
       formatter.printHelp(NAME + " ", options, true);
       System.exit(-1);
@@ -309,7 +309,7 @@ public final class HBaseTimelineSchemaCreator implements SchemaCreator {
         new EntityTableRW().createTable(admin, hbaseConf);
       } catch (IOException e) {
         if (skipExisting) {
-          LOG.warn("Skip and continue on: " + e.getMessage());
+          LOG.warn("Skip and continue on: {}", e.getMessage());
         } else {
           throw e;
         }
@@ -318,7 +318,7 @@ public final class HBaseTimelineSchemaCreator implements SchemaCreator {
         new AppToFlowTableRW().createTable(admin, hbaseConf);
       } catch (IOException e) {
         if (skipExisting) {
-          LOG.warn("Skip and continue on: " + e.getMessage());
+          LOG.warn("Skip and continue on: {}", e.getMessage());
         } else {
           throw e;
         }
@@ -327,7 +327,7 @@ public final class HBaseTimelineSchemaCreator implements SchemaCreator {
         new ApplicationTableRW().createTable(admin, hbaseConf);
       } catch (IOException e) {
         if (skipExisting) {
-          LOG.warn("Skip and continue on: " + e.getMessage());
+          LOG.warn("Skip and continue on: {}", e.getMessage());
         } else {
           throw e;
         }
@@ -336,7 +336,7 @@ public final class HBaseTimelineSchemaCreator implements SchemaCreator {
         new FlowRunTableRW().createTable(admin, hbaseConf);
       } catch (IOException e) {
         if (skipExisting) {
-          LOG.warn("Skip and continue on: " + e.getMessage());
+          LOG.warn("Skip and continue on: {}", e.getMessage());
         } else {
           throw e;
         }
@@ -345,7 +345,7 @@ public final class HBaseTimelineSchemaCreator implements SchemaCreator {
         new FlowActivityTableRW().createTable(admin, hbaseConf);
       } catch (IOException e) {
         if (skipExisting) {
-          LOG.warn("Skip and continue on: " + e.getMessage());
+          LOG.warn("Skip and continue on: {}", e.getMessage());
         } else {
           throw e;
         }
@@ -354,7 +354,7 @@ public final class HBaseTimelineSchemaCreator implements SchemaCreator {
         new SubApplicationTableRW().createTable(admin, hbaseConf);
       } catch (IOException e) {
         if (skipExisting) {
-          LOG.warn("Skip and continue on: " + e.getMessage());
+          LOG.warn("Skip and continue on: {}", e.getMessage());
         } else {
           throw e;
         }
@@ -363,7 +363,7 @@ public final class HBaseTimelineSchemaCreator implements SchemaCreator {
         new DomainTableRW().createTable(admin, hbaseConf);
       } catch (IOException e) {
         if (skipExisting) {
-          LOG.warn("Skip and continue on: " + e.getMessage());
+          LOG.warn("Skip and continue on: {}", e.getMessage());
         } else {
           throw e;
         }

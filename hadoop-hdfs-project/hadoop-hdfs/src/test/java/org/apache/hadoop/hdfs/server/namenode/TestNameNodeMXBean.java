@@ -595,7 +595,7 @@ public class TestNameNodeMXBean {
       // 1. Verify nodes for DatanodeReportType.LIVE state
       String liveNodesInfo = (String) (mbs.getAttribute(mxbeanName,
           "LiveNodes"));
-      LOG.info("Live Nodes: " + liveNodesInfo);
+      LOG.info("Live Nodes: {}", liveNodesInfo);
       Map<String, Map<String, Object>> liveNodes =
           (Map<String, Map<String, Object>>) JSON.parse(liveNodesInfo);
       assertEquals(fsn.getLiveNodes(), liveNodesInfo);
@@ -626,7 +626,7 @@ public class TestNameNodeMXBean {
           Uninterruptibles.sleepUninterruptibly(1, TimeUnit.SECONDS);
           continue;
         }
-        LOG.info("Nodes entering Maintenance: " + enteringMaintenanceNodesInfo);
+        LOG.info("Nodes entering Maintenance: {}", enteringMaintenanceNodesInfo);
         recheck = false;
         assertEquals(fsn.getEnteringMaintenanceNodes(), enteringMaintenanceNodesInfo);
         assertEquals(fsn.getNumEnteringMaintenanceDataNodes(), enteringMaintenanceNodes.size());

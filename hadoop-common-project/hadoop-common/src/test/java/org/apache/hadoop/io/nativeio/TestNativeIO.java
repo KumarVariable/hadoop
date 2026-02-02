@@ -100,7 +100,7 @@ public class TestNativeIO {
       new File(TEST_DIR, "testfstat"));
     NativeIO.POSIX.Stat stat = NativeIO.POSIX.getFstat(fos.getFD());
     fos.close();
-    LOG.info("Stat: " + String.valueOf(stat));
+    LOG.info("Stat: {}", String.valueOf(stat));
 
     String owner = stat.getOwner();
     String expectedOwner = System.getProperty("user.name");
@@ -863,10 +863,10 @@ public class TestNativeIO {
     // limit 16GB
     length = 128 * 1024 * 1024L;
     long fileNumber = volumnSize / length;
-    LOG.info("File number = " + fileNumber);
+    LOG.info("File number = {}", fileNumber);
     for (int i = 0; i < fileNumber; i++) {
       String path = filePath + i;
-      LOG.info("File path = " + path);
+      LOG.info("File path = {}", path);
       NativeIO.POSIX.Pmem.mapBlock(path, length, false);
     }
     try {
@@ -893,7 +893,7 @@ public class TestNativeIO {
     // One file length exceeds persistent memory volume 16GB.
     length = volumeSize + 1024L;
     try {
-      LOG.info("File length = " + length);
+      LOG.info("File length = {}", length);
       NativeIO.POSIX.Pmem.mapBlock(filePath, length, false);
       fail("File length exceeds persistent memory total volume size");
     }catch (Exception e) {

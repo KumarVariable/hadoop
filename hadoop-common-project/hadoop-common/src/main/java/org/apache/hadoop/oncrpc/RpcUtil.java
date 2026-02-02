@@ -136,7 +136,7 @@ public final class RpcUtil {
         info = new RpcInfo(callHeader, dataBuffer, ctx, ctx.channel(),
             remoteAddress);
       } catch (Exception exc) {
-        LOG.info("Malformed RPC request from " + remoteAddress);
+        LOG.info("Malformed RPC request from {}", remoteAddress);
       } finally {
         // only release buffer if it is not passed to downstream handler
         if (info == null) {

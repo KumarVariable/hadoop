@@ -107,7 +107,7 @@ public class TestRackResolver {
           // Simulate condition where resolving host returns empty string
           returnList.add("");
         }
-        LOG.info("Received resolve request for " + host);
+        LOG.info("Received resolve request for {}", host);
         if (host.startsWith("host")) {
           returnList.add("/" + host.replace("host", "rack"));
         }

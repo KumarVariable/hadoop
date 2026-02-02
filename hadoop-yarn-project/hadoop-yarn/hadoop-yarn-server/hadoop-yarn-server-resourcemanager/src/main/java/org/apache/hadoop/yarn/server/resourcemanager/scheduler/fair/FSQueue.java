@@ -473,7 +473,7 @@ public abstract class FSQueue implements Queue, Schedulable {
       return false;
     } else if (!Resources.fitsIn(getResourceUsage(), getMaxShare())) {
       if (LOG.isDebugEnabled()) {
-        LOG.debug("Assigning container failed on node '" + node.getNodeName()
+        LOG.debug("Assigning container failed on node '{}", node.getNodeName()
             + " because queue resource usage is larger than MaxShare: "
             + dumpState());
       }

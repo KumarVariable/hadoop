@@ -85,7 +85,7 @@ public class FlowActivityTableRW extends BaseTableRW<FlowActivityTable> {
 
     // TODO: figure the split policy before running in production
     admin.createTable(flowActivityTableDescp);
-    LOG.info("Status of table creation for " + table.getNameAsString() + "="
+    LOG.info("Status of table creation for {}", table.getNameAsString() + "="
         + admin.tableExists(table));
   }
 }

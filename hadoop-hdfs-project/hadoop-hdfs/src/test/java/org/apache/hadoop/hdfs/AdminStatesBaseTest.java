@@ -148,7 +148,7 @@ public class AdminStatesBaseTest {
     Random rand = new Random(seed);
     rand.nextBytes(buffer);
     stm.write(buffer);
-    LOG.info("Created file " + name + " with " + repl + " replicas.");
+    LOG.info("Created file {}", name + " with " + repl + " replicas.");
     if (completeFile) {
       stm.close();
       return null;
@@ -264,7 +264,7 @@ public class AdminStatesBaseTest {
         }
       }
     }
-    LOG.info("Taking node: " + Arrays.toString(dataNodeNames.toArray())
+    LOG.info("Taking node: {}", Arrays.toString(dataNodeNames.toArray())
         + " out of service");
 
     ArrayList<String> decommissionNodes = new ArrayList<String>();
@@ -303,7 +303,7 @@ public class AdminStatesBaseTest {
    */
   protected void putNodeInService(int nnIndex,
       DatanodeInfo outOfServiceNode) throws IOException {
-    LOG.info("Putting node: " + outOfServiceNode + " in service");
+    LOG.info("Putting node: {}", outOfServiceNode + " in service");
     ArrayList<String> decommissionNodes = new ArrayList<>();
     Map<String, Long> maintenanceNodes = new HashMap<>();
 
@@ -357,7 +357,7 @@ public class AdminStatesBaseTest {
         }
         done = (state == node.getAdminState());
       }
-      LOG.info("node " + node + " reached the state " + state);
+      LOG.info("node {}", node + " reached the state " + state);
     }
   }
 

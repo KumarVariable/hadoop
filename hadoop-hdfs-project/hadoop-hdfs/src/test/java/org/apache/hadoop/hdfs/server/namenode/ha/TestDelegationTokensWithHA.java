@@ -357,7 +357,7 @@ public class TestDelegationTokensWithHA {
     Collection<Token<? extends TokenIdentifier>> tokens = ugi.getTokens();
     assertEquals(3, tokens.size());
     
-    LOG.info("Tokens:\n" + Joiner.on("\n").join(tokens));
+    LOG.info("Tokens:\n{}", Joiner.on("\n").join(tokens));
     DelegationTokenSelector dts = new DelegationTokenSelector();
     
     // check that the token selected for one of the physical IPC addresses

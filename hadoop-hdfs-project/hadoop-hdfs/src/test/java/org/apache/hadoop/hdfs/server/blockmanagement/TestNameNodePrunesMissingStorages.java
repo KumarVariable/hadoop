@@ -251,7 +251,7 @@ public class TestNameNodePrunesMissingStorages {
       }
       cluster.restartDataNode(datanodeToRemoveStorageFromIdx);
       // Wait for the NameNode to remove the storage.
-      LOG.info("waiting for the datanode to remove " + storageIdToRemove);
+      LOG.info("waiting for the datanode to remove {}", storageIdToRemove);
       GenericTestUtils.waitFor(new Supplier<Boolean>() {
         @Override
         public Boolean get() {
@@ -364,13 +364,13 @@ public class TestNameNodePrunesMissingStorages {
             }
             DatanodeStorageInfo info = storageInfoIter.next();
             if (!newStorageId.equals(info.getStorageID())) {
-              LOG.info("Expected " + block.getBlockName() + " to " +
+              LOG.info("Expected {}", block.getBlockName() + " to " +
                   "be in storage id " + newStorageId + ", but it " +
                   "was in " + info.getStorageID() + ".  Continuing " +
                   "to wait.");
               return false;
             }
-            LOG.info("Successfully found " + block.getBlockName() + " in " +
+            LOG.info("Successfully found {}", block.getBlockName() + " in " +
                 "be in storage id " + newStorageId);
           } finally {
             cluster.getNamesystem().writeUnlock(RwLockMode.BM, "testRenamingStorageIds");

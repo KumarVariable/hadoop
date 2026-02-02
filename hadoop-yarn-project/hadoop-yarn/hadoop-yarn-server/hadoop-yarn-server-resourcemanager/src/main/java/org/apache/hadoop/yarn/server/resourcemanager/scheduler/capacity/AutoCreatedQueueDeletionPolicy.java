@@ -115,7 +115,7 @@ public class AutoCreatedQueueDeletionPolicy implements SchedulingEditPolicy {
     triggerAutoDeletionForExpiredQueues();
 
     if (LOG.isDebugEnabled()) {
-      LOG.debug("Total time used=" + (clock.getTime() - startTs) + " ms.");
+      LOG.debug("Total time used={}", (clock.getTime() - startTs) + " ms.");
     }
   }
 
@@ -134,7 +134,7 @@ public class AutoCreatedQueueDeletionPolicy implements SchedulingEditPolicy {
     if (queue != null) {
       AutoCreatedQueueDeletionEvent autoCreatedQueueDeletionEvent =
           new AutoCreatedQueueDeletionEvent(queue);
-      LOG.info("Queue:" + queue.getQueuePath() +
+      LOG.info("Queue:{}", queue.getQueuePath() +
           " will trigger deletion event to CS.");
       scheduler.getRMContext().getDispatcher().getEventHandler().handle(
           autoCreatedQueueDeletionEvent);

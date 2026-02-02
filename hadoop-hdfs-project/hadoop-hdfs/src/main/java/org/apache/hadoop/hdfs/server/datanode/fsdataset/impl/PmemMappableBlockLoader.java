@@ -45,7 +45,7 @@ public class PmemMappableBlockLoader extends MappableBlockLoader {
 
   @Override
   CacheStats initialize(DNConf dnConf) throws IOException {
-    LOG.info("Initializing cache loader: " + this.getClass().getName());
+    LOG.info("Initializing cache loader: {}", this.getClass().getName());
     PmemVolumeManager.init(dnConf.getPmemVolumes(),
         dnConf.getPmemCacheRecoveryEnabled());
     pmemVolumeManager = PmemVolumeManager.getInstance();

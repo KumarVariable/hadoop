@@ -771,7 +771,7 @@ public class Configuration implements Iterable<Map.Entry<String,String>>,
     Set<Object> keys = new HashSet<>();
     keys.addAll(getProps().keySet());
     for (Object item: keys) {
-      LOG.debug("Handling deprecation for " + (String)item);
+      LOG.debug("Handling deprecation for {}", item);
       handleDeprecation(deprecations, (String)item);
     }
   }
@@ -870,7 +870,7 @@ public class Configuration implements Iterable<Map.Entry<String,String>>,
    */
   public static synchronized void reloadExistingConfigurations() {
     if (LOG.isDebugEnabled()) {
-      LOG.debug("Reloading " + REGISTRY.keySet().size()
+      LOG.debug("Reloading {}", REGISTRY.keySet().size()
           + " existing configurations");
     }
     for (Configuration conf : REGISTRY.keySet()) {
@@ -2885,7 +2885,7 @@ public class Configuration implements Iterable<Map.Entry<String,String>>,
         LOG.info(name + " not found");
         return null;
       } else {
-        LOG.info("found resource " + name + " at " + url);
+        LOG.info("found resource {}", name + " at " + url);
       }
 
       return url.openStream();
@@ -2909,7 +2909,7 @@ public class Configuration implements Iterable<Map.Entry<String,String>>,
         LOG.info(name + " not found");
         return null;
       } else {
-        LOG.info("found resource " + name + " at " + url);
+        LOG.info("found resource {}", name + " at " + url);
       }
 
       return new InputStreamReader(url.openStream(), StandardCharsets.UTF_8);
@@ -3033,7 +3033,7 @@ public class Configuration implements Iterable<Map.Entry<String,String>>,
       throws IOException, XMLStreamException {
     if (!quietmode) {
       if (LOG.isDebugEnabled()) {
-        LOG.debug("parsing URL " + url);
+        LOG.debug("parsing URL {}", url);
       }
     }
     if (url == null) {
@@ -3052,7 +3052,7 @@ public class Configuration implements Iterable<Map.Entry<String,String>>,
   private XMLStreamReader parse(InputStream is, String systemIdStr,
       boolean restricted) throws IOException, XMLStreamException {
     if (!quietmode) {
-      LOG.debug("parsing input stream " + is);
+      LOG.debug("parsing input stream {}", is);
     }
     if (is == null) {
       return null;
@@ -3150,7 +3150,7 @@ public class Configuration implements Iterable<Map.Entry<String,String>>,
         .getAbsoluteFile();
       if (file.exists()) {
         if (!quiet) {
-          LOG.debug("parsing File " + file);
+          LOG.debug("parsing File {}", file);
         }
         reader = (XMLStreamReader2)parse(new BufferedInputStream(
             Files.newInputStream(file.toPath())), ((Path) resource).toString(),

@@ -350,7 +350,7 @@ public class TestFsDatasetCache {
           ByteBuffer mmap, long length) throws IOException {
         if (seenIdentifiers.contains(identifier)) {
           // mlock succeeds the second time.
-          LOG.info("mlocking " + identifier);
+          LOG.info("mlocking {}", identifier);
           return;
         }
         seenIdentifiers.add(identifier);
@@ -455,7 +455,7 @@ public class TestFsDatasetCache {
       @Override
       public void mlock(String identifier,
           ByteBuffer mmap, long length) throws IOException {
-        LOG.info("An mlock operation is starting on " + identifier);
+        LOG.info("An mlock operation is starting on {}", identifier);
         try {
           Thread.sleep(3000);
         } catch (InterruptedException e) {
@@ -629,7 +629,7 @@ public class TestFsDatasetCache {
                 " to be cached.  stats = " + entry.getStats());
             return false;
           }
-          LOG.info("directive " + shortCacheDirectiveId + " has been cached.");
+          LOG.info("directive {}", shortCacheDirectiveId + " has been cached.");
         } catch (IOException e) {
           fail("unexpected exception" + e.toString());
         }

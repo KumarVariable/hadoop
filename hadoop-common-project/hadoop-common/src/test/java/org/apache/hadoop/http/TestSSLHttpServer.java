@@ -131,7 +131,7 @@ public class TestSSLHttpServer extends HttpServerFunctionalTest {
     setupServer(conf, sslConf);
     baseUrl = new URL("https://"
         + NetUtils.getHostPortString(server.getConnectorAddress(0)));
-    LOG.info("HTTP server started: " + baseUrl);
+    LOG.info("HTTP server started: {}", baseUrl);
   }
 
   private static void setupServer(Configuration conf, Configuration sslConf)

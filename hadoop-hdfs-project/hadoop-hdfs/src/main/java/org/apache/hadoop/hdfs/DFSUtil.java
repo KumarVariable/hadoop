@@ -1768,7 +1768,7 @@ public class DFSUtil {
     initializers = StringUtils.join(target, ",");
     conf.set(filterInitializerConfKey, initializers);
 
-    LOG.info("Filter initializers set : " + initializers);
+    LOG.info("Filter initializers set : {}", initializers);
 
     HttpServer2.Builder builder = new HttpServer2.Builder().setName(name)
         .setConf(conf).setACL(new AccessControlList(conf.get(DFS_ADMIN, " ")))
@@ -1790,7 +1790,7 @@ public class DFSUtil {
 
       URI uri = URI.create("http://" + NetUtils.getHostPortString(httpAddr));
       builder.addEndpoint(uri);
-      LOG.info("Starting Web-server for " + name + " at: " + uri);
+      LOG.info("Starting Web-server for {}", name + " at: " + uri);
     }
 
     if (policy.isHttpsEnabled() && httpsAddr != null) {
@@ -1803,7 +1803,7 @@ public class DFSUtil {
 
       URI uri = URI.create("https://" + NetUtils.getHostPortString(httpsAddr));
       builder.addEndpoint(uri);
-      LOG.info("Starting Web-server for " + name + " at: " + uri);
+      LOG.info("Starting Web-server for {}", name + " at: " + uri);
     }
     return builder;
   }

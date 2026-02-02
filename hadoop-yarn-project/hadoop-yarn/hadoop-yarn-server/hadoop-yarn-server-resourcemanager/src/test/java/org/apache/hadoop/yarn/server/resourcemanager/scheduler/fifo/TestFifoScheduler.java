@@ -528,10 +528,10 @@ public class TestFifoScheduler {
     application_0.schedule();
 
     // Send a heartbeat to kick the tires on the Scheduler
-    LOG.info("Sending hb from " + nm_0.getHostName());
+    LOG.info("Sending hb from {}", nm_0.getHostName());
     nm_0.heartbeat();                   // nothing new, used=4G
     
-    LOG.info("Sending hb from " + nm_1.getHostName());
+    LOG.info("Sending hb from {}", nm_1.getHostName());
     nm_1.heartbeat();                   // task_0_3, used=2G
     
     // Get allocations from the scheduler

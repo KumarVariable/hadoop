@@ -141,7 +141,7 @@ public class OfflineImageViewer {
     } finally {
       if (!done) {
         if (tracker != null) {
-          LOG.error("image loading failed at offset " + tracker.getPos());
+          LOG.error("image loading failed at offset {}", tracker.getPos());
         } else {
           LOG.error("Failed to load image file.");
         }
